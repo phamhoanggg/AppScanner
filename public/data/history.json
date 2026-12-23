@@ -1,0 +1,2301 @@
+{
+  "android:us:com.roblox.client": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 2,
+      "rankGrossing": 2,
+      "ratings": 55073646,
+      "score": 4.27,
+      "estDailyDownloads": 226783,
+      "estDailyRevenue": 160543
+    }
+  ],
+  "android:us:com.oakever.meowdoku": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 1,
+      "rankGrossing": null,
+      "ratings": 781832,
+      "score": 4.66,
+      "estDailyDownloads": 101609,
+      "estDailyRevenue": 114676
+    }
+  ],
+  "android:us:com.scopely.monopolygo": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 1,
+      "ratings": 3249178,
+      "score": 4.59,
+      "estDailyDownloads": 90362,
+      "estDailyRevenue": 270000
+    }
+  ],
+  "android:us:com.CircleGames.TidyRoom": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 3,
+      "rankGrossing": null,
+      "ratings": 100103,
+      "score": 4.54,
+      "estDailyDownloads": 79977,
+      "estDailyRevenue": 52257
+    }
+  ],
+  "android:us:com.dreamgames.royalmatch": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 3,
+      "ratings": 11139155,
+      "score": 4.63,
+      "estDailyDownloads": 144298,
+      "estDailyRevenue": 118447
+    }
+  ],
+  "android:us:com.oakever.sortparade": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 4,
+      "rankGrossing": null,
+      "ratings": 138834,
+      "score": 4.74,
+      "estDailyDownloads": 41246,
+      "estDailyRevenue": 24137
+    }
+  ],
+  "android:us:com.king.candycrushsaga": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 4,
+      "ratings": 38808675,
+      "score": 4.63,
+      "estDailyDownloads": 266024,
+      "estDailyRevenue": 95459
+    }
+  ],
+  "android:us:com.puffer.basedemolish": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 5,
+      "rankGrossing": null,
+      "ratings": 2430,
+      "score": 4.74,
+      "estDailyDownloads": 19305,
+      "estDailyRevenue": 16139
+    }
+  ],
+  "android:us:com.mergegames.gossipharbor": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 5,
+      "ratings": 760627,
+      "score": 4.4,
+      "estDailyDownloads": 40823,
+      "estDailyRevenue": 80749
+    }
+  ],
+  "android:us:com.lasertag.lightwars": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 6,
+      "rankGrossing": null,
+      "ratings": 8386,
+      "score": 4.25,
+      "estDailyDownloads": 17552,
+      "estDailyRevenue": 21610
+    }
+  ],
+  "android:us:com.playrix.township": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 6,
+      "ratings": 13040896,
+      "score": 4.69,
+      "estDailyDownloads": 111854,
+      "estDailyRevenue": 70429
+    }
+  ],
+  "android:us:com.chess": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 7,
+      "rankGrossing": null,
+      "ratings": 3705109,
+      "score": 4.76,
+      "estDailyDownloads": 25318,
+      "estDailyRevenue": 25976
+    }
+  ],
+  "android:us:com.moonactive.coinmaster": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 7,
+      "ratings": 10432281,
+      "score": 4.75,
+      "estDailyDownloads": 73066,
+      "estDailyRevenue": 62739
+    }
+  ],
+  "android:us:io.voodoo.paper2": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 8,
+      "rankGrossing": null,
+      "ratings": 2576505,
+      "score": 4.08,
+      "estDailyDownloads": 61418,
+      "estDailyRevenue": 37809
+    }
+  ],
+  "android:us:com.dreamgames.royalkingdom": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 8,
+      "ratings": 2970597,
+      "score": 4.84,
+      "estDailyDownloads": 151485,
+      "estDailyRevenue": 56761
+    }
+  ],
+  "android:us:com.sniper.shoot.hide.game": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 9,
+      "rankGrossing": null,
+      "ratings": 144586,
+      "score": 4.41,
+      "estDailyDownloads": 19470,
+      "estDailyRevenue": 23971
+    }
+  ],
+  "android:us:com.run.tower.defense": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 9,
+      "ratings": 1683309,
+      "score": 4.37,
+      "estDailyDownloads": 94562,
+      "estDailyRevenue": 51962
+    }
+  ],
+  "android:us:com.block.juggle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 10,
+      "rankGrossing": null,
+      "ratings": 6115709,
+      "score": 4.83,
+      "estDailyDownloads": 206129,
+      "estDailyRevenue": 232637
+    }
+  ],
+  "android:us:com.gof.global": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 10,
+      "ratings": 1593414,
+      "score": 4.07,
+      "estDailyDownloads": 59035,
+      "estDailyRevenue": 48014
+    }
+  ],
+  "android:us:com.agavegames.wordtiles": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 11,
+      "rankGrossing": null,
+      "ratings": 137848,
+      "score": 4.86,
+      "estDailyDownloads": 22757,
+      "estDailyRevenue": 16344
+    }
+  ],
+  "android:us:com.totalbattle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 11,
+      "ratings": 360382,
+      "score": 4.04,
+      "estDailyDownloads": 10509,
+      "estDailyRevenue": 44701
+    }
+  ],
+  "android:us:com.blockblast.lite": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 12,
+      "rankGrossing": null,
+      "ratings": 67540,
+      "score": 4.9,
+      "estDailyDownloads": 39315,
+      "estDailyRevenue": 23007
+    }
+  ],
+  "android:us:com.plarium.raidlegends": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 12,
+      "ratings": 2282740,
+      "score": 4.64,
+      "estDailyDownloads": 26783,
+      "estDailyRevenue": 41877
+    }
+  ],
+  "android:us:find.tidy.house.sort.puzzle.game": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 13,
+      "rankGrossing": null,
+      "ratings": 18020,
+      "score": 4.69,
+      "estDailyDownloads": 20068,
+      "estDailyRevenue": 13112
+    }
+  ],
+  "android:us:com.nianticlabs.pokemongo": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 13,
+      "ratings": 15351509,
+      "score": 3.44,
+      "estDailyDownloads": 154420,
+      "estDailyRevenue": 39437
+    }
+  ],
+  "android:us:com.sled.surfers.game": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 14,
+      "rankGrossing": null,
+      "ratings": 382422,
+      "score": 4.43,
+      "estDailyDownloads": 20314,
+      "estDailyRevenue": 12505
+    }
+  ],
+  "android:us:com.superplaystudios.disneysolitairedreams": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 14,
+      "ratings": 956130,
+      "score": 4.81,
+      "estDailyDownloads": 43777,
+      "estDailyRevenue": 37305
+    }
+  ],
+  "android:us:com.nebula.mahjongtile": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 15,
+      "rankGrossing": null,
+      "ratings": 2760282,
+      "score": 4.84,
+      "estDailyDownloads": 109581,
+      "estDailyRevenue": 112430
+    }
+  ],
+  "android:us:com.readygo.barrel.gp": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 15,
+      "ratings": 800917,
+      "score": 4.53,
+      "estDailyDownloads": 25135,
+      "estDailyRevenue": 35424
+    }
+  ],
+  "android:us:com.mojang.minecraftpe": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 5918609,
+      "score": 4.3,
+      "estDailyDownloads": 23421,
+      "estDailyRevenue": 114599
+    }
+  ],
+  "android:us:com.hg.wreckfest": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 7045,
+      "score": 3.92,
+      "estDailyDownloads": 4065,
+      "estDailyRevenue": 285
+    }
+  ],
+  "android:us:com.playstack.balatro.android": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 29520,
+      "score": 4.69,
+      "estDailyDownloads": 3712,
+      "estDailyRevenue": 15564
+    }
+  ],
+  "android:us:com.robtopx.geometryjump": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 1092578,
+      "score": 4.75,
+      "estDailyDownloads": 5669,
+      "estDailyRevenue": 15834
+    }
+  ],
+  "android:us:com.ninjakiwi.bloonstd6": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 403221,
+      "score": 4.77,
+      "estDailyDownloads": 4068,
+      "estDailyRevenue": 19905
+    }
+  ],
+  "android:us:com.humble.SlayTheSpire": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 30378,
+      "score": 4.33,
+      "estDailyDownloads": 2143,
+      "estDailyRevenue": 10486
+    }
+  ],
+  "android:us:com.dotemu.titanquest": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 31174,
+      "score": 3.77,
+      "estDailyDownloads": 1807,
+      "estDailyRevenue": 126
+    }
+  ],
+  "android:us:com.chucklefish.stardewvalley": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 205071,
+      "score": 4.6,
+      "estDailyDownloads": 2831,
+      "estDailyRevenue": 9889
+    }
+  ],
+  "android:us:com.playdead.limbo.full": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 83774,
+      "score": 4.34,
+      "estDailyDownloads": 1704,
+      "estDailyRevenue": 596
+    }
+  ],
+  "android:us:com.spellmasons.zombiesarentreal": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 46,
+      "score": 4.41,
+      "estDailyDownloads": 1362,
+      "estDailyRevenue": 4757
+    }
+  ],
+  "android:us:com.marmalade.monopoly": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 141530,
+      "score": 4.1,
+      "estDailyDownloads": 1994,
+      "estDailyRevenue": 3490
+    }
+  ],
+  "android:us:com.rockstargames.gtasa": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 1035786,
+      "score": 4.54,
+      "estDailyDownloads": 4068,
+      "estDailyRevenue": 19905
+    }
+  ],
+  "android:us:com.tinybuild.restory": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 240,
+      "score": 4.71,
+      "estDailyDownloads": 1622,
+      "estDailyRevenue": 11343
+    }
+  ],
+  "android:us:com.FireproofStudios.TheRoom": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 290429,
+      "score": 4.79,
+      "estDailyDownloads": 1800,
+      "estDailyRevenue": 365
+    }
+  ],
+  "android:us:com.disney.WMW": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 197699,
+      "score": 4.3,
+      "estDailyDownloads": 1478,
+      "estDailyRevenue": 2059
+    }
+  ],
+  "android:us:com.fc.nut.screw.bolt.washer.fastener.puzzle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 219343,
+      "score": 4.43,
+      "estDailyDownloads": 8989,
+      "estDailyRevenue": 10145
+    }
+  ],
+  "android:us:screw.puzzle.match3.brain.puzz": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.83,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.kiwifun.game.android.screw.master": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.33,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.wood.bolt.wordle.screw.nuts.puzzle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.84,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.ig.screwdom": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.54,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:screw.nuts.jam.pin.puzzle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.84,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:screw.pin.sort.jam.puzzle.nuts": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.86,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.webyerim.game.word.jam": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.82,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:water.sort.puzzle.color.sort.games": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.85,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.zm.watersort": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.79,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:water.sort.master.colors.games": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.91,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:water.sort.master.color.match.offline.puzzle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.92,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:water.sort.color.puzzle.offline.games": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.9,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:sortpuz.water.sort.puzzle.game": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.6,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.water.sort.puzzle.game.color.magic.free": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.8,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.grandgames.magicsort": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.52,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:bus.sand.fall.jam.loop.traffic.flow": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.71,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:busflow.traffic.puzzle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.4,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.abi.busjam.sortpuzzle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.53,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:jp.co.goodroid.hyper.busflow": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 3.95,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.nimblemind.bus.traffic.games": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.92,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:bus.go.car.jam.traffic": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.82,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.nt.games.busjam": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.02,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:net.happywit.bus.craze": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.54,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.puzzlegames.puzzlebrickslegend": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.38,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.starmakingfun.colorblock": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.45,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:wood.blockpuzzle.game.jewel.classic": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.44,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.wood.block.sudoku.puzzle.bm": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.63,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.blockpuzzle.jewel.diamond": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.35,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.dxm.nopuzzle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.51,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.puzzle.fun.free.matching3d": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.63,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.master.triple3d.find": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.38,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.puzzle.match3dcollect.gp": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.64,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.ActionGames.Match3D": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.57,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.jamcity.pdt": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.56,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:and.lihuhu.machingtriple": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.18,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.matching.puzzle.free.game": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.54,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.bigcool.puzzle.designmatch3d": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.82,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.everywear.game5": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.48,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.cookapps.sunnyhouse": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.1,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.mergesecrets.manor.mansion.design.merging.story": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 3.38,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.tapclap.merge.mansiontale": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.52,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:magic.mansion": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.29,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.TravelMergeFamily": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.28,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.dragonplus.mergehome": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.85,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.mergedomhomedesign.game": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.48,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.fluffyfairygames.idleminertycoon": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.54,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.tree.idle.cat.office": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.63,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.luckyskeletonstudios.idlebanktycoon": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.65,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.cousteau.airport.empire": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.43,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.GGDS.idle.medieval.tycoon": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.42,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.hybridparking.game": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.37,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:monster.country.idle": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.4,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.meewow.appointmentmechanic": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.36,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.ironhidegames.android.kingdomrush": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.71,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.refineryproductions_2112td": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.69,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 209
+    }
+  ],
+  "android:us:com.dreamgate.steampunktower2.android": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 3.91,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.supercell.clashroyale": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.4,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.world.war.defence": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.33,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.JESoftware.LastHopeTD": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.5,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "android:us:com.mobirix.towerking": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 0,
+      "score": 4.2,
+      "estDailyDownloads": 150,
+      "estDailyRevenue": 36
+    }
+  ],
+  "ios:us:6831317859": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 1,
+      "rankGrossing": null,
+      "ratings": 77417,
+      "score": 4.7,
+      "estDailyDownloads": 86136,
+      "estDailyRevenue": 56281
+    }
+  ],
+  "ios:us:6761760135": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 2,
+      "rankGrossing": null,
+      "ratings": 519498,
+      "score": 4.81,
+      "estDailyDownloads": 64815,
+      "estDailyRevenue": 59850
+    }
+  ],
+  "ios:us:6829605223": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 3,
+      "rankGrossing": null,
+      "ratings": 12836,
+      "score": 4.87,
+      "estDailyDownloads": 33298,
+      "estDailyRevenue": 17801
+    }
+  ],
+  "ios:us:329218549": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 4,
+      "rankGrossing": null,
+      "ratings": 1008868,
+      "score": 4.81,
+      "estDailyDownloads": 25832,
+      "estDailyRevenue": 79511
+    }
+  ],
+  "ios:us:6797715356": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 5,
+      "rankGrossing": null,
+      "ratings": 8455,
+      "score": 4.63,
+      "estDailyDownloads": 21541,
+      "estDailyRevenue": 19891
+    }
+  ],
+  "ios:us:6812166638": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 6,
+      "rankGrossing": null,
+      "ratings": 89135,
+      "score": 4.73,
+      "estDailyDownloads": 36127,
+      "estDailyRevenue": 40773
+    }
+  ],
+  "ios:us:6499209744": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 7,
+      "rankGrossing": null,
+      "ratings": 797779,
+      "score": 4.72,
+      "estDailyDownloads": 25809,
+      "estDailyRevenue": 23832
+    }
+  ],
+  "ios:us:6468921495": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 8,
+      "rankGrossing": null,
+      "ratings": 1889450,
+      "score": 4.9,
+      "estDailyDownloads": 33648,
+      "estDailyRevenue": 55237
+    }
+  ],
+  "ios:us:431946152": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 9,
+      "rankGrossing": 2,
+      "ratings": 21129142,
+      "score": 4.51,
+      "estDailyDownloads": 54800,
+      "estDailyRevenue": 214057
+    }
+  ],
+  "ios:us:6752672568": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 10,
+      "rankGrossing": null,
+      "ratings": 439772,
+      "score": 4.72,
+      "estDailyDownloads": 24501,
+      "estDailyRevenue": 27652
+    }
+  ],
+  "ios:us:6818054527": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 11,
+      "rankGrossing": null,
+      "ratings": 12921,
+      "score": 4.87,
+      "estDailyDownloads": 14218,
+      "estDailyRevenue": 16046
+    }
+  ],
+  "ios:us:6746743297": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 12,
+      "rankGrossing": null,
+      "ratings": 41258,
+      "score": 4.69,
+      "estDailyDownloads": 12212,
+      "estDailyRevenue": 13782
+    }
+  ],
+  "ios:us:6849102977": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 13,
+      "rankGrossing": null,
+      "ratings": 9,
+      "score": 3.78,
+      "estDailyDownloads": 10827,
+      "estDailyRevenue": 7717
+    }
+  ],
+  "ios:us:6744975195": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 14,
+      "rankGrossing": null,
+      "ratings": 107818,
+      "score": 4.64,
+      "estDailyDownloads": 12234,
+      "estDailyRevenue": 16318
+    }
+  ],
+  "ios:us:638689075": [
+    {
+      "date": "2026-12-23",
+      "rankFree": 15,
+      "rankGrossing": 12,
+      "ratings": 2261740,
+      "score": 4.75,
+      "estDailyDownloads": 14979,
+      "estDailyRevenue": 55836
+    }
+  ],
+  "ios:us:1621328561": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 1,
+      "ratings": 3932978,
+      "score": 4.8,
+      "estDailyDownloads": 91634,
+      "estDailyRevenue": 360000
+    }
+  ],
+  "ios:us:1482155847": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 3,
+      "ratings": 3924217,
+      "score": 4.69,
+      "estDailyDownloads": 58116,
+      "estDailyRevenue": 157929
+    }
+  ],
+  "ios:us:1623318294": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 4,
+      "ratings": 222199,
+      "score": 4.62,
+      "estDailyDownloads": 4294,
+      "estDailyRevenue": 127279
+    }
+  ],
+  "ios:us:6739554056": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 5,
+      "ratings": 244677,
+      "score": 4.61,
+      "estDailyDownloads": 11521,
+      "estDailyRevenue": 107665
+    }
+  ],
+  "ios:us:553834731": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 6,
+      "ratings": 4073191,
+      "score": 4.7,
+      "estDailyDownloads": 24904,
+      "estDailyRevenue": 93905
+    }
+  ],
+  "ios:us:6443575749": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 7,
+      "ratings": 485817,
+      "score": 4.59,
+      "estDailyDownloads": 10853,
+      "estDailyRevenue": 83653
+    }
+  ],
+  "ios:us:1606549505": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 8,
+      "ratings": 1197550,
+      "score": 4.72,
+      "estDailyDownloads": 49505,
+      "estDailyRevenue": 75681
+    }
+  ],
+  "ios:us:896112560": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 9,
+      "ratings": 725277,
+      "score": 4.71,
+      "estDailyDownloads": 5197,
+      "estDailyRevenue": 69282
+    }
+  ],
+  "ios:us:1094591345": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 10,
+      "ratings": 659411,
+      "score": 4,
+      "estDailyDownloads": 5436,
+      "estDailyRevenue": 64018
+    }
+  ],
+  "ios:us:1105855019": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 11,
+      "ratings": 1704336,
+      "score": 4.69,
+      "estDailyDownloads": 14233,
+      "estDailyRevenue": 59602
+    }
+  ],
+  "ios:us:1300146617": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 13,
+      "ratings": 374843,
+      "score": 4.01,
+      "estDailyDownloads": 3576,
+      "estDailyRevenue": 52583
+    }
+  ],
+  "ios:us:6503272652": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 14,
+      "ratings": 106073,
+      "score": 4.76,
+      "estDailyDownloads": 5495,
+      "estDailyRevenue": 49740
+    }
+  ],
+  "ios:us:1274132545": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": 15,
+      "ratings": 73319,
+      "score": 4.62,
+      "estDailyDownloads": 773,
+      "estDailyRevenue": 47232
+    }
+  ],
+  "ios:us:479516143": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 850316,
+      "score": 4.51,
+      "estDailyDownloads": 8989,
+      "estDailyRevenue": 43983
+    }
+  ],
+  "ios:us:623592465": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 307561,
+      "score": 4.77,
+      "estDailyDownloads": 5211,
+      "estDailyRevenue": 7259
+    }
+  ],
+  "ios:us:6825059363": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 19,
+      "score": 4.68,
+      "estDailyDownloads": 3416,
+      "estDailyRevenue": 7150
+    }
+  ],
+  "ios:us:6502453075": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 110329,
+      "score": 4.96,
+      "estDailyDownloads": 4370,
+      "estDailyRevenue": 18323
+    }
+  ],
+  "ios:us:1118115766": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 353119,
+      "score": 4.86,
+      "estDailyDownloads": 3726,
+      "estDailyRevenue": 18231
+    }
+  ],
+  "ios:us:625334537": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 281380,
+      "score": 4.58,
+      "estDailyDownloads": 2798,
+      "estDailyRevenue": 7815
+    }
+  ],
+  "ios:us:525818839": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 168859,
+      "score": 4.81,
+      "estDailyDownloads": 2286,
+      "estDailyRevenue": 1584
+    }
+  ],
+  "ios:us:6841177668": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 120,
+      "score": 4.08,
+      "estDailyDownloads": 1950,
+      "estDailyRevenue": 9541
+    }
+  ],
+  "ios:us:1406710800": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 63811,
+      "score": 4.81,
+      "estDailyDownloads": 1865,
+      "estDailyRevenue": 6514
+    }
+  ],
+  "ios:us:1477966166": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 186482,
+      "score": 4.66,
+      "estDailyDownloads": 2344,
+      "estDailyRevenue": 8188
+    }
+  ],
+  "ios:us:1491530147": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 3280,
+      "score": 4.25,
+      "estDailyDownloads": 1426,
+      "estDailyRevenue": 6977
+    }
+  ],
+  "ios:us:763692274": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 118304,
+      "score": 4.69,
+      "estDailyDownloads": 1617,
+      "estDailyRevenue": 7912
+    }
+  ],
+  "ios:us:6819758319": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 12,
+      "score": 4.67,
+      "estDailyDownloads": 1287,
+      "estDailyRevenue": 2694
+    }
+  ],
+  "ios:us:6759664029": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 3655,
+      "score": 4.81,
+      "estDailyDownloads": 1668,
+      "estDailyRevenue": 5826
+    }
+  ],
+  "ios:us:575154654": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 3929,
+      "score": 4.36,
+      "estDailyDownloads": 1151,
+      "estDailyRevenue": 1603
+    }
+  ],
+  "ios:us:6479238647": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 3957,
+      "score": 4.58,
+      "estDailyDownloads": 127,
+      "estDailyRevenue": 143
+    }
+  ],
+  "ios:us:6499293031": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 49082,
+      "score": 4.89,
+      "estDailyDownloads": 1599,
+      "estDailyRevenue": 1805
+    }
+  ],
+  "ios:us:6472426288": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 234248,
+      "score": 4.53,
+      "estDailyDownloads": 6547,
+      "estDailyRevenue": 6045
+    }
+  ],
+  "ios:us:6633425539": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 55257,
+      "score": 4.85,
+      "estDailyDownloads": 2067,
+      "estDailyRevenue": 2333
+    }
+  ],
+  "ios:us:6547835725": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 62514,
+      "score": 4.35,
+      "estDailyDownloads": 2220,
+      "estDailyRevenue": 2050
+    }
+  ],
+  "ios:us:6468194355": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 69085,
+      "score": 4.78,
+      "estDailyDownloads": 1852,
+      "estDailyRevenue": 1900
+    }
+  ],
+  "ios:us:1568058543": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 228150,
+      "score": 4.41,
+      "estDailyDownloads": 3519,
+      "estDailyRevenue": 3249
+    }
+  ],
+  "ios:us:6480591925": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 33441,
+      "score": 4.85,
+      "estDailyDownloads": 1074,
+      "estDailyRevenue": 1212
+    }
+  ],
+  "ios:us:1514542157": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 324098,
+      "score": 4.71,
+      "estDailyDownloads": 4306,
+      "estDailyRevenue": 3976
+    }
+  ],
+  "ios:us:1560298214": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 47741,
+      "score": 4.88,
+      "estDailyDownloads": 719,
+      "estDailyRevenue": 664
+    }
+  ],
+  "ios:us:1593801388": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 13691,
+      "score": 4.74,
+      "estDailyDownloads": 230,
+      "estDailyRevenue": 260
+    }
+  ],
+  "ios:us:6746558350": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 3,
+      "score": 4.67,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 28
+    }
+  ],
+  "ios:us:6444769217": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 7733,
+      "score": 4.61,
+      "estDailyDownloads": 164,
+      "estDailyRevenue": 219
+    }
+  ],
+  "ios:us:1550569446": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 69048,
+      "score": 4.7,
+      "estDailyDownloads": 1009,
+      "estDailyRevenue": 1139
+    }
+  ],
+  "ios:us:6633436144": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 59131,
+      "score": 4.59,
+      "estDailyDownloads": 2166,
+      "estDailyRevenue": 2445
+    }
+  ],
+  "ios:us:6759763476": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 106160,
+      "score": 4.71,
+      "estDailyDownloads": 11733,
+      "estDailyRevenue": 10834
+    }
+  ],
+  "ios:us:6450176534": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 53032,
+      "score": 4.64,
+      "estDailyDownloads": 1309,
+      "estDailyRevenue": 4029
+    }
+  ],
+  "ios:us:6771676773": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 415,
+      "score": 4.74,
+      "estDailyDownloads": 62,
+      "estDailyRevenue": 57
+    }
+  ],
+  "ios:us:6689516366": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 143570,
+      "score": 4.62,
+      "estDailyDownloads": 5495,
+      "estDailyRevenue": 6202
+    }
+  ],
+  "ios:us:6736378756": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 172694,
+      "score": 4.58,
+      "estDailyDownloads": 6699,
+      "estDailyRevenue": 6186
+    }
+  ],
+  "ios:us:6783300653": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 211,
+      "score": 4.92,
+      "estDailyDownloads": 391,
+      "estDailyRevenue": 255
+    }
+  ],
+  "ios:us:6789407707": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 7,
+      "score": 2.71,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 28
+    }
+  ],
+  "ios:us:1617391485": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 2945315,
+      "score": 4.87,
+      "estDailyDownloads": 53784,
+      "estDailyRevenue": 60701
+    }
+  ],
+  "ios:us:6740842493": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 16,
+      "score": 3.69,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 23
+    }
+  ],
+  "ios:us:6478063606": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 84885,
+      "score": 4.84,
+      "estDailyDownloads": 2586,
+      "estDailyRevenue": 2388
+    }
+  ],
+  "ios:us:1356820483": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 162635,
+      "score": 4.5,
+      "estDailyDownloads": 1597,
+      "estDailyRevenue": 1802
+    }
+  ],
+  "ios:us:1466197423": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 429278,
+      "score": 4.72,
+      "estDailyDownloads": 4930,
+      "estDailyRevenue": 5564
+    }
+  ],
+  "ios:us:1638139403": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 178281,
+      "score": 4.81,
+      "estDailyDownloads": 3508,
+      "estDailyRevenue": 3959
+    }
+  ],
+  "ios:us:1195770330": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 52854,
+      "score": 4.57,
+      "estDailyDownloads": 467,
+      "estDailyRevenue": 335
+    }
+  ],
+  "ios:us:1212951043": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 132109,
+      "score": 4.74,
+      "estDailyDownloads": 1171,
+      "estDailyRevenue": 1201
+    }
+  ],
+  "ios:us:1607122287": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 362759,
+      "score": 4.92,
+      "estDailyDownloads": 6663,
+      "estDailyRevenue": 7520
+    }
+  ],
+  "ios:us:1660209388": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 13343,
+      "score": 4.83,
+      "estDailyDownloads": 410,
+      "estDailyRevenue": 463
+    }
+  ],
+  "ios:us:6449094229": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 804133,
+      "score": 4.8,
+      "estDailyDownloads": 22064,
+      "estDailyRevenue": 24901
+    }
+  ],
+  "ios:us:974135847": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 76603,
+      "score": 4.62,
+      "estDailyDownloads": 622,
+      "estDailyRevenue": 574
+    }
+  ],
+  "ios:us:608206510": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 95054,
+      "score": 4.58,
+      "estDailyDownloads": 632,
+      "estDailyRevenue": 713
+    }
+  ],
+  "ios:us:1663431964": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 17950,
+      "score": 4.93,
+      "estDailyDownloads": 434,
+      "estDailyRevenue": 401
+    }
+  ],
+  "ios:us:1195621598": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 2181500,
+      "score": 4.65,
+      "estDailyDownloads": 20318,
+      "estDailyRevenue": 22931
+    }
+  ],
+  "ios:us:1484442152": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 205014,
+      "score": 4.56,
+      "estDailyDownloads": 2821,
+      "estDailyRevenue": 3184
+    }
+  ],
+  "ios:us:1551885855": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 23367,
+      "score": 4.57,
+      "estDailyDownloads": 344,
+      "estDailyRevenue": 318
+    }
+  ],
+  "ios:us:1573861950": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 9873,
+      "score": 4.6,
+      "estDailyDownloads": 155,
+      "estDailyRevenue": 175
+    }
+  ],
+  "ios:us:1577373562": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 10510,
+      "score": 4.62,
+      "estDailyDownloads": 178,
+      "estDailyRevenue": 164
+    }
+  ],
+  "ios:us:6444119729": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 176,
+      "score": 4.74,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 23
+    }
+  ],
+  "ios:us:1658602521": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 580,
+      "score": 4.23,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 33
+    }
+  ],
+  "ios:us:1587650922": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 199,
+      "score": 4.67,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 33
+    }
+  ],
+  "ios:us:6743236882": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 942,
+      "score": 4.77,
+      "estDailyDownloads": 72,
+      "estDailyRevenue": 66
+    }
+  ],
+  "ios:us:1645281275": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 121671,
+      "score": 4.8,
+      "estDailyDownloads": 2636,
+      "estDailyRevenue": 2434
+    }
+  ],
+  "ios:us:1442064951": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 149559,
+      "score": 4.6,
+      "estDailyDownloads": 1638,
+      "estDailyRevenue": 2185
+    }
+  ],
+  "ios:us:1485552989": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 92179,
+      "score": 4.64,
+      "estDailyDownloads": 1130,
+      "estDailyRevenue": 1507
+    }
+  ],
+  "ios:us:6448938098": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 3005,
+      "score": 4.6,
+      "estDailyDownloads": 75,
+      "estDailyRevenue": 100
+    }
+  ],
+  "ios:us:1494686273": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 129463,
+      "score": 4.73,
+      "estDailyDownloads": 1611,
+      "estDailyRevenue": 1488
+    }
+  ],
+  "ios:us:1116645064": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 870665,
+      "score": 4.74,
+      "estDailyDownloads": 7167,
+      "estDailyRevenue": 9559
+    }
+  ],
+  "ios:us:1460772578": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 159444,
+      "score": 4.58,
+      "estDailyDownloads": 1817,
+      "estDailyRevenue": 2424
+    }
+  ],
+  "ios:us:1466987107": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 31787,
+      "score": 4.68,
+      "estDailyDownloads": 367,
+      "estDailyRevenue": 1130
+    }
+  ],
+  "ios:us:516378985": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 77759,
+      "score": 4.83,
+      "estDailyDownloads": 463,
+      "estDailyRevenue": 570
+    }
+  ],
+  "ios:us:6821355754": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 2,
+      "score": 4.5,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 77
+    }
+  ],
+  "ios:us:1197076384": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 14372,
+      "score": 4.71,
+      "estDailyDownloads": 127,
+      "estDailyRevenue": 391
+    }
+  ],
+  "ios:us:705211891": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 9860,
+      "score": 4.69,
+      "estDailyDownloads": 66,
+      "estDailyRevenue": 81
+    }
+  ],
+  "ios:us:624533261": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 369766,
+      "score": 4.76,
+      "estDailyDownloads": 2374,
+      "estDailyRevenue": 7307
+    }
+  ],
+  "ios:us:880017562": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 14399,
+      "score": 4.69,
+      "estDailyDownloads": 101,
+      "estDailyRevenue": 311
+    }
+  ],
+  "ios:us:6827793858": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 1,
+      "score": 5,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 45
+    }
+  ],
+  "ios:us:6760659315": [
+    {
+      "date": "2026-12-23",
+      "rankFree": null,
+      "rankGrossing": null,
+      "ratings": 27,
+      "score": 4.56,
+      "estDailyDownloads": 25,
+      "estDailyRevenue": 77
+    }
+  ]
+}

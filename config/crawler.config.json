@@ -1,0 +1,173 @@
+{
+  "countries": ["us", "vn"],
+  "chartLimit": 40,
+  "quickChartLimit": 15,
+  "nicheSearchLimit": 15,
+  "quickNicheSearchLimit": 8,
+  "historyRetentionDays": 90,
+  "detailFetchConcurrency": 4,
+  "delayBetweenRequestsMs": 250,
+  "bigPublishers": [
+    "voodoo",
+    "saygames",
+    "supercell",
+    "rollic",
+    "azur interactive",
+    "azur games",
+    "miniclip",
+    "playrix",
+    "king",
+    "zynga",
+    "dream games",
+    "habby",
+    "supersonic studios",
+    "crazy labs",
+    "crazylabs",
+    "lion studios",
+    "kwalee",
+    "good job games",
+    "outfit7",
+    "scopely",
+    "electronic arts",
+    "gameloft",
+    "niantic",
+    "mihoyo",
+    "cognosphere",
+    "hoyoverse",
+    "tencent",
+    "level infinite",
+    "garena",
+    "moonton",
+    "roblox",
+    "moon active",
+    "peak",
+    "zynga",
+    "kabam",
+    "netmarble",
+    "nexon",
+    "bandai namco",
+    "nintendo",
+    "sega",
+    "ubisoft",
+    "take-two",
+    "rovio",
+    "wildlife studios",
+    "homa",
+    "abi global",
+    "abi game studio",
+    "zplay",
+    "century games",
+    "lilithgames",
+    "igg.com"
+  ],
+  "microNiches": [
+    {
+      "id": "screw-puzzle",
+      "name": "Screw & Bolt Puzzle",
+      "category": "Puzzle",
+      "keywords": ["screw puzzle", "nuts and bolts", "wood nuts", "screw jam", "screw pin", "unscrew"]
+    },
+    {
+      "id": "goods-water-sort",
+      "name": "Sort Puzzle (Water / Goods / Hexa)",
+      "category": "Puzzle",
+      "keywords": ["water sort", "goods sort", "hexa sort", "ball sort", "color sort", "triple sort", "coffee sort", "sort jam"]
+    },
+    {
+      "id": "bus-traffic-jam",
+      "name": "Bus / Traffic Jam Escape",
+      "category": "Puzzle",
+      "keywords": ["bus jam", "bus out", "traffic escape", "parking jam", "car jam", "bus mania", "bus frenzy"]
+    },
+    {
+      "id": "block-blast",
+      "name": "Block Blast & Grid Puzzle",
+      "category": "Puzzle",
+      "keywords": ["block blast", "block puzzle", "woodoku", "tetris", "brick puzzle", "color block"]
+    },
+    {
+      "id": "match-3d",
+      "name": "Match 3D & Tile Match",
+      "category": "Puzzle",
+      "keywords": ["match 3d", "triple match", "tile match", "mahjong match", "match factory", "zen match"]
+    },
+    {
+      "id": "merge-2",
+      "name": "Merge-2 & Merge Mansion-like",
+      "category": "Casual",
+      "keywords": ["merge mansion", "merge cooking", "merge hotel", "travel town", "gossip harbor", "merge dragons", "merge fables", "merge"]
+    },
+    {
+      "id": "idle-arcade-tycoon",
+      "name": "Idle Arcade & Shop Tycoon",
+      "category": "Simulation",
+      "keywords": ["idle tycoon", "supermarket simulator", "my mini mart", "idle lumber", "idle outlet", "pizza ready", "idle arcade", "shop simulator"]
+    },
+    {
+      "id": "roguelike-td",
+      "name": "Roguelike Tower Defense",
+      "category": "Strategy",
+      "keywords": ["tower defense", "lucky defense", "rush royale", "kingdom rush", "td game", "defense roguelike", "idle tower"]
+    },
+    {
+      "id": "survivor-bullet-heaven",
+      "name": "Survivor / Bullet Heaven",
+      "category": "Action",
+      "keywords": ["survivor.io", "vampire survivors", "bullet echo", "archero", "horde survival", "rogue survivor", "zombie survivor"]
+    },
+    {
+      "id": "cozy-asmr-decor",
+      "name": "Cozy / ASMR / Organizing",
+      "category": "Casual",
+      "keywords": ["cozy", "asmr", "tidy up", "satisgame", "unpacking", "organizing", "room decor", "perfect tidy", "cleaning asmr"]
+    },
+    {
+      "id": "card-roguelike",
+      "name": "Deckbuilder & Card Roguelike",
+      "category": "Card",
+      "keywords": ["deckbuilder", "slay the spire", "balatro", "card roguelike", "solitaire", "uno", "card battle"]
+    },
+    {
+      "id": "word-trivia",
+      "name": "Word & Brain Trivia",
+      "category": "Word",
+      "keywords": ["wordle", "wordscapes", "crossword", "word search", "trivia", "brain test", "associations"]
+    },
+    {
+      "id": "hybrid-rpg-idle",
+      "name": "Idle RPG & Gacha",
+      "category": "Role Playing",
+      "keywords": ["idle rpg", "afk journey", "capybara go", "slime legion", "legend of mushroom", "idle heroes", "auto battler"]
+    },
+    {
+      "id": "4x-slg-survival",
+      "name": "4X Strategy & Survival SLG",
+      "category": "Strategy",
+      "keywords": ["whiteout survival", "last war", "rise of kingdoms", "evony", "state of survival", "kingshot", "dark war survival"]
+    },
+    {
+      "id": "cooking-time-mgmt",
+      "name": "Cooking & Restaurant Sim",
+      "category": "Simulation",
+      "keywords": ["cooking fever", "cooking madness", "good pizza", "cooking diary", "restaurant", "chef", "cafe simulator"]
+    },
+    {
+      "id": "hyper-runner-io",
+      "name": "Hypercasual Runner & .io Arena",
+      "category": "Arcade",
+      "keywords": ["mob control", "hole.io", "paper.io", "snake.io", "crowd city", "bridge race", "subway"]
+    },
+    {
+      "id": "hidden-object-detective",
+      "name": "Hidden Object & Mystery",
+      "category": "Adventure",
+      "keywords": ["hidden object", "found it", "scavenger hunt", "june's journey", "find out", "spot the difference"]
+    },
+    {
+      "id": "pet-life-sim",
+      "name": "Pet, Farm & Life Simulator",
+      "category": "Simulation",
+      "keywords": ["hay day", "township", "talking tom", "cat snack bar", "my cat", "farm simulator", "virtual pet", "life simulator"]
+    }
+  ]
+}

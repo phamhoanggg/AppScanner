@@ -1,0 +1,291 @@
+import { useEffect, useState } from 'react';
+import {
+  Bookmark,
+  ExternalLink,
+  Info,
+  Sparkles,
+  Star,
+  TrendingUp,
+  X,
+} from 'lucide-react';
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { useData } from '../context/DataContext';
+import { confidenceMeta, formatCompact, formatCurrency } from '../lib/format';
+import { analyzeGameWithAI, type StructuredAIAnalysis } from '../lib/aiClient';
+import { AIAnalysisModal } from './AIAnalysisModal';
+
+export function GameDetailDrawer() {
+  const { selectedGame, setSelectedGame, history, watchlistGames, toggleWatchlistGame } = useData();
+  const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [aiResult, setAiResult] = useState<StructuredAIAnalysis | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setAiModalOpen(false);
+    setAiResult(null);
+    setAiError(null);
+    setAiLoading(false);
+  }, [selectedGame?.id]);
+
+  if (!selectedGame) return null;
+
+  const gameHistory = history[selectedGame.id] ?? [];
+  const isSaved = watchlistGames.includes(selectedGame.id);
+  const conf = confidenceMeta(selectedGame.metrics.confidence);
+
+  const handleRunAI = async () => {
+    setAiModalOpen(true);
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      const res = await analyzeGameWithAI(selectedGame);
+      setAiResult(res);
+    } catch (err) {
+      setAiError((err as Error).message);
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs">
+      <div className="w-full max-w-xl bg-[#0F1524] border-l border-slate-800 h-full overflow-y-auto p-6 space-y-6 shadow-2xl">
+        {/* Header */}
+        <div className="flex items-start gap-4">
+          {selectedGame.icon ? (
+            <img
+              src={selectedGame.icon}
+              alt={selectedGame.title}
+              className="w-16 h-16 rounded-2xl object-cover border border-slate-700 shrink-0"
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-2xl bg-slate-800 shrink-0" />
+          )}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] uppercase font-bold px-2 py-0.5 rounded bg-slate-800 text-cyan-300">
+                {selectedGame.platform} • {selectedGame.country}
+              </span>
+              {selectedGame.metrics.isNewRelease && (
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
+                  NEW ({selectedGame.metrics.daysSinceRelease}d)
+                </span>
+              )}
+              <span className={`text-[11px] px-2 py-0.5 rounded border ${conf.badgeClass}`}>
+                {conf.label}
+              </span>
+            </div>
+            <h2 className="text-lg font-bold text-white mt-1 leading-snug">{selectedGame.title}</h2>
+            <p className="text-xs text-slate-400">
+              {selectedGame.developer} • {selectedGame.genre}{' '}
+              {selectedGame.metrics.isBigPublisher ? '(Big Studio)' : '(Indie / Mid-size)'}
+            </p>
+          </div>
+          <button
+            onClick={() => setSelectedGame(null)}
+            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+            aria-label="Đóng"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => toggleWatchlistGame(selectedGame.id)}
+            className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm font-medium border transition ${
+              isSaved
+                ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40'
+                : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-600'
+            }`}
+          >
+            <Bookmark className="w-4 h-4" />
+            {isSaved ? 'Đang theo dõi' : 'Lưu Watchlist'}
+          </button>
+          <a
+            href={selectedGame.url}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100"
+          >
+            Store <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href={`https://appmagic.rocks/top-charts/apps?search=${encodeURIComponent(selectedGame.title)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30"
+          >
+            AppMagic <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        {/* Key Metrics */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div className="text-xs text-slate-400">Est. Lượt tải / ngày</div>
+            <div className="text-xl font-bold text-cyan-300 mt-0.5">
+              {formatCompact(selectedGame.metrics.estDailyDownloads)}
+            </div>
+            <div className="text-[11px] text-slate-500">
+              ~{formatCompact(selectedGame.metrics.estMonthlyDownloads)} / tháng
+            </div>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div className="text-xs text-slate-400">Est. Doanh thu / ngày</div>
+            <div className="text-xl font-bold text-emerald-300 mt-0.5">
+              {formatCurrency(selectedGame.metrics.estDailyRevenue)}
+            </div>
+            <div className="text-[11px] text-slate-500">
+              ~{formatCurrency(selectedGame.metrics.estMonthlyRevenue)} / tháng
+            </div>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div className="text-xs text-slate-400 flex items-center gap-1">
+              <TrendingUp className="w-3.5 h-3.5 text-amber-400" /> Momentum Score
+            </div>
+            <div className="text-xl font-bold text-white mt-0.5">
+              {selectedGame.metrics.momentumScore}
+              <span className="text-xs text-slate-500 font-normal"> / 100</span>
+            </div>
+            <div className="text-[11px] text-slate-500">
+              Velocity: +{selectedGame.metrics.ratingVelocity} ratings/ngày
+            </div>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div className="text-xs text-slate-400 flex items-center gap-1">
+              <Star className="w-3.5 h-3.5 text-amber-400" /> Rating & Tuổi game
+            </div>
+            <div className="text-xl font-bold text-white mt-0.5">
+              {selectedGame.score > 0 ? `${selectedGame.score}★` : '—'}
+              <span className="text-xs text-slate-500 font-normal ml-1.5">
+                ({formatCompact(selectedGame.ratings)})
+              </span>
+            </div>
+            <div className="text-[11px] text-slate-500">
+              Phát hành: {selectedGame.released ?? 'Không rõ'}
+            </div>
+          </div>
+        </div>
+
+        {/* Estimation Transparency */}
+        <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 text-xs text-slate-400 flex items-start gap-2">
+          <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+          <div>
+            <span className="text-slate-200 font-medium">Cơ sở ước tính: </span>
+            {selectedGame.metrics.estimationBasis || 'Heuristic từ metadata Store'}
+          </div>
+        </div>
+
+        {/* History Chart */}
+        <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div className="text-sm font-semibold text-white mb-3">
+            Lịch sử ước tính lượt tải & doanh thu ({gameHistory.length} ngày ghi nhận)
+          </div>
+          {gameHistory.length >= 2 ? (
+            <div className="h-44">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={gameHistory}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                  <XAxis dataKey="date" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#0f172a',
+                      border: '1px solid #334155',
+                      borderRadius: '0.75rem',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="estDailyDownloads"
+                    name="Est. Downloads/ngày"
+                    stroke="#22d3ee"
+                    strokeWidth={2}
+                    dot={{ r: 3 }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="estDailyRevenue"
+                    name="Est. Revenue ($/ngày)"
+                    stroke="#34d399"
+                    strokeWidth={2}
+                    dot={{ r: 3 }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          ) : (
+            <div className="text-xs text-slate-400 py-4 text-center">
+              Cần &ge; 2 ngày dữ liệu để vẽ biểu đồ xu hướng.
+            </div>
+          )}
+        </div>
+
+        {/* Monetization & Ranks */}
+        <div className="grid grid-cols-2 gap-3 text-xs">
+          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+            <div className="text-slate-400 font-medium">Thứ hạng hiện tại</div>
+            <div>Top Free: {selectedGame.chartRanks.topFree ? `#${selectedGame.chartRanks.topFree}` : '—'}</div>
+            <div>Top Grossing: {selectedGame.chartRanks.topGrossing ? `#${selectedGame.chartRanks.topGrossing}` : '—'}</div>
+            <div>Top Paid: {selectedGame.chartRanks.topPaid ? `#${selectedGame.chartRanks.topPaid}` : '—'}</div>
+          </div>
+          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+            <div className="text-slate-400 font-medium">Kiếm tiền (Monetization)</div>
+            <div>Giá: {selectedGame.free ? 'Miễn phí' : `$${selectedGame.price}`}</div>
+            <div>IAP: {selectedGame.offersIAP ? selectedGame.iapRange || 'Có' : 'Không'}</div>
+            <div>Quảng cáo: {selectedGame.adSupported ? 'Có Ads' : 'Không rõ'}</div>
+          </div>
+        </div>
+
+        {/* Sample Complaints */}
+        {selectedGame.sampleComplaints && selectedGame.sampleComplaints.length > 0 && (
+          <div className="p-4 rounded-xl bg-rose-500/5 border border-rose-500/20 space-y-2">
+            <div className="text-xs font-semibold text-rose-300 uppercase tracking-wider">
+              Pain-points từ review 1–3 sao
+            </div>
+            <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
+              {selectedGame.sampleComplaints.map((c, idx) => (
+                <li key={idx}>"{c}"</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* On-Demand AI Trigger */}
+        <div className="p-3.5 rounded-xl bg-gradient-to-br from-cyan-500/10 to-emerald-500/5 border border-cyan-500/30 flex items-center justify-between">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-cyan-200">
+            <Sparkles className="w-4 h-4 text-cyan-400" /> Phân tích chuyên sâu bằng AI
+          </div>
+          <button
+            onClick={handleRunAI}
+            disabled={aiLoading}
+            className="px-3.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 text-xs font-bold transition"
+          >
+            {aiLoading ? 'Đang chạy...' : 'Chạy AI'}
+          </button>
+        </div>
+      </div>
+
+      <AIAnalysisModal
+        open={aiModalOpen}
+        onClose={() => setAiModalOpen(false)}
+        loading={aiLoading}
+        error={aiError}
+        data={aiResult}
+        onRetry={handleRunAI}
+      />
+    </div>
+  );
+}

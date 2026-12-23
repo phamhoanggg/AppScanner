@@ -1,0 +1,37 @@
+{
+  "name": "appscanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile Game Market Intelligence — Daily crawler, trend tracker, and Blue Ocean niche finder",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "crawl": "tsx scripts/crawl.ts",
+    "crawl:quick": "tsx scripts/crawl.ts --quick",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "recharts": "^2.15.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "@vitejs/plugin-react": "^4.4.1",
+    "app-store-scraper": "^0.18.0",
+    "google-play-scraper": "^10.1.4",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}
