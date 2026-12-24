@@ -4,6 +4,8 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
+  Rectangle,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -40,12 +42,36 @@ export function TrendingPage() {
   }, [filteredGames, tab]);
 
   const chartData = useMemo(() => {
-    return ranked.slice(0, 10).map((g) => ({
-      name: g.title.length > 16 ? `${g.title.slice(0, 15)}…` : g.title,
-      downloads: g.metrics.estDailyDownloads,
-      revenue: g.metrics.estDailyRevenue,
-      momentum: g.metrics.momentumScore,
-    }));
+    const top10 = ranked.slice(0, 10);
+    const titleCounts = new Map<string, number>();
+    const titlePlatformCounts = new Map<string, number>();
+    for (const g of top10) {
+      titleCounts.set(g.title, (titleCounts.get(g.title) ?? 0) + 1);
+      const tp = `${g.title}::${g.platform}`;
+      titlePlatformCounts.set(tp, (titlePlatformCounts.get(tp) ?? 0) + 1);
+    }
+
+    return top10.map((g) => {
+      const hasDupTitle = (titleCounts.get(g.title) ?? 0) > 1;
+      const hasDupSameOs = (titlePlatformCounts.get(`${g.title}::${g.platform}`) ?? 0) > 1;
+      const baseName = g.title.length > 13 ? `${g.title.slice(0, 12)}…` : g.title;
+      const osTag = g.platform === 'android' ? 'AND' : 'iOS';
+      const suffix = hasDupSameOs
+        ? ` (${osTag}·${g.country.toUpperCase()})`
+        : hasDupTitle
+          ? ` (${osTag})`
+          : '';
+      return {
+        id: g.id,
+        name: `${baseName}${suffix}`,
+        fullTitle: g.title,
+        platform: g.platform,
+        country: g.country.toUpperCase(),
+        downloads: g.metrics.estDailyDownloads,
+        revenue: g.metrics.estDailyRevenue,
+        momentum: g.metrics.momentumScore,
+      };
+    });
   }, [ranked]);
 
   if (loading) return <div className="py-20 text-center text-slate-400">Đang tải...</div>;
@@ -79,12 +105,22 @@ export function TrendingPage() {
 
       {/* Top 10 Chart */}
       <div className="p-5 rounded-2xl bg-[#111827] border border-slate-800/80">
-        <div className="text-sm font-semibold text-white mb-4">
-          Top 10 — {tab === 'topGrossing' ? 'Ước tính Doanh thu/ngày ($)' : 'Ước tính Lượt tải/ngày'}
+        <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <div className="text-sm font-semibold text-white">
+            Top 10 — {tab === 'topGrossing' ? 'Ước tính Doanh thu/ngày ($)' : 'Ước tính Lượt tải/ngày'}
+          </div>
+          <div className="flex items-center gap-3 text-xs">
+            <span className="flex items-center gap-1.5 text-emerald-300">
+              <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" /> Android
+            </span>
+            <span className="flex items-center gap-1.5 text-sky-300">
+              <span className="w-2.5 h-2.5 rounded-sm bg-sky-500" /> iOS
+            </span>
+          </div>
         </div>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} margin={{ top: 5, right: 16, left: 0, bottom: 20 }}>
+            <BarChart data={chartData} margin={{ top: 5, right: 16, left: 0, bottom: 24 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
               <XAxis
                 dataKey="name"
@@ -96,24 +132,56 @@ export function TrendingPage() {
               <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
               <Tooltip
                 cursor={false}
-                contentStyle={{
-                  backgroundColor: '#0f172a',
-                  border: '1px solid #334155',
-                  borderRadius: '0.75rem',
-                  fontSize: '12px',
+                content={({ active, payload }) => {
+                  if (!active || !payload?.length) return null;
+                  const item = payload[0].payload;
+                  const isAndroid = item.platform === 'android';
+                  return (
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-700 shadow-xl text-xs space-y-1">
+                      <div className="font-bold text-white">{item.fullTitle}</div>
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                            isAndroid
+                              ? 'bg-emerald-500/20 text-emerald-300'
+                              : 'bg-sky-500/20 text-sky-300'
+                          }`}
+                        >
+                          {isAndroid ? 'Android' : 'iOS'}
+                        </span>
+                        <span className="text-slate-400">{item.country}</span>
+                      </div>
+                      <div className="text-cyan-300 font-semibold">
+                        {tab === 'topGrossing'
+                          ? `Est. Doanh thu: ${formatCurrency(item.revenue)}/ngày`
+                          : `Est. Lượt tải: ${formatCompact(item.downloads)}/ngày`}
+                      </div>
+                    </div>
+                  );
                 }}
               />
               <Bar
                 dataKey={tab === 'topGrossing' ? 'revenue' : 'downloads'}
-                name={tab === 'topGrossing' ? 'Est. Revenue ($/ngày)' : 'Est. Downloads/ngày'}
-                fill={tab === 'topGrossing' ? '#059669' : '#0891b2'}
-                activeBar={{
-                  fill: tab === 'topGrossing' ? '#34d399' : '#22d3ee',
-                  stroke: tab === 'topGrossing' ? '#a7f3d0' : '#a5f3fc',
-                  strokeWidth: 1,
-                }}
                 radius={[6, 6, 0, 0]}
-              />
+                activeBar={(props: any) => {
+                  const isAndroid = props?.payload?.platform === 'android';
+                  return (
+                    <Rectangle
+                      {...props}
+                      fill={isAndroid ? '#34d399' : '#38bdf8'}
+                      stroke={isAndroid ? '#a7f3d0' : '#bae6fd'}
+                      strokeWidth={1}
+                    />
+                  );
+                }}
+              >
+                {chartData.map((entry) => (
+                  <Cell
+                    key={entry.id}
+                    fill={entry.platform === 'android' ? '#059669' : '#0284c7'}
+                  />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
