@@ -13,12 +13,14 @@ import {
 } from 'recharts';
 import { useData } from '../context/DataContext';
 import { formatCompact, formatCurrency, gameLabelMeta } from '../lib/format';
+import { useIsMobile } from '../lib/useIsMobile';
 
 type Tab = 'rising' | 'breakout' | 'topFree' | 'topGrossing';
 
 export function TrendingPage() {
   const { filteredGames, setSelectedGame, loading } = useData();
   const [tab, setTab] = useState<Tab>('rising');
+  const isMobile = useIsMobile();
 
   const ranked = useMemo(() => {
     if (tab === 'topFree') {
@@ -118,18 +120,53 @@ export function TrendingPage() {
             </span>
           </div>
         </div>
-        <div className="h-64">
+        <div className={isMobile ? 'h-80' : 'h-64'}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} margin={{ top: 5, right: 16, left: 0, bottom: 24 }}>
+            <BarChart
+              data={chartData}
+              layout={isMobile ? 'vertical' : 'horizontal'}
+              margin={
+                isMobile
+                  ? { top: 4, right: 16, left: 4, bottom: 4 }
+                  : { top: 5, right: 16, left: 4, bottom: 28 }
+              }
+            >
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis
-                dataKey="name"
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
-                interval={0}
-                angle={-15}
-                textAnchor="end"
-              />
-              <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+              {isMobile ? (
+                <>
+                  <XAxis
+                    type="number"
+                    tick={{ fill: '#94a3b8', fontSize: 10 }}
+                    tickFormatter={(v) =>
+                      tab === 'topGrossing' ? formatCurrency(Number(v)) : formatCompact(Number(v))
+                    }
+                  />
+                  <YAxis
+                    type="category"
+                    dataKey="name"
+                    width={118}
+                    tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                    interval={0}
+                  />
+                </>
+              ) : (
+                <>
+                  <XAxis
+                    dataKey="name"
+                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    interval={0}
+                    angle={-22}
+                    textAnchor="end"
+                    height={56}
+                  />
+                  <YAxis
+                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    tickFormatter={(v) =>
+                      tab === 'topGrossing' ? formatCurrency(Number(v)) : formatCompact(Number(v))
+                    }
+                  />
+                </>
+              )}
               <Tooltip
                 cursor={false}
                 content={({ active, payload }) => {
@@ -162,7 +199,8 @@ export function TrendingPage() {
               />
               <Bar
                 dataKey={tab === 'topGrossing' ? 'revenue' : 'downloads'}
-                radius={[6, 6, 0, 0]}
+                radius={isMobile ? [0, 6, 6, 0] : [6, 6, 0, 0]}
+                barSize={isMobile ? 16 : undefined}
                 activeBar={(props: any) => {
                   const isAndroid = props?.payload?.platform === 'android';
                   return (

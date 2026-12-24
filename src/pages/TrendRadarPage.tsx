@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { useData } from '../context/DataContext';
 import { formatCompact } from '../lib/format';
+import { useIsMobile } from '../lib/useIsMobile';
 import { analyzeTrendsWithAI, type StructuredAIAnalysis } from '../lib/aiClient';
 import { AIAnalysisModal } from '../components/AIAnalysisModal';
 
@@ -28,6 +29,7 @@ const CHANNEL_LABELS: Record<string, string> = {
 
 export function TrendRadarPage() {
   const { trends, loading } = useData();
+  const isMobile = useIsMobile();
   const [tab, setTab] = useState<TrendTab>('wechat');
   const [searchChannel, setSearchChannel] = useState<'all' | 'youtube' | 'google_play' | 'google'>('all');
   const [aiModalOpen, setAiModalOpen] = useState(false);
@@ -108,18 +110,42 @@ export function TrendRadarPage() {
       {trends.keywordSpikes.length > 0 && (
         <div className="p-4 rounded-2xl bg-[#111827] border border-slate-800/80 space-y-3">
           <div className="text-sm font-semibold text-white">Keyword & Mechanic Spike Score</div>
-          <div className="h-56">
+          <div className={isMobile ? 'h-72' : 'h-56'}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={trends.keywordSpikes.slice(0, 10)} margin={{ top: 5, right: 12, left: 0, bottom: 16 }}>
+              <BarChart
+                data={trends.keywordSpikes.slice(0, 10)}
+                layout={isMobile ? 'vertical' : 'horizontal'}
+                margin={
+                  isMobile
+                    ? { top: 4, right: 16, left: 4, bottom: 4 }
+                    : { top: 5, right: 12, left: 0, bottom: 20 }
+                }
+              >
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis
-                  dataKey="keyword"
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
-                  interval={0}
-                  angle={-15}
-                  textAnchor="end"
-                />
-                <YAxis domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                {isMobile ? (
+                  <>
+                    <XAxis type="number" domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 10 }} />
+                    <YAxis
+                      type="category"
+                      dataKey="keyword"
+                      width={110}
+                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                      interval={0}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <XAxis
+                      dataKey="keyword"
+                      tick={{ fill: '#94a3b8', fontSize: 11 }}
+                      interval={0}
+                      angle={-18}
+                      textAnchor="end"
+                      height={52}
+                    />
+                    <YAxis domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  </>
+                )}
                 <Tooltip
                   cursor={false}
                   contentStyle={{
@@ -133,8 +159,9 @@ export function TrendRadarPage() {
                   dataKey="spikeScore"
                   name="Spike Score"
                   fill="#0891b2"
+                  barSize={isMobile ? 16 : undefined}
                   activeBar={{ fill: '#22d3ee', stroke: '#a5f3fc', strokeWidth: 1 }}
-                  radius={[6, 6, 0, 0]}
+                  radius={isMobile ? [0, 6, 6, 0] : [6, 6, 0, 0]}
                 />
               </BarChart>
             </ResponsiveContainer>

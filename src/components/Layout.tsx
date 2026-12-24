@@ -82,16 +82,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="sticky top-0 z-20 h-16 px-4 lg:px-6 border-b border-slate-800/80 bg-[#0B0F19]/90 backdrop-blur flex items-center justify-between gap-3">
-          {/* Mobile nav pills */}
-          <div className="flex lg:hidden items-center gap-1.5 overflow-x-auto">
-            {NAV_ITEMS.slice(0, 5).map(({ to, label, icon: Icon }) => (
+        <header className="sticky top-0 z-20 px-4 lg:px-6 py-2.5 lg:py-0 lg:h-16 border-b border-slate-800/80 bg-[#0B0F19]/90 backdrop-blur flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+          {/* Mobile nav pills (full-width scrollable row) */}
+          <div className="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-0.5">
+            {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap ${
+                  `flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap shrink-0 ${
                     isActive ? 'bg-cyan-500/20 text-cyan-300' : 'text-slate-400 hover:bg-slate-800'
                   }`
                 }
@@ -105,7 +105,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="hidden lg:block" />
 
           {/* Global Filters */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center justify-between lg:justify-end gap-2 shrink-0">
             <div className="flex items-center rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-xs">
               {(['all', 'android', 'ios'] as const).map((p) => (
                 <button
