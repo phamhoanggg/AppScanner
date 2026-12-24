@@ -10,6 +10,7 @@ import {
   YAxis,
 } from 'recharts';
 import { useData } from '../context/DataContext';
+import { formatCompact } from '../lib/format';
 import { analyzeTrendsWithAI, type StructuredAIAnalysis } from '../lib/aiClient';
 import { AIAnalysisModal } from '../components/AIAnalysisModal';
 
@@ -234,6 +235,16 @@ export function TrendRadarPage() {
                 <div className="flex items-center gap-2 flex-wrap text-[11px] text-slate-400">
                   <span className="text-cyan-400 font-medium">{item.sourceName}</span>
                   <span>• {item.publishedAt}</span>
+                  {item.engagement?.views !== undefined && (
+                    <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px] font-semibold">
+                      {formatCompact(item.engagement.views)} views
+                    </span>
+                  )}
+                  {item.engagement?.upvotes !== undefined && (
+                    <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-semibold">
+                      ▲ {formatCompact(item.engagement.upvotes)} • {item.engagement.comments ?? 0} cmt
+                    </span>
+                  )}
                   {item.tags.map((tag) => (
                     <span
                       key={tag}

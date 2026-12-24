@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-23",
-  "generatedAt": "2026-12-23T09:02:19.854Z",
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T02:02:14.948Z",
   "summary": {
     "totalSignals": 34,
     "wechatChinaCount": 8,
     "socialViralCount": 26,
     "searchSuggestionsCount": 68,
-    "newSpikesCount": 0
+    "newSpikesCount": 3
   },
   "keywordSpikes": [
     {
@@ -410,6 +410,13 @@
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
+      "term": "cozy game restoration",
+      "seed": "cozy game",
+      "channel": "youtube",
+      "isNew": true,
+      "matchedNicheId": "cozy-asmr-decor"
+    },
+    {
       "term": "cozy game switch",
       "seed": "cozy game",
       "channel": "youtube",
@@ -418,13 +425,6 @@
     },
     {
       "term": "cozy game pc",
-      "seed": "cozy game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
-      "term": "cozy game mobile",
       "seed": "cozy game",
       "channel": "youtube",
       "isNew": false,
@@ -445,10 +445,10 @@
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "term": "cozy game android",
+      "term": "cozy game steam",
       "seed": "cozy game",
       "channel": "google",
-      "isNew": false,
+      "isNew": true,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
@@ -459,14 +459,14 @@
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "term": "cozy game on steam",
+      "term": "cozy game puzzle",
       "seed": "cozy game",
       "channel": "google",
-      "isNew": false,
+      "isNew": true,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "term": "cozy game mobile",
+      "term": "cozy game android",
       "seed": "cozy game",
       "channel": "google",
       "isNew": false,
@@ -582,24 +582,24 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:6:WeChat Mini Games Hits 1B Users,",
-      "title": "WeChat Mini Games Hits 1B Users, Becomes Global Magnet for Game Developers - iChongqing",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMjE5SkZzR2h2MGJxUi13SWwycUxSSV9vd295dW1mNEswOW9EYTdIZURSY2NxempVdzNTUDJaaFZiZW9jQ1NBMXR0MXMxSU0tb0ZoVVhkSFBPUjc3anF6aklFN1NKTGh3VUROeEd1U1hBTUZMUVdyQjZjRVduZzY4cUEtTTNMeDgwYlhrektNUU1aMmtwRVI0cUljc1lWb2xXVEpfNllOWnVuTldDNWlFOEk3NNIBuAFBVV95cUxPOER1ZG1SSEp4VDM2WTAyREZHYlJFbndqTjBhcDdHOHMzQ0N4NVZDbDlfaTRGdU9QNy1GeTN4T203ZXJsbmZUOUFLcXdDdExXZHNkVWNUd2pXYm5VdGlvN1FXMEVkU1pDMC0yekJxeTltUWNqOTczTzdMZTc3bW1XNjg1amFhaEVPMlRWa2w3VFFiWlZKOUdHX09DZ0xzS2pFUVZobU1DSWNyQ2R6RFVtUnBRTHdGMjhs?oc=5",
+      "id": "wechat_china:6:Apple and Tencent agree to 15% f",
+      "title": "Apple and Tencent agree to 15% fee on WeChat mini game purchases - The Business Times",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNakY1LTBETUJwQXd2dW9XbVBJVHpuc2tMaVR2cllaTEFPSFpxakFqNmNjM1Q4SldrQ1ZvRGprbFRkMHBPXzlHLVdPOXhWbVJyRXhoQzRUOF9oSVM3VnVlZVd3c1B3d3ZmTnRFMl9EMkxZcHRaNzVmSC1ZV2FpaDZBemJqMTNCZTFDVENwQWdxY0c3cTdKYUJKczZDR3VGdFVPQzI2NExaLXhoa0pIRUJHVHNJeXNUZGsybDFNUC1yT2dDd3Vj?oc=5",
       "sourceName": "Google News • WeChat Mini-Game",
       "sourceType": "wechat_china",
-      "publishedAt": "2025-07-02",
+      "publishedAt": "2025-11-13",
       "tags": [
         "WeChat Mini-Game"
       ],
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:7:Apple and Tencent agree to 15% f",
-      "title": "Apple and Tencent agree to 15% fee on WeChat mini game purchases - The Business Times",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNakY1LTBETUJwQXd2dW9XbVBJVHpuc2tMaVR2cllaTEFPSFpxakFqNmNjM1Q4SldrQ1ZvRGprbFRkMHBPXzlHLVdPOXhWbVJyRXhoQzRUOF9oSVM3VnVlZVd3c1B3d3ZmTnRFMl9EMkxZcHRaNzVmSC1ZV2FpaDZBemJqMTNCZTFDVENwQWdxY0c3cTdKYUJKczZDR3VGdFVPQzI2NExaLXhoa0pIRUJHVHNJeXNUZGsybDFNUC1yT2dDd3Vj?oc=5",
+      "id": "wechat_china:7:WeChat Mini Games Hits 1B Users,",
+      "title": "WeChat Mini Games Hits 1B Users, Becomes Global Magnet for Game Developers - iChongqing",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMjE5SkZzR2h2MGJxUi13SWwycUxSSV9vd295dW1mNEswOW9EYTdIZURSY2NxempVdzNTUDJaaFZiZW9jQ1NBMXR0MXMxSU0tb0ZoVVhkSFBPUjc3anF6aklFN1NKTGh3VUROeEd1U1hBTUZMUVdyQjZjRVduZzY4cUEtTTNMeDgwYlhrektNUU1aMmtwRVI0cUljc1lWb2xXVEpfNllOWnVuTldDNWlFOEk3NNIBuAFBVV95cUxPOER1ZG1SSEp4VDM2WTAyREZHYlJFbndqTjBhcDdHOHMzQ0N4NVZDbDlfaTRGdU9QNy1GeTN4T203ZXJsbmZUOUFLcXdDdExXZHNkVWNUd2pXYm5VdGlvN1FXMEVkU1pDMC0yekJxeTltUWNqOTczTzdMZTc3bW1XNjg1amFhaEVPMlRWa2w3VFFiWlZKOUdHX09DZ0xzS2pFUVZobU1DSWNyQ2R6RFVtUnBRTHdGMjhs?oc=5",
       "sourceName": "Google News • WeChat Mini-Game",
       "sourceType": "wechat_china",
-      "publishedAt": "2025-11-13",
+      "publishedAt": "2025-07-02",
       "tags": [
         "WeChat Mini-Game"
       ],
@@ -648,22 +648,22 @@
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:4:Only 15% of mobile game whales s",
-      "title": "Only 15% of mobile game whales show up at launch - Business of Apps",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRjRzLUVaeWh5NlJ4d0pEU1U3X0pBNXVfakpIUHhteDhkM21Rbmp0SS1zWmJXUEpKaXhmMkFPTF8zWFZGc1pMLWVDMzVOWkN3RldCYXpzSHJleWwyNi1ZdmR6S3BHTVdFSlZ1OFNoZ05nd0h6MFFiWkF6Z1BIMEdxcnF6Q3V6UVl3UVBHME9n?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-11-26",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:5:Singular: Trends in Mobile Game ",
+      "id": "social_viral:4:Singular: Trends in Mobile Game ",
       "title": "Singular: Trends in Mobile Game Marketing in Q2'26 - powered by Mellow - Substack",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNQXBJV0FVRFZqUlBxUFJQcFQzcF91ZDB3Q2JESFRSc0VqZllZSG1BVDBOakNxb2xlRVpPWmxYV3h3Qndvc1dRODdUSl9IaFV6ZGdZMGhpYmhYdm5xaGdISTg1WFdOWWt4RkRZeHZPYXhTeURQUEVLNmhRYnF3ellRVHowTWJOU1I0Qmc?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
       "publishedAt": "2026-10-05",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:5:Only 15% of mobile game whales s",
+      "title": "Only 15% of mobile game whales show up at launch - Business of Apps",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRjRzLUVaeWh5NlJ4d0pEU1U3X0pBNXVfakpIUHhteDhkM21Rbmp0SS1zWmJXUEpKaXhmMkFPTF8zWFZGc1pMLWVDMzVOWkN3RldCYXpzSHJleWwyNi1ZdmR6S3BHTVdFSlZ1OFNoZ05nd0h6MFFiWkF6Z1BIMEdxcnF6Q3V6UVl3UVBHME9n?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-11-26",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -684,7 +684,17 @@
       ]
     },
     {
-      "id": "social_viral:7:UK watchdog bans 3 Kingshot mobi",
+      "id": "social_viral:7:Mobile Game Engine Market - Futu",
+      "title": "Mobile Game Engine Market - Future Market Insights",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1Gbk9Kc05Ibnlnd19NanEzUlZXa1RPbEpXejNEZHlLTDdPTGNXWmEwSDMxcnZXX2FXSnM2VjFYT3lzanNORlc5ZGVPbGt0MkhTWGpvZ3lKaHg5cHRWVUNMdHZlaG1Cc1o5V3lXM3pVV1NzSDNZalIwVGdB?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-08-05",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:8:UK watchdog bans 3 Kingshot mobi",
       "title": "UK watchdog bans 3 Kingshot mobile game ads over misleading gameplay - PPC Land",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcGxhVHlBOFd5a09uQkp4c3dPZUpQNW42bzVIcEJzSDRaNy1VRUpkcVlkdTc2ZHkxVUlJeUFjeE9zWVVMeE9oTGM1aVc2aGNpZFhFemtMdEp1akVWVzY2Q0hZM1BoVU1uZnhqSmlFUTFrNVk3MklWWVo5T3BxclYwWk5nemZaSWpIYVAwblVFNA?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
@@ -696,16 +706,6 @@
       "matchedNicheIds": [
         "4x-slg-survival"
       ]
-    },
-    {
-      "id": "social_viral:8:Mobile Game Engine Market - Futu",
-      "title": "Mobile Game Engine Market - Future Market Insights",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1Gbk9Kc05Ibnlnd19NanEzUlZXa1RPbEpXejNEZHlLTDdPTGNXWmEwSDMxcnZXX2FXSnM2VjFYT3lzanNORlc5ZGVPbGt0MkhTWGpvZ3lKaHg5cHRWVUNMdHZlaG1Cc1o5V3lXM3pVV1NzSDNZalIwVGdB?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-08-05",
-      "tags": [],
-      "matchedNicheIds": []
     },
     {
       "id": "social_viral:9:Most Played Video Games Right No",

@@ -10,13 +10,13 @@ import {
   YAxis,
 } from 'recharts';
 import { useData } from '../context/DataContext';
-import { formatCompact, formatCurrency } from '../lib/format';
+import { formatCompact, formatCurrency, gameLabelMeta } from '../lib/format';
 
-type Tab = 'momentum' | 'topFree' | 'topGrossing';
+type Tab = 'rising' | 'breakout' | 'topFree' | 'topGrossing';
 
 export function TrendingPage() {
   const { filteredGames, setSelectedGame, loading } = useData();
-  const [tab, setTab] = useState<Tab>('momentum');
+  const [tab, setTab] = useState<Tab>('rising');
 
   const ranked = useMemo(() => {
     if (tab === 'topFree') {
@@ -29,7 +29,14 @@ export function TrendingPage() {
         .filter((g) => g.chartRanks.topGrossing !== undefined)
         .sort((a, b) => (a.chartRanks.topGrossing ?? 999) - (b.chartRanks.topGrossing ?? 999));
     }
-    return [...filteredGames].sort((a, b) => b.metrics.momentumScore - a.metrics.momentumScore);
+    if (tab === 'breakout') {
+      return filteredGames
+        .filter((g) => (g.metrics.labels ?? []).includes('breakout_candidate'))
+        .sort((a, b) => (b.metrics.risingScore ?? b.metrics.momentumScore) - (a.metrics.risingScore ?? a.metrics.momentumScore));
+    }
+    return [...filteredGames].sort(
+      (a, b) => (b.metrics.risingScore ?? b.metrics.momentumScore) - (a.metrics.risingScore ?? a.metrics.momentumScore)
+    );
   }, [filteredGames, tab]);
 
   const chartData = useMemo(() => {
@@ -52,7 +59,8 @@ export function TrendingPage() {
 
         <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800 text-xs self-start">
           {[
-            { id: 'momentum', label: 'Biggest Movers' },
+            { id: 'rising', label: 'Rising' },
+            { id: 'breakout', label: 'Breakout' },
             { id: 'topFree', label: 'Top Free' },
             { id: 'topGrossing', label: 'Top Grossing' },
           ].map((t) => (
@@ -118,9 +126,9 @@ export function TrendingPage() {
             <tr>
               <th className="px-4 py-3 w-16">#</th>
               <th className="px-4 py-3">Game</th>
-              <th className="px-4 py-3">Thể loại</th>
+              <th className="px-4 py-3">Nhãn & Lý do</th>
               <th className="px-4 py-3 text-center">Biến động</th>
-              <th className="px-4 py-3 text-right">Momentum</th>
+              <th className="px-4 py-3 text-right">Rising</th>
               <th className="px-4 py-3 text-right">Est. Tải/ngày</th>
               <th className="px-4 py-3 text-right">Est. Doanh thu/ngày</th>
             </tr>
@@ -160,7 +168,24 @@ export function TrendingPage() {
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">{g.genre}</span>
+                    <div className="flex items-center gap-1 flex-wrap">
+                      {(g.metrics.labels ?? []).slice(0, 2).map((lbl) => {
+                        const m = gameLabelMeta(lbl);
+                        return (
+                          <span
+                            key={lbl}
+                            className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${m.badgeClass}`}
+                          >
+                            {m.text}
+                          </span>
+                        );
+                      })}
+                    </div>
+                    {g.metrics.whyDetected?.[0] && (
+                      <div className="text-[11px] text-slate-400 mt-0.5 truncate max-w-[190px]">
+                        {g.metrics.whyDetected[0]}
+                      </div>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-center">
                     {delta && delta > 0 ? (
@@ -178,7 +203,7 @@ export function TrendingPage() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <span className="inline-block px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 font-mono text-xs font-bold">
-                      {g.metrics.momentumScore}
+                      {g.metrics.risingScore ?? g.metrics.momentumScore}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right font-semibold text-white">

@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T02:02:14.949Z",
+  "countries": [
+    "us"
+  ],
+  "kpis": {
+    "totalGamesTracked": 211,
+    "newReleases30d": 7,
+    "androidGames": 105,
+    "iosGames": 106,
+    "totalEstDailyDownloads": 4009626,
+    "totalEstDailyRevenue": 5241399,
+    "blueOceanNicheCount": 2
+  },
+  "topNewBreakouts": [
+    "android:us:com.CircleGames.TidyRoom",
+    "ios:us:6831317859",
+    "android:us:find.tidy.house.sort.puzzle.game",
+    "ios:us:6829605223",
+    "android:us:com.tinybuild.restory",
+    "ios:us:6849102977",
+    "ios:us:6783300653",
+    "ios:us:6841177668"
+  ],
+  "topMomentumMovers": [
+    "ios:us:6831317859",
+    "android:us:com.CircleGames.TidyRoom",
+    "ios:us:6849102977",
+    "ios:us:6829605223",
+    "android:us:find.tidy.house.sort.puzzle.game",
+    "ios:us:431946152",
+    "android:us:com.roblox.client",
+    "android:us:com.oakever.meowdoku"
+  ],
+  "topGrossingLeaders": [
+    "android:us:com.scopely.monopolygo",
+    "ios:us:1621328561",
+    "android:us:com.roblox.client",
+    "ios:us:431946152",
+    "android:us:com.dreamgames.royalmatch",
+    "ios:us:1482155847",
+    "android:us:com.king.candycrushsaga",
+    "ios:us:1623318294"
+  ],
+  "spotlightNicheIds": [
+    "bus-traffic-jam",
+    "goods-water-sort",
+    "block-blast",
+    "merge-2",
+    "cozy-asmr-decor"
+  ],
+  "aiInsight": {
+    "provider": "rule_based",
+    "generatedAt": "2026-12-24T02:02:14.949Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-24 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~4969 rating/ngày (~139,284 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Bus / Traffic Jam Escape\" đang dẫn đầu bảng Opportunity Score (50/100) với mức cạnh tranh 46/100 và tỉ lệ game mới lọt top đạt 13%.",
+    "trendingHighlights": [
+      "Tidy Room! (Puzzle • IOS): Momentum 87/100, ước tính ~112,605 tải/ngày & ~$73,576/ngày.",
+      "Tidy Room! (Puzzle • ANDROID): Momentum 85/100, ước tính ~139,284 tải/ngày & ~$91,008/ngày.",
+      "Light Wars AR Laser Tag Party (Action • IOS): tăng +9 bậc Top Free, ước tính ~21,887 tải/ngày & ~$15,601/ngày."
+    ],
+    "nicheOpportunities": [
+      {
+        "nicheName": "Bus / Traffic Jam Escape",
+        "whyNow": "Opportunity 50/100 (Demand 76, Competition 46). 81% là studio vừa/nhỏ và 13% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.6★ (Quality Gap 11/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.6★ hiện tại."
+      },
+      {
+        "nicheName": "Sort Puzzle (Water / Goods / Hexa)",
+        "whyNow": "Opportunity 49/100 (Demand 88, Competition 59). 96% là studio vừa/nhỏ và 8% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.73★ (Quality Gap 1/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Sort Puzzle (Water / Goods / Hexa)\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.73★ hiện tại."
+      },
+      {
+        "nicheName": "Block Blast & Grid Puzzle",
+        "whyNow": "Opportunity 49/100 (Demand 90, Competition 62). 95% là studio vừa/nhỏ và 0% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "**Edit at bottom** This is a really solid game, ads aren't too frequent, my only complaint is that in the classic mode you can't pick which colors the pieces are. It changes automa",
+          "This game was fun at first. But the ads are infuriating, one every level! If you play in airplane mode it's fine for a few levels but then they become impossible to win untill you "
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Block Blast & Grid Puzzle\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.6★ hiện tại."
+      }
+    ],
+    "watchouts": [
+      "Các ngách Red Ocean có tỉ lệ Big Publisher > 50% đòi hỏi ngân sách UA rất lớn — nên tránh đối đầu trực diện nếu làm team indie/nhỏ.",
+      "Chỉ số lượt tải & doanh thu được ước tính từ bảng xếp hạng và tốc độ rating, nên kết hợp theo dõi liên tục 5–7 ngày trước khi chốt ý tưởng sản phẩm."
+    ]
+  }
+}

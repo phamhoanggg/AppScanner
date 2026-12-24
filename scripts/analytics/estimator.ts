@@ -3,6 +3,7 @@ import type {
   CrawlerConfig,
   EnrichedGame,
   GameHistoryPoint,
+  GameLabel,
   GameMetrics,
   RawGameData,
 } from '../types.ts';
@@ -225,32 +226,119 @@ export function estimateGameMetrics(
     confidence = game.chartRanks.topFree || previousPoint ? 'medium' : 'low';
   }
 
-  // --- Momentum Score (0-100) ---
-  let momentum = 20;
-  // Chart presence
+  // --- Separate Popularity Score (Scale) vs Rising Score (Velocity/Change) ---
+  let popularity = 15;
   if (game.chartRanks.topFree) {
-    momentum += Math.max(5, 32 - game.chartRanks.topFree * 0.65);
+    popularity += Math.max(8, 42 - game.chartRanks.topFree * 0.75);
   }
   if (game.chartRanks.topGrossing) {
-    momentum += Math.max(5, 25 - game.chartRanks.topGrossing * 0.5);
+    popularity += Math.max(8, 38 - game.chartRanks.topGrossing * 0.65);
   }
-  // Rank climbs
+  if (estDailyDownloads > 0) {
+    popularity += Math.min(25, Math.log10(estDailyDownloads + 10) * 5);
+  }
+  if (game.ratings > 0) {
+    popularity += Math.min(15, Math.log10(game.ratings + 1) * 2.5);
+  }
+  const popularityScore = Math.max(1, Math.min(100, Math.round(popularity)));
+
+  let rising = 15;
   if (rankDeltaFree && rankDeltaFree > 0) {
-    momentum += Math.min(25, rankDeltaFree * 1.8);
+    rising += Math.min(35, rankDeltaFree * 2.2);
   }
   if (rankDeltaGrossing && rankDeltaGrossing > 0) {
-    momentum += Math.min(20, rankDeltaGrossing * 1.6);
+    rising += Math.min(28, rankDeltaGrossing * 2.0);
   }
-  // Rating velocity (log scale)
   if (ratingVelocity > 0) {
-    momentum += Math.min(25, Math.log10(ratingVelocity + 1) * 11);
+    rising += Math.min(35, Math.log10(ratingVelocity + 1) * 14);
   }
-  // New breakout bonus
+  if (game.chartRanks.topNewFree !== undefined) {
+    rising += Math.max(10, 30 - game.chartRanks.topNewFree * 0.8);
+  }
   if (isNewRelease && ratingVelocity >= 5) {
-    momentum += 12;
+    rising += 14;
+  }
+  if (isNewRelease && game.chartRanks.topFree && game.chartRanks.topFree <= 30) {
+    rising += Math.max(6, 18 - game.chartRanks.topFree * 0.4);
+  }
+  const risingScore = Math.max(1, Math.min(100, Math.round(rising)));
+
+  // Overall Momentum blend
+  const momentumScore = Math.max(
+    1,
+    Math.min(100, Math.round(risingScore * 0.55 + popularityScore * 0.45))
+  );
+
+  // --- Independent Labels + Anti-False-Positive Rules + Why Detected ---
+  const labels: GameLabel[] = [];
+  const whyDetected: string[] = [];
+  let independentPositiveSignals = 0;
+
+  if ((daysSinceRelease !== null && daysSinceRelease <= 30) || game.chartRanks.topNewFree !== undefined) {
+    labels.push('new_release');
+    independentPositiveSignals++;
+    if (game.chartRanks.topNewFree !== undefined) {
+      whyDetected.push(`AppBrain Top New #${game.chartRanks.topNewFree}`);
+    } else if (daysSinceRelease !== null) {
+      whyDetected.push(`Mới ra mắt ${daysSinceRelease} ngày`);
+    }
   }
 
-  const momentumScore = Math.max(1, Math.min(100, Math.round(momentum)));
+  if (rankDeltaFree && rankDeltaFree >= 3) {
+    independentPositiveSignals++;
+    whyDetected.push(`Tăng +${rankDeltaFree} bậc Top Free`);
+  }
+  if (rankDeltaGrossing && rankDeltaGrossing >= 3) {
+    independentPositiveSignals++;
+    whyDetected.push(`Tăng +${rankDeltaGrossing} bậc Top Grossing`);
+  }
+  if (ratingVelocity >= 15) {
+    independentPositiveSignals++;
+    whyDetected.push(`Tốc độ +${ratingVelocity.toFixed(0)} ratings/ngày`);
+  }
+  if (game.chartRanks.topFree && game.chartRanks.topFree <= 20) {
+    whyDetected.push(`Top Free #${game.chartRanks.topFree}`);
+  }
+  if (game.chartRanks.topGrossing && game.chartRanks.topGrossing <= 25) {
+    whyDetected.push(`Top Grossing #${game.chartRanks.topGrossing}`);
+  }
+
+  const hasRisingSignal =
+    (rankDeltaFree !== null && rankDeltaFree >= 3) ||
+    (rankDeltaGrossing !== null && rankDeltaGrossing >= 3) ||
+    ratingVelocity >= 15 ||
+    (game.chartRanks.topNewFree !== undefined && game.chartRanks.topNewFree <= 20);
+
+  if (risingScore >= 58 && hasRisingSignal) {
+    labels.push('rising');
+  }
+
+  if (popularityScore >= 68 || (game.chartRanks.topFree ?? 999) <= 15 || (game.chartRanks.topGrossing ?? 999) <= 20) {
+    labels.push('trending');
+  }
+
+  // Breakout Candidate requires >= 2 independent signals & not an entrenched > 180d giant
+  const isNotEntrenched = daysSinceRelease === null || daysSinceRelease <= 180;
+  if (independentPositiveSignals >= 2 && risingScore >= 60 && isNotEntrenched) {
+    labels.push('breakout_candidate');
+  }
+
+  if (popularityScore >= 72 && daysSinceRelease !== null && daysSinceRelease > 180) {
+    labels.push('stable_hit');
+  }
+
+  if (isNewRelease && confidence === 'low' && !labels.includes('breakout_candidate')) {
+    labels.push('early_watch');
+  }
+
+  if (whyDetected.length === 0) {
+    whyDetected.push(
+      game.matchedNiches.length > 0
+        ? `Khớp ngách ${game.matchedNiches[0]}`
+        : `Est. ${estDailyDownloads.toLocaleString()} tải/ngày`
+    );
+  }
+
   const estimationBasis = [
     ...signals.map((s) => s.label),
     revenueBasis,
@@ -271,6 +359,10 @@ export function estimateGameMetrics(
     estMonthlyDownloads: estDailyDownloads * 30,
     estMonthlyRevenue: estDailyRevenue * 30,
     momentumScore,
+    risingScore,
+    popularityScore,
+    labels,
+    whyDetected: whyDetected.slice(0, 3),
     confidence,
     estimationBasis,
   };

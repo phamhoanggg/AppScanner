@@ -18,7 +18,7 @@ import {
   YAxis,
 } from 'recharts';
 import { useData } from '../context/DataContext';
-import { confidenceMeta, formatCompact, formatCurrency } from '../lib/format';
+import { confidenceMeta, formatCompact, formatCurrency, gameLabelMeta } from '../lib/format';
 import { analyzeGameWithAI, type StructuredAIAnalysis } from '../lib/aiClient';
 import { AIAnalysisModal } from './AIAnalysisModal';
 
@@ -83,6 +83,17 @@ export function GameDetailDrawer() {
               <span className={`text-[11px] px-2 py-0.5 rounded border ${conf.badgeClass}`}>
                 {conf.label}
               </span>
+              {(selectedGame.metrics.labels ?? []).map((lbl) => {
+                const m = gameLabelMeta(lbl);
+                return (
+                  <span
+                    key={lbl}
+                    className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${m.badgeClass}`}
+                  >
+                    {m.text}
+                  </span>
+                );
+              })}
             </div>
             <h2 className="text-lg font-bold text-white mt-1 leading-snug">{selectedGame.title}</h2>
             <p className="text-xs text-slate-400">
@@ -152,11 +163,12 @@ export function GameDetailDrawer() {
           </div>
           <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
             <div className="text-xs text-slate-400 flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5 text-amber-400" /> Momentum Score
+              <TrendingUp className="w-3.5 h-3.5 text-amber-400" /> Rising / Popularity
             </div>
-            <div className="text-xl font-bold text-white mt-0.5">
-              {selectedGame.metrics.momentumScore}
-              <span className="text-xs text-slate-500 font-normal"> / 100</span>
+            <div className="text-xl font-bold text-white mt-0.5 flex items-baseline gap-2">
+              <span className="text-emerald-300">{selectedGame.metrics.risingScore ?? selectedGame.metrics.momentumScore}</span>
+              <span className="text-xs text-slate-500 font-normal">/</span>
+              <span className="text-cyan-300 text-base">{selectedGame.metrics.popularityScore ?? selectedGame.metrics.momentumScore}</span>
             </div>
             <div className="text-[11px] text-slate-500">
               Velocity: +{selectedGame.metrics.ratingVelocity} ratings/ngày
@@ -177,6 +189,21 @@ export function GameDetailDrawer() {
             </div>
           </div>
         </div>
+
+        {/* Why Detected */}
+        {selectedGame.metrics.whyDetected && selectedGame.metrics.whyDetected.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] text-slate-400 mr-1">Lý do phát hiện:</span>
+            {selectedGame.metrics.whyDetected.map((reason, idx) => (
+              <span
+                key={idx}
+                className="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-200 border border-cyan-500/25"
+              >
+                {reason}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Estimation Transparency */}
         <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 text-xs text-slate-400 flex items-start gap-2">

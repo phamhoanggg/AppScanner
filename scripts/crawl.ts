@@ -4,6 +4,10 @@ import { crawlGooglePlay } from './crawlers/googlePlay.ts';
 import { crawlAppStore } from './crawlers/appStore.ts';
 import { crawlAppBrain } from './crawlers/appBrain.ts';
 import { crawlSocialTrends } from './crawlers/socialTrends.ts';
+import { crawlAppleRss } from './providers/appleRss.ts';
+import { crawlYouTubeApi } from './providers/youtubeApi.ts';
+import { crawlRedditApi } from './providers/redditApi.ts';
+import { ProviderRunTracker } from './providers/base.ts';
 import { enrichGames } from './analytics/estimator.ts';
 import { analyzeNiches } from './analytics/nicheAnalyzer.ts';
 import { generateDailyReport } from './analytics/reportGenerator.ts';
@@ -11,6 +15,8 @@ import type {
   CrawlerConfig,
   GameHistoryMap,
   LatestDataset,
+  ProviderHealthRecord,
+  ProvidersHealthDataset,
   RawGameData,
   ReportIndexItem,
   TrendRadarDataset,
@@ -114,17 +120,52 @@ async function main() {
   console.log(`\n=== AppScanner Mobile Game Crawler (${today}) [${quick ? 'QUICK' : 'FULL'}] ===`);
   const countries = quick ? [config.countries[0] || 'us'] : config.countries;
 
-  // 1. Crawl Google Play, AppBrain & App Store for each configured country
+  // 1. Crawl Store & Chart Providers (with Provider Health tracking)
+  const providerHealthList: ProviderHealthRecord[] = [];
   const collectedLists: RawGameData[][] = [];
-  for (const country of countries) {
-    console.log(`\n-> Crawling market: ${country.toUpperCase()}`);
-    const [gpGames, appBrainGames, iosGames] = await Promise.all([
-      crawlGooglePlay(country, config, quick),
-      crawlAppBrain(country, config, quick),
-      crawlAppStore(country, config, quick),
-    ]);
-    collectedLists.push(gpGames, appBrainGames, iosGames);
-  }
+
+  const gpTracker = new ProviderRunTracker('google-play', 'Google Play Scraper', 'store_chart', true);
+  const iosTracker = new ProviderRunTracker('app-store', 'App Store Scraper', 'store_chart', true);
+  const abTracker = new ProviderRunTracker('appbrain', 'AppBrain Rankings', 'store_chart', true);
+
+  const [appleRssResult] = await Promise.all([
+    crawlAppleRss(countries, config, quick),
+    (async () => {
+      for (const country of countries) {
+        console.log(`\n-> Crawling market: ${country.toUpperCase()}`);
+        const [gpGames, appBrainGames, iosGames] = await Promise.all([
+          crawlGooglePlay(country, config, quick).catch((e) => {
+            gpTracker.addError(e);
+            return [] as RawGameData[];
+          }),
+          crawlAppBrain(country, config, quick).catch((e) => {
+            abTracker.addError(e);
+            return [] as RawGameData[];
+          }),
+          crawlAppStore(country, config, quick).catch((e) => {
+            iosTracker.addError(e);
+            return [] as RawGameData[];
+          }),
+        ]);
+        gpTracker.recordsCollected += gpGames.length;
+        abTracker.recordsCollected += appBrainGames.length;
+        iosTracker.recordsCollected += iosGames.length;
+        collectedLists.push(gpGames, appBrainGames, iosGames);
+      }
+    })(),
+  ]);
+
+  collectedLists.push(appleRssResult.games);
+  providerHealthList.push(
+    appleRssResult.health,
+    gpTracker.finish('Top Free/Grossing/Paid + Micro-niches'),
+    iosTracker.finish('Top Charts + iTunes Search'),
+    abTracker.finish(
+      abTracker.recordsCollected > 0
+        ? 'Top New Free + Charts'
+        : 'Tạm bỏ qua do rate-limit 429'
+    )
+  );
 
   const rawGames = mergeRawGames(collectedLists);
 
@@ -167,10 +208,42 @@ async function main() {
     `Analyzed ${niches.length} niches (${niches.filter((n) => n.quadrant === 'blue_ocean').length} Blue Ocean).`
   );
 
-  // 5. Crawl Social, Search & WeChat/China Trend Radar
+  // 5. Crawl Social, Search, WeChat/China + Official YouTube & Reddit APIs
   const trendsPath = path.join(PUBLIC_DATA_DIR, 'trends.json');
   const prevTrends = await readJsonSafe<TrendRadarDataset | null>(trendsPath, null);
-  const trendsDataset = await crawlSocialTrends(today, config, prevTrends, quick);
+  const socialTracker = new ProviderRunTracker('social-rss-search', 'WeChat / News RSS & Search Suggest', 'social_search', true);
+
+  const [trendsDataset, ytResult, redditResult] = await Promise.all([
+    crawlSocialTrends(today, config, prevTrends, quick),
+    crawlYouTubeApi(config, quick),
+    crawlRedditApi(config, quick),
+  ]);
+
+  socialTracker.recordsCollected =
+    trendsDataset.summary.totalSignals + trendsDataset.summary.searchSuggestionsCount;
+  providerHealthList.push(
+    socialTracker.finish('Google News, MobileGamer, itch.io, YouTube/Play Suggest'),
+    ytResult.health,
+    redditResult.health
+  );
+
+  // Merge official YouTube & Reddit API signals into Trend Radar dataset
+  if (ytResult.signals.length > 0 || redditResult.signals.length > 0) {
+    trendsDataset.socialViralSignals = [
+      ...ytResult.signals,
+      ...redditResult.signals,
+      ...trendsDataset.socialViralSignals,
+    ];
+    trendsDataset.summary.socialViralCount = trendsDataset.socialViralSignals.length;
+    trendsDataset.summary.totalSignals =
+      trendsDataset.wechatChinaSignals.length + trendsDataset.socialViralSignals.length;
+  }
+
+  const providersHealth: ProvidersHealthDataset = {
+    date: today,
+    generatedAt: new Date().toISOString(),
+    providers: providerHealthList,
+  };
 
   // 6. Generate Daily Report
   const report = await generateDailyReport(today, countries, enrichedGames, niches);
@@ -192,6 +265,7 @@ async function main() {
     niches,
   });
   await writeJson(trendsPath, trendsDataset);
+  await writeJson(path.join(PUBLIC_DATA_DIR, 'providers.json'), providersHealth);
   await writeJson(historyPath, historyMap);
   await writeJson(path.join(PUBLIC_REPORTS_DIR, `${today}.json`), report);
 

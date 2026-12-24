@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T02:02:14.948Z",
+  "providers": [
+    {
+      "id": "apple-rss",
+      "name": "Apple Marketing Tools RSS",
+      "category": "store_chart",
+      "enabled": true,
+      "status": "success",
+      "recordsCollected": 2,
+      "requestsMade": 3,
+      "latencyMs": 2963,
+      "lastSyncedAt": "2026-12-24T02:01:56.793Z",
+      "note": "Official JSON RSS + iTunes Lookup"
+    },
+    {
+      "id": "google-play",
+      "name": "Google Play Scraper",
+      "category": "store_chart",
+      "enabled": true,
+      "status": "success",
+      "recordsCollected": 105,
+      "requestsMade": 0,
+      "latencyMs": 16196,
+      "lastSyncedAt": "2026-12-24T02:02:10.025Z",
+      "note": "Top Free/Grossing/Paid + Micro-niches"
+    },
+    {
+      "id": "app-store",
+      "name": "App Store Scraper",
+      "category": "store_chart",
+      "enabled": true,
+      "status": "success",
+      "recordsCollected": 104,
+      "requestsMade": 0,
+      "latencyMs": 16196,
+      "lastSyncedAt": "2026-12-24T02:02:10.025Z",
+      "note": "Top Charts + iTunes Search"
+    },
+    {
+      "id": "appbrain",
+      "name": "AppBrain Rankings",
+      "category": "store_chart",
+      "enabled": true,
+      "status": "success",
+      "recordsCollected": 0,
+      "requestsMade": 0,
+      "latencyMs": 16196,
+      "lastSyncedAt": "2026-12-24T02:02:10.025Z",
+      "note": "Tạm bỏ qua do rate-limit 429"
+    },
+    {
+      "id": "social-rss-search",
+      "name": "WeChat / News RSS & Search Suggest",
+      "category": "social_search",
+      "enabled": true,
+      "status": "success",
+      "recordsCollected": 102,
+      "requestsMade": 0,
+      "latencyMs": 4884,
+      "lastSyncedAt": "2026-12-24T02:02:14.948Z",
+      "note": "Google News, MobileGamer, itch.io, YouTube/Play Suggest"
+    },
+    {
+      "id": "youtube-api",
+      "name": "YouTube Data API v3",
+      "category": "social_search",
+      "enabled": false,
+      "status": "disabled",
+      "recordsCollected": 0,
+      "requestsMade": 0,
+      "latencyMs": 0,
+      "lastSyncedAt": "2026-12-24T02:02:10.072Z",
+      "note": "Chưa cấu hình YOUTUBE_API_KEY (miễn phí trên Google Cloud)"
+    },
+    {
+      "id": "reddit-api",
+      "name": "Reddit Official OAuth API",
+      "category": "social_search",
+      "enabled": false,
+      "status": "disabled",
+      "recordsCollected": 0,
+      "requestsMade": 0,
+      "latencyMs": 0,
+      "lastSyncedAt": "2026-12-24T02:02:10.072Z",
+      "note": "Chưa cấu hình REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET"
+    }
+  ]
+}

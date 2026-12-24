@@ -6,6 +6,7 @@ import type {
   LatestDataset,
   NicheMetrics,
   Platform,
+  ProvidersHealthDataset,
   ReportIndexItem,
   TrendRadarDataset,
 } from '../../scripts/types';
@@ -25,6 +26,7 @@ interface DataContextValue {
   gameById: Map<string, EnrichedGame>;
   niches: NicheMetrics[];
   trends: TrendRadarDataset | null;
+  providersHealth: ProvidersHealthDataset | null;
   history: GameHistoryMap;
   reportIndex: ReportIndexItem[];
   selectedReportDate: string;
@@ -51,6 +53,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [dataset, setDataset] = useState<LatestDataset | null>(null);
   const [niches, setNiches] = useState<NicheMetrics[]>([]);
   const [trends, setTrends] = useState<TrendRadarDataset | null>(null);
+  const [providersHealth, setProvidersHealth] = useState<ProvidersHealthDataset | null>(null);
   const [history, setHistory] = useState<GameHistoryMap>({});
   const [reportIndex, setReportIndex] = useState<ReportIndexItem[]>([]);
   const [selectedReportDate, setSelectedReportDate] = useState<string>('');
@@ -69,12 +72,13 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       setLoading(true);
       setError(null);
       try {
-        const [latestRes, nichesRes, historyRes, indexRes, trendsRes] = await Promise.all([
+        const [latestRes, nichesRes, historyRes, indexRes, trendsRes, providersRes] = await Promise.all([
           fetch('./data/latest.json'),
           fetch('./data/niches.json'),
           fetch('./data/history.json'),
           fetch('./data/reports/index.json'),
           fetch('./data/trends.json'),
+          fetch('./data/providers.json'),
         ]);
 
         if (!latestRes.ok) {
@@ -86,11 +90,15 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         const historyJson = historyRes.ok ? ((await historyRes.json()) as GameHistoryMap) : {};
         const indexJson = indexRes.ok ? ((await indexRes.json()) as ReportIndexItem[]) : [];
         const trendsJson = trendsRes.ok ? ((await trendsRes.json()) as TrendRadarDataset) : null;
+        const providersJson = providersRes.ok
+          ? ((await providersRes.json()) as ProvidersHealthDataset)
+          : null;
 
         if (cancelled) return;
         setDataset(latestJson);
         setNiches(nichesJson.niches || []);
         setTrends(trendsJson);
+        setProvidersHealth(providersJson);
         setHistory(historyJson);
         setReportIndex(indexJson);
 
@@ -175,6 +183,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         gameById,
         niches,
         trends,
+        providersHealth,
         history,
         reportIndex,
         selectedReportDate,

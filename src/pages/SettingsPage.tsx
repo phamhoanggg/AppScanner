@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Check, Cloud, KeyRound, Settings, ShieldCheck, Zap } from 'lucide-react';
+import { Activity, Check, Cloud, KeyRound, Settings, ShieldCheck, Zap } from 'lucide-react';
 import { loadAISettings, saveAISettings, type AISettings } from '../lib/storage';
 import { testAIConnection } from '../lib/aiClient';
+import { providerStatusMeta } from '../lib/format';
 import { useData } from '../context/DataContext';
 
 export function SettingsPage() {
-  const { dataset, niches } = useData();
+  const { dataset, niches, providersHealth } = useData();
   const [settings, setSettings] = useState<AISettings>(() => loadAISettings());
   const [savedToast, setSavedToast] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -131,6 +132,45 @@ export function SettingsPage() {
           >
             {testMsg.text}
           </div>
+        )}
+      </section>
+
+      {/* Provider Health */}
+      <section className="p-4 rounded-2xl bg-[#111827] border border-slate-800/80 space-y-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 font-bold text-sm text-white">
+            <Activity className="w-4 h-4 text-emerald-400" /> Trạng Thái Nguồn Dữ Liệu (Provider Health)
+          </div>
+          <span className="text-[11px] text-slate-400 font-mono">{providersHealth?.date ?? '—'}</span>
+        </div>
+
+        {providersHealth && providersHealth.providers.length > 0 ? (
+          <div className="divide-y divide-slate-800/70">
+            {providersHealth.providers.map((p) => {
+              const st = providerStatusMeta(p.status);
+              return (
+                <div key={p.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-slate-100 flex items-center gap-2">
+                      <span>{p.name}</span>
+                      <span className={`text-[10px] px-1.5 py-0.5 rounded border ${st.badgeClass}`}>
+                        {st.text}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                      {p.error || p.note || '—'}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0 font-mono text-[11px] text-slate-300">
+                    <div>{p.recordsCollected} rec</div>
+                    <div className="text-slate-500">{(p.latencyMs / 1000).toFixed(1)}s</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="text-xs text-slate-400">Chạy `npm run crawl:quick` để cập nhật trạng thái nguồn.</div>
         )}
       </section>
 

@@ -2,6 +2,34 @@ export type Platform = 'android' | 'ios';
 export type CountryCode = 'us' | 'vn' | string;
 export type ConfidenceLevel = 'high' | 'medium' | 'low';
 export type NicheQuadrant = 'blue_ocean' | 'rising_trend' | 'red_ocean' | 'low_potential';
+export type GameLabel =
+  | 'new_release'
+  | 'rising'
+  | 'trending'
+  | 'breakout_candidate'
+  | 'stable_hit'
+  | 'early_watch';
+export type ProviderStatus = 'success' | 'partial' | 'failed' | 'disabled';
+
+export interface ProviderHealthRecord {
+  id: string;
+  name: string;
+  category: 'store_chart' | 'metadata' | 'social_search' | 'commercial_api';
+  enabled: boolean;
+  status: ProviderStatus;
+  recordsCollected: number;
+  requestsMade: number;
+  latencyMs: number;
+  lastSyncedAt: string;
+  note?: string;
+  error?: string;
+}
+
+export interface ProvidersHealthDataset {
+  date: string;
+  generatedAt: string;
+  providers: ProviderHealthRecord[];
+}
 
 export interface MicroNicheConfig {
   id: string;
@@ -73,7 +101,11 @@ export interface GameMetrics {
   estDailyRevenue: number; // USD
   estMonthlyDownloads: number;
   estMonthlyRevenue: number;
-  momentumScore: number; // 0-100
+  momentumScore: number; // 0-100 (overall blend)
+  risingScore: number; // 0-100 (rate of change / velocity)
+  popularityScore: number; // 0-100 (current scale)
+  labels: GameLabel[];
+  whyDetected: string[];
   confidence: ConfidenceLevel;
   estimationBasis: string;
 }
@@ -178,7 +210,9 @@ export type TrendSourceType =
   | 'wechat_china'
   | 'social_viral'
   | 'indie_radar'
-  | 'google_trends';
+  | 'google_trends'
+  | 'youtube_api'
+  | 'reddit_api';
 
 export interface TrendSignalItem {
   id: string;
@@ -189,6 +223,11 @@ export interface TrendSignalItem {
   publishedAt: string;
   tags: string[];
   matchedNicheIds: string[];
+  engagement?: {
+    views?: number;
+    upvotes?: number;
+    comments?: number;
+  };
 }
 
 export interface SearchSuggestionItem {

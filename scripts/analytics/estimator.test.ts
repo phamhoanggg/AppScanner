@@ -54,6 +54,11 @@ describe('estimateGameMetrics', () => {
     expect(metrics.estDailyDownloads).toBeGreaterThan(1000);
     expect(metrics.estDailyRevenue).toBeGreaterThan(0);
     expect(metrics.momentumScore).toBeGreaterThan(50);
+    expect(metrics.risingScore).toBeGreaterThan(50);
+    expect(metrics.popularityScore).toBeGreaterThan(50);
+    expect(metrics.labels).toContain('new_release');
+    expect(metrics.labels).toContain('breakout_candidate');
+    expect(metrics.whyDetected.length).toBeGreaterThan(0);
     expect(metrics.confidence).toBe('medium');
   });
 
