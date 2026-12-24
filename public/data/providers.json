@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "generatedAt": "2026-12-24T02:02:14.948Z",
+  "generatedAt": "2026-12-24T02:18:42.790Z",
   "providers": [
     {
       "id": "apple-rss",
@@ -8,10 +8,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 2,
-      "requestsMade": 3,
-      "latencyMs": 2963,
-      "lastSyncedAt": "2026-12-24T02:01:56.793Z",
+      "recordsCollected": 6,
+      "requestsMade": 6,
+      "latencyMs": 2816,
+      "lastSyncedAt": "2026-12-24T02:14:54.856Z",
       "note": "Official JSON RSS + iTunes Lookup"
     },
     {
@@ -20,10 +20,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 105,
+      "recordsCollected": 741,
       "requestsMade": 0,
-      "latencyMs": 16196,
-      "lastSyncedAt": "2026-12-24T02:02:10.025Z",
+      "latencyMs": 224296,
+      "lastSyncedAt": "2026-12-24T02:18:36.336Z",
       "note": "Top Free/Grossing/Paid + Micro-niches"
     },
     {
@@ -32,10 +32,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 104,
+      "recordsCollected": 726,
       "requestsMade": 0,
-      "latencyMs": 16196,
-      "lastSyncedAt": "2026-12-24T02:02:10.025Z",
+      "latencyMs": 224296,
+      "lastSyncedAt": "2026-12-24T02:18:36.336Z",
       "note": "Top Charts + iTunes Search"
     },
     {
@@ -46,8 +46,8 @@
       "status": "success",
       "recordsCollected": 0,
       "requestsMade": 0,
-      "latencyMs": 16196,
-      "lastSyncedAt": "2026-12-24T02:02:10.025Z",
+      "latencyMs": 224296,
+      "lastSyncedAt": "2026-12-24T02:18:36.336Z",
       "note": "Tạm bỏ qua do rate-limit 429"
     },
     {
@@ -56,23 +56,23 @@
       "category": "social_search",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 102,
+      "recordsCollected": 201,
       "requestsMade": 0,
-      "latencyMs": 4884,
-      "lastSyncedAt": "2026-12-24T02:02:14.948Z",
+      "latencyMs": 6315,
+      "lastSyncedAt": "2026-12-24T02:18:42.790Z",
       "note": "Google News, MobileGamer, itch.io, YouTube/Play Suggest"
     },
     {
       "id": "youtube-api",
       "name": "YouTube Data API v3",
       "category": "social_search",
-      "enabled": false,
-      "status": "disabled",
-      "recordsCollected": 0,
-      "requestsMade": 0,
-      "latencyMs": 0,
-      "lastSyncedAt": "2026-12-24T02:02:10.072Z",
-      "note": "Chưa cấu hình YOUTUBE_API_KEY (miễn phí trên Google Cloud)"
+      "enabled": true,
+      "status": "success",
+      "recordsCollected": 21,
+      "requestsMade": 5,
+      "latencyMs": 1256,
+      "lastSyncedAt": "2026-12-24T02:18:37.738Z",
+      "note": "7-day high-view gaming videos"
     },
     {
       "id": "reddit-api",
@@ -83,7 +83,7 @@
       "recordsCollected": 0,
       "requestsMade": 0,
       "latencyMs": 0,
-      "lastSyncedAt": "2026-12-24T02:02:10.072Z",
+      "lastSyncedAt": "2026-12-24T02:18:36.483Z",
       "note": "Chưa cấu hình REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET"
     }
   ]

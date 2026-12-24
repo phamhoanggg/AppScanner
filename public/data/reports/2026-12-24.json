@@ -1,89 +1,92 @@
 {
   "date": "2026-12-24",
-  "generatedAt": "2026-12-24T02:02:14.949Z",
+  "generatedAt": "2026-12-24T02:20:06.312Z",
   "countries": [
-    "us"
+    "us",
+    "vn"
   ],
   "kpis": {
-    "totalGamesTracked": 211,
-    "newReleases30d": 7,
-    "androidGames": 105,
-    "iosGames": 106,
-    "totalEstDailyDownloads": 4009626,
-    "totalEstDailyRevenue": 5241399,
-    "blueOceanNicheCount": 2
+    "totalGamesTracked": 1473,
+    "newReleases30d": 60,
+    "androidGames": 741,
+    "iosGames": 732,
+    "totalEstDailyDownloads": 9276546,
+    "totalEstDailyRevenue": 2571478090,
+    "blueOceanNicheCount": 8
   },
   "topNewBreakouts": [
     "android:us:com.CircleGames.TidyRoom",
+    "android:vn:com.CircleGames.TidyRoom",
     "ios:us:6831317859",
     "android:us:find.tidy.house.sort.puzzle.game",
     "ios:us:6829605223",
-    "android:us:com.tinybuild.restory",
-    "ios:us:6849102977",
-    "ios:us:6783300653",
-    "ios:us:6841177668"
+    "android:us:com.fc.electronic.repair.shop.simulator",
+    "android:us:puzzle.yarn.sort.craze",
+    "android:us:com.animal.makeover.asmr.cleaning.pet"
   ],
   "topMomentumMovers": [
     "ios:us:6831317859",
+    "ios:vn:6788307486",
+    "android:us:com.pg.slice",
+    "android:vn:com.mrtgd2vn.google",
+    "ios:vn:6810107259",
     "android:us:com.CircleGames.TidyRoom",
     "ios:us:6849102977",
-    "ios:us:6829605223",
-    "android:us:find.tidy.house.sort.puzzle.game",
-    "ios:us:431946152",
-    "android:us:com.roblox.client",
-    "android:us:com.oakever.meowdoku"
+    "ios:us:6829605223"
   ],
   "topGrossingLeaders": [
     "android:us:com.scopely.monopolygo",
     "ios:us:1621328561",
+    "android:vn:com.moonactive.coinmaster",
+    "ios:vn:6798147110",
     "android:us:com.roblox.client",
     "ios:us:431946152",
-    "android:us:com.dreamgames.royalmatch",
-    "ios:us:1482155847",
-    "android:us:com.king.candycrushsaga",
-    "ios:us:1623318294"
+    "android:vn:com.garena.ffvn",
+    "ios:vn:6814373193"
   ],
   "spotlightNicheIds": [
     "bus-traffic-jam",
+    "4x-slg-survival",
+    "pet-life-sim",
     "goods-water-sort",
-    "block-blast",
-    "merge-2",
     "cozy-asmr-decor"
   ],
   "aiInsight": {
     "provider": "rule_based",
-    "generatedAt": "2026-12-24T02:02:14.949Z",
-    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-24 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~4969 rating/ngày (~139,284 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Bus / Traffic Jam Escape\" đang dẫn đầu bảng Opportunity Score (50/100) với mức cạnh tranh 46/100 và tỉ lệ game mới lọt top đạt 13%.",
+    "generatedAt": "2026-12-24T02:20:06.312Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-24 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~4710 rating/ngày (~134,651 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Bus / Traffic Jam Escape\" đang dẫn đầu bảng Opportunity Score (58/100) với mức cạnh tranh 44/100 và tỉ lệ game mới lọt top đạt 13%.",
     "trendingHighlights": [
-      "Tidy Room! (Puzzle • IOS): Momentum 87/100, ước tính ~112,605 tải/ngày & ~$73,576/ngày.",
-      "Tidy Room! (Puzzle • ANDROID): Momentum 85/100, ước tính ~139,284 tải/ngày & ~$91,008/ngày.",
-      "Light Wars AR Laser Tag Party (Action • IOS): tăng +9 bậc Top Free, ước tính ~21,887 tải/ngày & ~$15,601/ngày."
+      "Tidy Room! (Puzzle • IOS): Momentum 90/100, ước tính ~112,605 tải/ngày & ~$28,807/ngày.",
+      "Free Fire VN (Action • IOS): Momentum 90/100, ước tính ~19,381 tải/ngày & ~$4,768/ngày.",
+      "Slice Away! - Physics Puzzle (Puzzle • ANDROID): tăng +12 bậc Top Free, ước tính ~17,855 tải/ngày & ~$11,666/ngày."
     ],
     "nicheOpportunities": [
       {
         "nicheName": "Bus / Traffic Jam Escape",
-        "whyNow": "Opportunity 50/100 (Demand 76, Competition 46). 81% là studio vừa/nhỏ và 13% game mới phát hành dưới 90 ngày đã lọt top.",
+        "whyNow": "Opportunity 58/100 (Demand 91, Competition 44). 90% là studio vừa/nhỏ và 13% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.6★ (Quality Gap 11/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+          "As others have said, the levels are way too difficult to pass without getting a booster or watching endless ads. It was really fun in the beginning but literally 15 levels in, it j",
+          "Was a good game to pass the time and keep the brain active but the Bombardment of advertisements has taken away the fun.... Like if I want an extra 40 credits, I can opt to watch a"
         ],
-        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.6★ hiện tại."
+        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.5★ hiện tại."
       },
       {
-        "nicheName": "Sort Puzzle (Water / Goods / Hexa)",
-        "whyNow": "Opportunity 49/100 (Demand 88, Competition 59). 96% là studio vừa/nhỏ và 8% game mới phát hành dưới 90 ngày đã lọt top.",
+        "nicheName": "4X Strategy & Survival SLG",
+        "whyNow": "Opportunity 54/100 (Demand 92, Competition 65). 83% là studio vừa/nhỏ và 10% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.73★ (Quality Gap 1/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+          "FALSE ADVERTISING would be something that I can't say about this game. I can say that this game plays nothing like the ads. If you came here for \"hours of tower defense action\" the",
+          "Pros: The art is good. The characters are interesting, and the city buildings are appealing. CONS: the game is another one of those pay-to-win whale versus free victims games. The "
         ],
-        "gameConceptIdea": "Kết hợp core loop của \"Sort Puzzle (Water / Goods / Hexa)\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.73★ hiện tại."
+        "gameConceptIdea": "Kết hợp core loop của \"4X Strategy & Survival SLG\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.29★ hiện tại."
       },
       {
-        "nicheName": "Block Blast & Grid Puzzle",
-        "whyNow": "Opportunity 49/100 (Demand 90, Competition 62). 95% là studio vừa/nhỏ và 0% game mới phát hành dưới 90 ngày đã lọt top.",
+        "nicheName": "Pet, Farm & Life Simulator",
+        "whyNow": "Opportunity 54/100 (Demand 93, Competition 69). 78% là studio vừa/nhỏ và 2% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "**Edit at bottom** This is a really solid game, ads aren't too frequent, my only complaint is that in the classic mode you can't pick which colors the pieces are. It changes automa",
-          "This game was fun at first. But the ads are infuriating, one every level! If you play in airplane mode it's fine for a few levels but then they become impossible to win untill you "
+          "update 2026: no longer as fun. Been playing for 8 yrs! Used to be tons of DIFFERENT mini games (building leap, easter hedges, smoothie bar, bridge builder, and many, many more). th",
+          "Now that all the problems are fixed it's a great game. If I had to say something negative it probably be it needs to be a little easier to get dollars or lower the price on things."
         ],
-        "gameConceptIdea": "Kết hợp core loop của \"Block Blast & Grid Puzzle\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.6★ hiện tại."
+        "gameConceptIdea": "Kết hợp core loop của \"Pet, Farm & Life Simulator\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.11★ hiện tại."
       }
     ],
     "watchouts": [
