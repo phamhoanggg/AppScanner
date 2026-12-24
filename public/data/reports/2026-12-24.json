@@ -1,28 +1,28 @@
 {
   "date": "2026-12-24",
-  "generatedAt": "2026-12-24T02:20:06.312Z",
+  "generatedAt": "2026-12-24T07:09:04.685Z",
   "countries": [
     "us",
     "vn"
   ],
   "kpis": {
-    "totalGamesTracked": 1473,
-    "newReleases30d": 60,
-    "androidGames": 741,
+    "totalGamesTracked": 1471,
+    "newReleases30d": 59,
+    "androidGames": 739,
     "iosGames": 732,
-    "totalEstDailyDownloads": 9276546,
-    "totalEstDailyRevenue": 2571478090,
-    "blueOceanNicheCount": 8
+    "totalEstDailyDownloads": 46836344,
+    "totalEstDailyRevenue": 2730870455,
+    "blueOceanNicheCount": 7
   },
   "topNewBreakouts": [
     "android:us:com.CircleGames.TidyRoom",
     "android:vn:com.CircleGames.TidyRoom",
     "ios:us:6831317859",
     "android:us:find.tidy.house.sort.puzzle.game",
-    "ios:us:6829605223",
-    "android:us:com.fc.electronic.repair.shop.simulator",
     "android:us:puzzle.yarn.sort.craze",
-    "android:us:com.animal.makeover.asmr.cleaning.pet"
+    "android:us:com.fc.electronic.repair.shop.simulator",
+    "ios:us:6829605223",
+    "android:us:com.pg.slice"
   ],
   "topMomentumMovers": [
     "ios:us:6831317859",
@@ -30,8 +30,8 @@
     "android:us:com.pg.slice",
     "android:vn:com.mrtgd2vn.google",
     "ios:vn:6810107259",
+    "android:vn:com.mergegame.frostvalley.vn",
     "android:us:com.CircleGames.TidyRoom",
-    "ios:us:6849102977",
     "ios:us:6829605223"
   ],
   "topGrossingLeaders": [
@@ -53,17 +53,17 @@
   ],
   "aiInsight": {
     "provider": "rule_based",
-    "generatedAt": "2026-12-24T02:20:06.312Z",
-    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-24 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~4710 rating/ngày (~134,651 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Bus / Traffic Jam Escape\" đang dẫn đầu bảng Opportunity Score (58/100) với mức cạnh tranh 44/100 và tỉ lệ game mới lọt top đạt 13%.",
+    "generatedAt": "2026-12-24T07:09:04.685Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-24 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~6990 rating/ngày (~180,251 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Bus / Traffic Jam Escape\" đang dẫn đầu bảng Opportunity Score (58/100) với mức cạnh tranh 43/100 và tỉ lệ game mới lọt top đạt 13%.",
     "trendingHighlights": [
-      "Tidy Room! (Puzzle • IOS): Momentum 90/100, ước tính ~112,605 tải/ngày & ~$28,807/ngày.",
-      "Free Fire VN (Action • IOS): Momentum 90/100, ước tính ~19,381 tải/ngày & ~$4,768/ngày.",
-      "Slice Away! - Physics Puzzle (Puzzle • ANDROID): tăng +12 bậc Top Free, ước tính ~17,855 tải/ngày & ~$11,666/ngày."
+      "Tidy Room! (Puzzle • IOS): Momentum 90/100, ước tính ~112,605 tải/ngày & ~$29,576/ngày.",
+      "Free Fire VN (Action • IOS): Momentum 90/100, ước tính ~16,796 tải/ngày & ~$4,467/ngày.",
+      "Slice Away! - Physics Puzzle (Puzzle • ANDROID): tăng +11 bậc Top Free, ước tính ~23,375 tải/ngày & ~$15,273/ngày."
     ],
     "nicheOpportunities": [
       {
         "nicheName": "Bus / Traffic Jam Escape",
-        "whyNow": "Opportunity 58/100 (Demand 91, Competition 44). 90% là studio vừa/nhỏ và 13% game mới phát hành dưới 90 ngày đã lọt top.",
+        "whyNow": "Opportunity 58/100 (Demand 91, Competition 43). 90% là studio vừa/nhỏ và 13% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
           "As others have said, the levels are way too difficult to pass without getting a booster or watching endless ads. It was really fun in the beginning but literally 15 levels in, it j",
           "Was a good game to pass the time and keep the brain active but the Bombardment of advertisements has taken away the fun.... Like if I want an extra 40 credits, I can opt to watch a"
@@ -72,12 +72,12 @@
       },
       {
         "nicheName": "4X Strategy & Survival SLG",
-        "whyNow": "Opportunity 54/100 (Demand 92, Competition 65). 83% là studio vừa/nhỏ và 10% game mới phát hành dưới 90 ngày đã lọt top.",
+        "whyNow": "Opportunity 54/100 (Demand 95, Competition 68). 81% là studio vừa/nhỏ và 8% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
           "FALSE ADVERTISING would be something that I can't say about this game. I can say that this game plays nothing like the ads. If you came here for \"hours of tower defense action\" the",
           "Pros: The art is good. The characters are interesting, and the city buildings are appealing. CONS: the game is another one of those pay-to-win whale versus free victims games. The "
         ],
-        "gameConceptIdea": "Kết hợp core loop của \"4X Strategy & Survival SLG\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.29★ hiện tại."
+        "gameConceptIdea": "Kết hợp core loop của \"4X Strategy & Survival SLG\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.26★ hiện tại."
       },
       {
         "nicheName": "Pet, Farm & Life Simulator",

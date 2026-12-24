@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "generatedAt": "2026-12-24T02:18:42.790Z",
+  "generatedAt": "2026-12-24T07:09:04.053Z",
   "providers": [
     {
       "id": "apple-rss",
@@ -8,10 +8,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 6,
+      "recordsCollected": 5,
       "requestsMade": 6,
-      "latencyMs": 2816,
-      "lastSyncedAt": "2026-12-24T02:14:54.856Z",
+      "latencyMs": 2837,
+      "lastSyncedAt": "2026-12-24T07:06:57.581Z",
       "note": "Official JSON RSS + iTunes Lookup"
     },
     {
@@ -20,10 +20,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 741,
+      "recordsCollected": 739,
       "requestsMade": 0,
-      "latencyMs": 224296,
-      "lastSyncedAt": "2026-12-24T02:18:36.336Z",
+      "latencyMs": 108419,
+      "lastSyncedAt": "2026-12-24T07:08:43.163Z",
       "note": "Top Free/Grossing/Paid + Micro-niches"
     },
     {
@@ -32,10 +32,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 726,
+      "recordsCollected": 727,
       "requestsMade": 0,
-      "latencyMs": 224296,
-      "lastSyncedAt": "2026-12-24T02:18:36.336Z",
+      "latencyMs": 108419,
+      "lastSyncedAt": "2026-12-24T07:08:43.163Z",
       "note": "Top Charts + iTunes Search"
     },
     {
@@ -46,8 +46,8 @@
       "status": "success",
       "recordsCollected": 0,
       "requestsMade": 0,
-      "latencyMs": 224296,
-      "lastSyncedAt": "2026-12-24T02:18:36.336Z",
+      "latencyMs": 108419,
+      "lastSyncedAt": "2026-12-24T07:08:43.163Z",
       "note": "Tạm bỏ qua do rate-limit 429"
     },
     {
@@ -58,8 +58,8 @@
       "status": "success",
       "recordsCollected": 201,
       "requestsMade": 0,
-      "latencyMs": 6315,
-      "lastSyncedAt": "2026-12-24T02:18:42.790Z",
+      "latencyMs": 20746,
+      "lastSyncedAt": "2026-12-24T07:09:04.053Z",
       "note": "Google News, MobileGamer, itch.io, YouTube/Play Suggest"
     },
     {
@@ -68,10 +68,10 @@
       "category": "social_search",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 21,
+      "recordsCollected": 22,
       "requestsMade": 5,
-      "latencyMs": 1256,
-      "lastSyncedAt": "2026-12-24T02:18:37.738Z",
+      "latencyMs": 1127,
+      "lastSyncedAt": "2026-12-24T07:08:44.449Z",
       "note": "7-day high-view gaming videos"
     },
     {
@@ -83,7 +83,7 @@
       "recordsCollected": 0,
       "requestsMade": 0,
       "latencyMs": 0,
-      "lastSyncedAt": "2026-12-24T02:18:36.483Z",
+      "lastSyncedAt": "2026-12-24T07:08:43.323Z",
       "note": "Chưa cấu hình REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET"
     }
   ]
