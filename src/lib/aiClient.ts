@@ -1,5 +1,19 @@
 import type { EnrichedGame, NicheMetrics, TrendRadarDataset } from '../../scripts/types';
 import { loadAISettings } from './storage';
+import type { ExtractedFrame } from './mediaExtractor';
+
+export interface VisualFingerprint {
+  detectedGenre: string;
+  coreMechanic: string;
+  artStyle: string;
+  theme: string;
+  cameraView: string;
+  uiClues: string[];
+  searchKeywords: string[];
+  possibleReferenceTitles: string[];
+  matchedNicheIds: string[];
+  summary: string;
+}
 
 export interface StructuredAISection {
   heading: string;
@@ -30,13 +44,23 @@ async function callGemini(
   apiKey: string,
   prompt: string,
   preferredModel?: string,
-  expectJson = false
+  expectJson = false,
+  frames: ExtractedFrame[] = []
 ): Promise<string> {
   const models = preferredModel?.trim()
     ? [preferredModel.trim(), ...GEMINI_FALLBACK_MODELS.filter((m) => m !== preferredModel.trim())]
     : GEMINI_FALLBACK_MODELS;
 
   let lastError = 'Không gọi được Gemini API.';
+  const parts: any[] = [
+    ...frames.map((f) => ({
+      inlineData: {
+        mimeType: f.mimeType,
+        data: f.base64,
+      },
+    })),
+    { text: prompt },
+  ];
 
   for (const model of models) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
@@ -49,9 +73,9 @@ async function callGemini(
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
+          contents: [{ parts }],
           generationConfig: {
-            temperature: 0.4,
+            temperature: 0.35,
             ...(expectJson ? { responseMimeType: 'application/json' } : {}),
           },
         }),
@@ -85,7 +109,7 @@ async function callGemini(
   throw new Error(lastError);
 }
 
-async function callLLM(prompt: string, expectJson = false): Promise<string> {
+async function callLLM(prompt: string, expectJson = false, frames: ExtractedFrame[] = []): Promise<string> {
   const settings = loadAISettings();
   const key = settings.apiKey.trim();
   if (!key) {
@@ -93,8 +117,19 @@ async function callLLM(prompt: string, expectJson = false): Promise<string> {
   }
 
   if (settings.provider === 'gemini') {
-    return callGemini(key, prompt, settings.model, expectJson);
+    return callGemini(key, prompt, settings.model, expectJson, frames);
   }
+
+  const userContent: any =
+    frames.length > 0
+      ? [
+          { type: 'text', text: prompt },
+          ...frames.map((f) => ({
+            type: 'image_url',
+            image_url: { url: f.dataUrl, detail: 'low' },
+          })),
+        ]
+      : prompt;
 
   let res: Response;
   try {
@@ -106,7 +141,7 @@ async function callLLM(prompt: string, expectJson = false): Promise<string> {
       },
       body: JSON.stringify({
         model: settings.model?.trim() || 'gpt-4o-mini',
-        temperature: 0.4,
+        temperature: 0.35,
         ...(expectJson ? { response_format: { type: 'json_object' } } : {}),
         messages: [
           {
@@ -114,7 +149,7 @@ async function callLLM(prompt: string, expectJson = false): Promise<string> {
             content:
               'Bạn là chuyên gia phân tích thị trường Mobile Game. Trả lời bằng tiếng Việt súc tích, thực chiến.',
           },
-          { role: 'user', content: prompt },
+          { role: 'user', content: userContent },
         ],
       }),
     });
@@ -276,4 +311,53 @@ ${JSON_SCHEMA_HINT}`;
 
   const raw = await callLLM(prompt, true);
   return parseStructuredResponse(raw, `Tổng hợp Radar Xu Hướng (${trends.date})`, 'WeChat • YouTube • CH Play • MXH');
+}
+
+export async function analyzeMediaForSimilarGames(
+  frames: ExtractedFrame[],
+  availableNiches: Array<{ id: string; name: string }>,
+  userNote?: string
+): Promise<VisualFingerprint> {
+  const nicheList = availableNiches.map((n) => `${n.id} (${n.name})`).join(', ');
+  const prompt = `Bạn là chuyên gia phân tích Mobile Game. Hãy quan sát các hình ảnh/khung hình gameplay hoặc ảnh store đính kèm để phân tích chính xác thể loại, cơ chế chơi, phong cách đồ họa và tìm các Mobile Game tương đồng trên Google Play / App Store.
+${userNote?.trim() ? `Ghi chú thêm của người dùng: "${userNote.trim()}"` : ''}
+Danh sách micro-niche trong hệ thống: ${nicheList}
+
+Trả về DUY NHẤT JSON hợp lệ (không thêm markdown) theo đúng cấu trúc:
+{
+  "detectedGenre": "Thể loại chính bằng tiếng Anh chuẩn store (vd: Puzzle, Casual, Simulation, Strategy, Action, Role Playing, Arcade, Card, Word)",
+  "coreMechanic": "Mô tả ngắn gọn core loop/mechanic (tiếng Việt, 1 câu)",
+  "artStyle": "Phong cách art (vd: 3D Clay/Toy Glossy, 2D Flat Cartoon, Isometric Low-Poly...)",
+  "theme": "Chủ đề/bối cảnh (vd: Siêu thị, Sắp xếp đồ đạc, Trái cây, Trung cổ...)",
+  "cameraView": "Góc nhìn (vd: Top-down 2D, Front-view Shelf, Isometric 3D...)",
+  "uiClues": ["3-5 chi tiết UI/HUD nhận thấy như Move counter, Tray slots, Boosters..."],
+  "searchKeywords": ["6-10 từ khóa tiếng Anh chuẩn để tìm game tương tự trên Store"],
+  "possibleReferenceTitles": ["4-8 tên game mobile nổi tiếng có gameplay/hình ảnh giống nhất"],
+  "matchedNicheIds": ["1-3 niche id khớp nhất từ danh sách hệ thống ở trên"],
+  "summary": "Nhận định nhanh 2 câu về loại game này và đối thủ trực tiếp"
+}`;
+
+  const raw = await callLLM(prompt, true, frames);
+  const cleaned = raw
+    .trim()
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/```\s*$/i, '')
+    .trim();
+
+  const parsed = JSON.parse(cleaned);
+  return {
+    detectedGenre: String(parsed.detectedGenre || 'Games'),
+    coreMechanic: String(parsed.coreMechanic || ''),
+    artStyle: String(parsed.artStyle || ''),
+    theme: String(parsed.theme || ''),
+    cameraView: String(parsed.cameraView || ''),
+    uiClues: Array.isArray(parsed.uiClues) ? parsed.uiClues.map(String) : [],
+    searchKeywords: Array.isArray(parsed.searchKeywords) ? parsed.searchKeywords.map(String) : [],
+    possibleReferenceTitles: Array.isArray(parsed.possibleReferenceTitles)
+      ? parsed.possibleReferenceTitles.map(String)
+      : [],
+    matchedNicheIds: Array.isArray(parsed.matchedNicheIds) ? parsed.matchedNicheIds.map(String) : [],
+    summary: String(parsed.summary || ''),
+  };
 }

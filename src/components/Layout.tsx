@@ -6,6 +6,7 @@ import {
   Flame,
   Gamepad2,
   Radio,
+  ScanSearch,
   Search,
   Settings,
   Sparkles,
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
   { to: '/trending', label: 'Xu hướng', icon: Flame },
   { to: '/niches', label: 'Tìm ngách', icon: Compass },
   { to: '/trends', label: 'Radar MXH', icon: Radio },
+  { to: '/visual-search', label: 'Tìm qua ảnh', icon: ScanSearch },
   { to: '/explorer', label: 'Tra cứu', icon: Search },
   { to: '/settings', label: 'Cài đặt', icon: Settings },
 ];
