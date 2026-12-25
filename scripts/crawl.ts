@@ -1,5 +1,32 @@
 import fs from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
+// Load local .env file if present (without overriding existing process.env / GitHub Secrets)
+function loadLocalEnv() {
+  const envPath = path.join(process.cwd(), '.env');
+  if (!existsSync(envPath)) return;
+  try {
+    const content = readFileSync(envPath, 'utf-8');
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eqIdx = line.indexOf('=');
+      if (eqIdx <= 0) continue;
+      const key = line.slice(0, eqIdx).trim();
+      let val = line.slice(eqIdx + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (key && !process.env[key]) {
+        process.env[key] = val;
+      }
+    }
+  } catch {
+    // Ignore unreadable .env
+  }
+}
+loadLocalEnv();
 import { crawlGooglePlay } from './crawlers/googlePlay.ts';
 import { crawlAppStore } from './crawlers/appStore.ts';
 import { crawlAppBrain } from './crawlers/appBrain.ts';
