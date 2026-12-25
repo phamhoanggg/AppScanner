@@ -14,8 +14,14 @@ const COUNTRY_SCALE: Record<string, { downloadMult: number; revenueMult: number 
   kr: { downloadMult: 0.35, revenueMult: 0.65 },
   gb: { downloadMult: 0.28, revenueMult: 0.3 },
   de: { downloadMult: 0.25, revenueMult: 0.26 },
+  ca: { downloadMult: 0.14, revenueMult: 0.16 },
+  au: { downloadMult: 0.11, revenueMult: 0.14 },
   vn: { downloadMult: 0.32, revenueMult: 0.08 },
+  ph: { downloadMult: 0.28, revenueMult: 0.05 },
+  id: { downloadMult: 0.48, revenueMult: 0.07 },
 };
+
+const SOFT_LAUNCH_COUNTRIES = new Set(['ca', 'ph', 'au', 'id', 'nz']);
 
 const GENRE_ARPDAU_USD: Record<string, number> = {
   'role playing': 0.55,
@@ -280,7 +286,11 @@ export function estimateGameMetrics(
     if (game.chartRanks.topNewFree !== undefined) {
       whyDetected.push(`AppBrain Top New #${game.chartRanks.topNewFree}`);
     } else if (daysSinceRelease !== null) {
-      whyDetected.push(`Mới ra mắt ${daysSinceRelease} ngày`);
+      whyDetected.push(
+        SOFT_LAUNCH_COUNTRIES.has(game.country.toLowerCase())
+          ? `Soft-launch ${game.country.toUpperCase()} (${daysSinceRelease}d)`
+          : `Mới ra mắt ${daysSinceRelease} ngày`
+      );
     }
   }
 

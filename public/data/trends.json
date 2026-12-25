@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-24",
-  "generatedAt": "2026-12-24T07:09:04.053Z",
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T02:12:35.424Z",
   "summary": {
-    "totalSignals": 92,
-    "wechatChinaCount": 28,
-    "socialViralCount": 64,
-    "searchSuggestionsCount": 131,
-    "newSpikesCount": 1
+    "totalSignals": 49,
+    "wechatChinaCount": 8,
+    "socialViralCount": 41,
+    "searchSuggestionsCount": 68,
+    "newSpikesCount": 41
   },
   "keywordSpikes": [
     {
       "keyword": "Idle / Tycoon",
-      "mentions": 19,
+      "mentions": 18,
       "spikeScore": 100,
       "channels": [
-        "indie_radar",
         "google_play",
         "youtube",
         "google"
@@ -23,7 +22,7 @@
     },
     {
       "keyword": "Cozy / ASMR",
-      "mentions": 18,
+      "mentions": 17,
       "spikeScore": 96,
       "channels": [
         "youtube",
@@ -34,44 +33,9 @@
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "keyword": "Merge",
-      "mentions": 17,
-      "spikeScore": 93,
-      "channels": [
-        "youtube",
-        "google",
-        "google_play"
-      ],
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "keyword": "Sort Puzzle",
-      "mentions": 17,
-      "spikeScore": 93,
-      "channels": [
-        "youtube",
-        "google",
-        "google_play"
-      ],
-      "isNew": false,
-      "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
-      "keyword": "Roguelike / TD",
-      "mentions": 13,
-      "spikeScore": 78,
-      "channels": [
-        "youtube",
-        "google",
-        "google_play"
-      ],
-      "isNew": false
-    },
-    {
       "keyword": "WeChat Mini-Game",
-      "mentions": 10,
-      "spikeScore": 47,
+      "mentions": 8,
+      "spikeScore": 41,
       "channels": [
         "wechat_china"
       ],
@@ -108,6 +72,15 @@
       "matchedNicheId": "block-blast"
     },
     {
+      "keyword": "Hybridcasual",
+      "mentions": 1,
+      "spikeScore": 14,
+      "channels": [
+        "industry_deep_dive"
+      ],
+      "isNew": true
+    },
+    {
       "keyword": "Gacha / RPG",
       "mentions": 1,
       "spikeScore": 14,
@@ -115,25 +88,9 @@
         "google_play"
       ],
       "isNew": false
-    },
-    {
-      "keyword": "Screw / Bolt",
-      "mentions": 1,
-      "spikeScore": 14,
-      "channels": [
-        "google"
-      ],
-      "isNew": false,
-      "matchedNicheId": "cozy-asmr-decor"
     }
   ],
   "searchSuggestions": [
-    {
-      "term": "mobile game ads",
-      "seed": "mobile game",
-      "channel": "youtube",
-      "isNew": false
-    },
     {
       "term": "mobile game gameplay",
       "seed": "mobile game",
@@ -141,64 +98,70 @@
       "isNew": false
     },
     {
-      "term": "mobile game challenges",
-      "seed": "mobile game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "mobile game ad fails",
-      "seed": "mobile game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "mobile game descends on reality",
-      "seed": "mobile game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "mobile game tier list",
-      "seed": "mobile game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "mobile game with over 100 million downloads",
-      "seed": "mobile game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "mobile game of the year 2026",
-      "seed": "mobile game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "mobile game controller",
-      "seed": "mobile game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "mobile game of the year 2025",
-      "seed": "mobile game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
       "term": "mobile game ads",
       "seed": "mobile game",
-      "channel": "google",
+      "channel": "youtube",
       "isNew": false
     },
     {
-      "term": "mobile game truck",
+      "term": "mobile game 2026",
+      "seed": "mobile game",
+      "channel": "youtube",
+      "isNew": true
+    },
+    {
+      "term": "mobile game ads be like",
+      "seed": "mobile game",
+      "channel": "youtube",
+      "isNew": true
+    },
+    {
+      "term": "mobile game race",
+      "seed": "mobile game",
+      "channel": "youtube",
+      "isNew": true
+    },
+    {
+      "term": "mobile game high score",
+      "seed": "mobile game",
+      "channel": "youtube",
+      "isNew": true
+    },
+    {
+      "term": "mobile game revenue",
       "seed": "mobile game",
       "channel": "google",
-      "isNew": false
+      "isNew": true
+    },
+    {
+      "term": "mobile game of the year 2024",
+      "seed": "mobile game",
+      "channel": "google",
+      "isNew": true
+    },
+    {
+      "term": "mobile game ranking",
+      "seed": "mobile game",
+      "channel": "google",
+      "isNew": true
+    },
+    {
+      "term": "mobile game to play with friends",
+      "seed": "mobile game",
+      "channel": "google",
+      "isNew": true
+    },
+    {
+      "term": "mobile game download",
+      "seed": "mobile game",
+      "channel": "google",
+      "isNew": true
+    },
+    {
+      "term": "mobile game 2026",
+      "seed": "mobile game",
+      "channel": "google",
+      "isNew": true
     },
     {
       "term": "mobile games",
@@ -231,10 +194,34 @@
       "isNew": false
     },
     {
-      "term": "puzzle game design",
+      "term": "puzzle game mobile",
       "seed": "puzzle game",
       "channel": "youtube",
-      "isNew": false
+      "isNew": true
+    },
+    {
+      "term": "puzzle game walkthrough",
+      "seed": "puzzle game",
+      "channel": "youtube",
+      "isNew": true
+    },
+    {
+      "term": "puzzle game strategy",
+      "seed": "puzzle game",
+      "channel": "youtube",
+      "isNew": true
+    },
+    {
+      "term": "puzzle game police chase",
+      "seed": "puzzle game",
+      "channel": "youtube",
+      "isNew": true
+    },
+    {
+      "term": "puzzle game unity",
+      "seed": "puzzle game",
+      "channel": "youtube",
+      "isNew": true
     },
     {
       "term": "puzzle game playthrough",
@@ -243,64 +230,40 @@
       "isNew": false
     },
     {
-      "term": "puzzle game roblox",
+      "term": "puzzle game là gì",
       "seed": "puzzle game",
-      "channel": "youtube",
-      "isNew": false
+      "channel": "google",
+      "isNew": true
     },
     {
-      "term": "puzzle game music",
+      "term": "puzzle game ui",
       "seed": "puzzle game",
-      "channel": "youtube",
-      "isNew": false
+      "channel": "google",
+      "isNew": true
     },
     {
-      "term": "puzzle game for kids",
+      "term": "puzzle game ppt",
       "seed": "puzzle game",
-      "channel": "youtube",
-      "isNew": false
+      "channel": "google",
+      "isNew": true
     },
     {
       "term": "puzzle game steam",
       "seed": "puzzle game",
-      "channel": "youtube",
-      "isNew": false
+      "channel": "google",
+      "isNew": true
     },
     {
-      "term": "puzzle game where you cut the pieces",
+      "term": "puzzle game mobile",
       "seed": "puzzle game",
       "channel": "google",
-      "isNew": false
+      "isNew": true
     },
     {
-      "term": "puzzle game for kids",
+      "term": "puzzle game horror",
       "seed": "puzzle game",
       "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "puzzle game online",
-      "seed": "puzzle game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "puzzle game cut",
-      "seed": "puzzle game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "puzzle game apps",
-      "seed": "puzzle game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "puzzle game gta 6",
-      "seed": "puzzle game",
-      "channel": "google",
-      "isNew": false
+      "isNew": true
     },
     {
       "term": "puzzle games",
@@ -333,58 +296,46 @@
       "isNew": false
     },
     {
-      "term": "idle game godot",
+      "term": "idle game mobile",
       "seed": "idle game",
       "channel": "youtube",
-      "isNew": false
+      "isNew": true
     },
     {
-      "term": "idle game design",
+      "term": "idle game show",
       "seed": "idle game",
       "channel": "youtube",
-      "isNew": false
+      "isNew": true
     },
     {
-      "term": "idle game music",
+      "term": "idle game pc",
       "seed": "idle game",
       "channel": "youtube",
-      "isNew": false
+      "isNew": true
     },
     {
-      "term": "idle game development",
+      "term": "idle game steam",
       "seed": "idle game",
       "channel": "youtube",
-      "isNew": false
+      "isNew": true
     },
     {
-      "term": "idle game 1",
+      "term": "idle game ios",
       "seed": "idle game",
       "channel": "youtube",
-      "isNew": false
+      "isNew": true
     },
     {
-      "term": "idle game maker",
+      "term": "idle game 2026",
       "seed": "idle game",
       "channel": "youtube",
-      "isNew": false
+      "isNew": true
     },
     {
-      "term": "idle game meaning",
+      "term": "idle game là gì",
       "seed": "idle game",
       "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "idle game maker",
-      "seed": "idle game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "idle game 1",
-      "seed": "idle game",
-      "channel": "google",
-      "isNew": false
+      "isNew": true
     },
     {
       "term": "idle game online",
@@ -393,13 +344,25 @@
       "isNew": false
     },
     {
-      "term": "idle game browser",
+      "term": "idle game mobile",
       "seed": "idle game",
       "channel": "google",
-      "isNew": false
+      "isNew": true
     },
     {
-      "term": "idle game no ads",
+      "term": "idle game reddit",
+      "seed": "idle game",
+      "channel": "google",
+      "isNew": true
+    },
+    {
+      "term": "idle game pc",
+      "seed": "idle game",
+      "channel": "google",
+      "isNew": true
+    },
+    {
+      "term": "idle game steam",
       "seed": "idle game",
       "channel": "google",
       "isNew": true
@@ -435,285 +398,56 @@
       "isNew": false
     },
     {
-      "term": "merge game challenge",
-      "seed": "merge game",
+      "term": "cozy game world",
+      "seed": "cozy game",
       "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game roblox",
-      "seed": "merge game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game snack challenge",
-      "seed": "merge game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game meme",
-      "seed": "merge game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game ads",
-      "seed": "merge game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game video",
-      "seed": "merge game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game with unlimited energy",
-      "seed": "merge game",
-      "channel": "google",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game online",
-      "seed": "merge game",
-      "channel": "google",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game app",
-      "seed": "merge game",
-      "channel": "google",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game calculator",
-      "seed": "merge game",
-      "channel": "google",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game no ads",
-      "seed": "merge game",
-      "channel": "google",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge game without energy",
-      "seed": "merge game",
-      "channel": "google",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge games",
-      "seed": "merge game",
-      "channel": "google_play",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge games free",
-      "seed": "merge game",
-      "channel": "google_play",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge games offline",
-      "seed": "merge game",
-      "channel": "google_play",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge games offline free",
-      "seed": "merge game",
-      "channel": "google_play",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "merge games animals",
-      "seed": "merge game",
-      "channel": "google_play",
-      "isNew": false,
-      "matchedNicheId": "merge-2"
-    },
-    {
-      "term": "sort game video",
-      "seed": "sort game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "sort game",
-      "seed": "sort game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "game sort in fluids",
-      "seed": "sort game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "sorting game for kids",
-      "seed": "sort game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "sorting game asmr",
-      "seed": "sort game",
-      "channel": "youtube",
-      "isNew": false,
+      "isNew": true,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "term": "sorting game challenge",
-      "seed": "sort game",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "sort game with no timer",
-      "seed": "sort game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "sort game online",
-      "seed": "sort game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "sort game online free",
-      "seed": "sort game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "sort game no ads",
-      "seed": "sort game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "sort game steam",
-      "seed": "sort game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "sort game without ads",
-      "seed": "sort game",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "sort games",
-      "seed": "sort game",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "sort games no ads",
-      "seed": "sort game",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "sort games no timer",
-      "seed": "sort game",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "sort games romance",
-      "seed": "sort game",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "sort games free",
-      "seed": "sort game",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "cozy game restoration",
+      "term": "cozy game steam",
       "seed": "cozy game",
       "channel": "youtube",
-      "isNew": false,
+      "isNew": true,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "term": "cozy game playthrough",
+      "term": "cozy game nintendo switch",
       "seed": "cozy game",
       "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
-      "term": "cozy game music",
-      "seed": "cozy game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
-      "term": "cozy game play",
-      "seed": "cozy game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
-      "term": "cozy game recommendations",
-      "seed": "cozy game",
-      "channel": "youtube",
-      "isNew": false,
-      "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
-      "term": "cozy game review",
-      "seed": "cozy game",
-      "channel": "youtube",
-      "isNew": false,
+      "isNew": true,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
       "term": "cozy game restoration",
       "seed": "cozy game",
-      "channel": "google",
-      "isNew": false,
-      "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
-      "term": "cozy game restoration screwdriver",
-      "seed": "cozy game",
-      "channel": "google",
+      "channel": "youtube",
       "isNew": false,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
       "term": "cozy game switch",
+      "seed": "cozy game",
+      "channel": "youtube",
+      "isNew": true,
+      "matchedNicheId": "cozy-asmr-decor"
+    },
+    {
+      "term": "cozy game pc",
+      "seed": "cozy game",
+      "channel": "youtube",
+      "isNew": true,
+      "matchedNicheId": "cozy-asmr-decor"
+    },
+    {
+      "term": "cozy game switch",
+      "seed": "cozy game",
+      "channel": "google",
+      "isNew": false,
+      "matchedNicheId": "cozy-asmr-decor"
+    },
+    {
+      "term": "cozy game restoration",
       "seed": "cozy game",
       "channel": "google",
       "isNew": false,
@@ -727,17 +461,24 @@
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "term": "cozy game restoration steam",
+      "term": "cozy game ios",
       "seed": "cozy game",
       "channel": "google",
-      "isNew": false,
+      "isNew": true,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "term": "cozy game switch 2",
+      "term": "cozy game puzzle",
       "seed": "cozy game",
       "channel": "google",
-      "isNew": false,
+      "isNew": true,
+      "matchedNicheId": "cozy-asmr-decor"
+    },
+    {
+      "term": "cozy game android",
+      "seed": "cozy game",
+      "channel": "google",
+      "isNew": true,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
@@ -774,363 +515,9 @@
       "channel": "google_play",
       "isNew": false,
       "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
-      "term": "roguelike mobile games",
-      "seed": "roguelike mobile",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games free",
-      "seed": "roguelike mobile",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile offline",
-      "seed": "roguelike mobile",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games 2026",
-      "seed": "roguelike mobile",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games multiplayer",
-      "seed": "roguelike mobile",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile 2026",
-      "seed": "roguelike mobile",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games",
-      "seed": "roguelike mobile",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games reddit",
-      "seed": "roguelike mobile",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games free",
-      "seed": "roguelike mobile",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games ios",
-      "seed": "roguelike mobile",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games android",
-      "seed": "roguelike mobile",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "roguelike mobile games 2026",
-      "seed": "roguelike mobile",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "ananias mobile roguelike",
-      "seed": "roguelike mobile",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay nhất",
-      "seed": "game mobile hay",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay 2026",
-      "seed": "game mobile hay",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay nhất 2026",
-      "seed": "game mobile hay",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay 2025",
-      "seed": "game mobile hay",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay cày cuốc",
-      "seed": "game mobile hay",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay online",
-      "seed": "game mobile hay",
-      "channel": "youtube",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay nhất 2026",
-      "seed": "game mobile hay",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay nhất hiện nay",
-      "seed": "game mobile hay",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay 2026",
-      "seed": "game mobile hay",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay nhất",
-      "seed": "game mobile hay",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay xe độ",
-      "seed": "game mobile hay",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay nhất 2024",
-      "seed": "game mobile hay",
-      "channel": "google",
-      "isNew": false
-    },
-    {
-      "term": "haymaker mobile game",
-      "seed": "game mobile hay",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay.com xe đạp điện độ",
-      "seed": "game mobile hay",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay máy cắt lúa",
-      "seed": "game mobile hay",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "game mobile hay xe độ",
-      "seed": "game mobile hay",
-      "channel": "google_play",
-      "isNew": false
     }
   ],
   "wechatChinaSignals": [
-    {
-      "id": "wechat_china:0:Steam 2026官方报告：玩家仅10%时间玩新游戏，两年下降",
-      "title": "Steam 2026官方报告：玩家仅10%时间玩新游戏，两年下降33%；老游戏上升24%",
-      "link": "http://www.gamelook.com.cn/2026/12/609494/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-24",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:1:Cygames欲哭无泪：《赛马娘》《碧蓝幻想》停服半个月后恢复服",
-      "title": "Cygames欲哭无泪：《赛马娘》《碧蓝幻想》停服半个月后恢复服务器",
-      "link": "http://www.gamelook.com.cn/2026/12/609481/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-24",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:2:《塞尔达传说》电影首支预告片发布：实景质感获玩家赞誉，加侬多夫选",
-      "title": "《塞尔达传说》电影首支预告片发布：实景质感获玩家赞誉，加侬多夫选角惹争议",
-      "link": "http://www.gamelook.com.cn/2026/12/609437/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-24",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:3:轰动游戏圈！超级主播隐姓埋名4年做游戏，爆卖400万套、还拒绝T",
-      "title": "轰动游戏圈！超级主播隐姓埋名4年做游戏，爆卖400万套、还拒绝TGA提名？",
-      "link": "http://www.gamelook.com.cn/2026/12/609438/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-24",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:4:案例太真！巨人CDO朱永明：AI数字员工涌入公司，如何熬过混乱构",
-      "title": "案例太真！巨人CDO朱永明：AI数字员工涌入公司，如何熬过混乱构建新秩序？",
-      "link": "http://www.gamelook.com.cn/2026/12/609417/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-24",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:5:鹰角开拓芯投资总监：每年看上千项目，AI时代“厉害的人会更厉害”",
-      "title": "鹰角开拓芯投资总监：每年看上千项目，AI时代“厉害的人会更厉害”！",
-      "link": "http://www.gamelook.com.cn/2026/12/609412/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-24",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:6:米哈游UE5旗舰定名《雨之城》，都市开放世界“压轴之作”挑战有多",
-      "title": "米哈游UE5旗舰定名《雨之城》，都市开放世界“压轴之作”挑战有多大？",
-      "link": "http://www.gamelook.com.cn/2026/12/609400/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-24",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:7:腾讯光子：LAP拉普，AI×3D 场景全链路资产生成实践",
-      "title": "腾讯光子：LAP拉普，AI×3D 场景全链路资产生成实践",
-      "link": "http://www.gamelook.com.cn/2026/12/609361/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-23",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:8:游戏开发终结者？OpenAI发布GPT-Ada，Demo效果极其",
-      "title": "游戏开发终结者？OpenAI发布GPT-Ada，Demo效果极其惊人",
-      "link": "http://www.gamelook.com.cn/2026/12/609347/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-23",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:9:《太吾绘卷》制作人茄子：如何用制作人思维与AI协作",
-      "title": "《太吾绘卷》制作人茄子：如何用制作人思维与AI协作",
-      "link": "http://www.gamelook.com.cn/2026/12/609269/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-23",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:10:黄一孟官宣海外AI游戏平台TapTap Play，心动单日股价暴",
-      "title": "黄一孟官宣海外AI游戏平台TapTap Play，心动单日股价暴涨近10%",
-      "link": "http://www.gamelook.com.cn/2026/12/609239/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-23",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:11:《命运：群星》宣布停运，国服上线仅十四个月",
-      "title": "《命运：群星》宣布停运，国服上线仅十四个月",
-      "link": "http://www.gamelook.com.cn/2026/12/609245/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-23",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:12:道心破碎！耗时5年做的游戏被嘲“AI 20分钟搞定”，开发者退出",
-      "title": "道心破碎！耗时5年做的游戏被嘲“AI 20分钟搞定”，开发者退出游戏圈",
-      "link": "http://www.gamelook.com.cn/2026/12/609288/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-23",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:13:欧洲游戏就业报告：30%同行被裁员，做手游工资最高，买量岗收入暴",
-      "title": "欧洲游戏就业报告：30%同行被裁员，做手游工资最高，买量岗收入暴涨",
-      "link": "http://www.gamelook.com.cn/2026/12/609234/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-22",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:14:爆卖近50万套，字节《不问凡尘》制作人昕玠：AI游戏，玩家为什么",
-      "title": "爆卖近50万套，字节《不问凡尘》制作人昕玠：AI游戏，玩家为什么买单？",
-      "link": "http://www.gamelook.com.cn/2026/12/609181/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-22",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:15:《光与夜之恋》3D脸模被玩家吐槽太丑！制作组紧急致歉、补偿200",
-      "title": "《光与夜之恋》3D脸模被玩家吐槽太丑！制作组紧急致歉、补偿200抽",
-      "link": "http://www.gamelook.com.cn/2026/12/609140/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-22",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:16:育碧上海总经理杨志宏：《刺客信条》20年，从游戏品牌到全球流行文",
-      "title": "育碧上海总经理杨志宏：《刺客信条》20年，从游戏品牌到全球流行文化符号",
-      "link": "http://www.gamelook.com.cn/2026/12/609210/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-22",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:17:腾讯投资3D修仙独游《黄天逆途》，玩家许愿成真！曾穷到窝居城乡结",
-      "title": "腾讯投资3D修仙独游《黄天逆途》，玩家许愿成真！曾穷到窝居城乡结合部",
-      "link": "http://www.gamelook.com.cn/2026/12/609144/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-22",
-      "tags": [],
-      "matchedNicheIds": []
-    },
     {
       "id": "wechat_china:0:Game ownership, Love and Deepspa",
       "title": "Game ownership, Love and Deepspace controversy, Pikmin Bloom's record revenue and WeChat's mini-game boom | Week in Views - Pocket Gamer.biz",
@@ -1144,7 +531,19 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:1:Fendi Blends Star Power and Fash",
+      "id": "wechat_china:1:WeChat Mini Game Developers Conf",
+      "title": "WeChat Mini Game Developers Conference: New Games Get Up to 50M Yuan Revenue Share Exemption, 210% Growth in Certain IAP Category, 35% Increase in PC Ad Spend - 36Kr",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1fUXF4eTB4QWZRakNKeWZvX3B0QmZmSEU4R2N5YlJKeVdKcHNZblQ4LTRKekdRWGxkWmEtUTFxVkptSDhFZnNvVUxhTUFISGdDcXZr?oc=5",
+      "sourceName": "Google News • WeChat Mini-Game",
+      "sourceType": "wechat_china",
+      "publishedAt": "2026-05-27",
+      "tags": [
+        "WeChat Mini-Game"
+      ],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "wechat_china:2:Fendi Blends Star Power and Fash",
       "title": "Fendi Blends Star Power and Fashion in the Latest WeChat Mini Game - Jing Daily",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0wZXFBVjhFbUtDUlVTRFZvMDBrYkNKVU8zV09zSjREMTdPZ0hsckhBemFodEluUThySWJrZFdkU3J0WFJQWURfYk15VHBXWGlUaHR0MHdNTjFfaWRTLXR4eHRSUEFZMDlO?oc=5",
       "sourceName": "Google News • WeChat Mini-Game",
@@ -1156,24 +555,12 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:2:WeChat mini-game advertising sur",
+      "id": "wechat_china:3:WeChat mini-game advertising sur",
       "title": "WeChat mini-game advertising surges 113% YoY, signalling booming growth - marketech apac",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPT3F0RFZ2SGVfeWVoRlpsTU81cFJjMk11ZmFjRGtmOGRETTVpWURQVmQ4cE5rR0ZSNlBqUjUwQVJvUGh2V0FTZl82NEJ0UlNRZzFUWlYxYXUyamxQRGNDVlB5T01SeTJLQmFMVUJCZEdudTVBdkxuS3RoWmsyZVVPMy1lRzJmR3Y3UGVRRklqbkN5dDUxZE92cWR5UjFjQQ?oc=5",
       "sourceName": "Google News • WeChat Mini-Game",
       "sourceType": "wechat_china",
       "publishedAt": "2025-03-11",
-      "tags": [
-        "WeChat Mini-Game"
-      ],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:3:Google launches a WeChat mini ga",
-      "title": "Google launches a WeChat mini game in China - South China Morning Post",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOb2tSaGFmR3Y2TXg2NTg5cTRaVGNPZFllOUZwZ0h3TWV4YTU4ZG1zTjd2SDJBZkNyS1hwSnFqdi1qOTJTbmVLU05QVENRT2dVaGZkRXZDNzdzeUV6MURQdnNIbm5Ha3EtS3QxV2pjRFl3LVJjSXFuMUhRNk43NG9FbXFzMTVjc1hUbGNSYktld1XSAZABQVVfeXFMTlhhcW1BT2pZWHJ1ZEhCUDFsN2czeXJqZUJZLUZZeEJPWGlycGF0VERLQk9CUzV2WkpmQllKUGNWbm9XMm5nUzJkay1IY2FueUtHalVlcS1EUW5fVk0xQnNHUmtweEptTGhhUmpJaF9PYlhRbVFLWExydEpDUWtPWmRDQlViS0p1M3JrYWJGTTlR?oc=5",
-      "sourceName": "Google News • WeChat Mini-Game",
-      "sourceType": "wechat_china",
-      "publishedAt": "2018-07-18",
       "tags": [
         "WeChat Mini-Game"
       ],
@@ -1192,12 +579,12 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:5:Sharing something interesting: L",
-      "title": "Sharing something interesting: Last weekend in class, I shared a WeChat mini-game called 'Cat Blocks' with my… - Longbridge",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE83dFlqZDJyN2pYa0doOGxIYkJETkN5UW5LZXRoOVNYbmlNU3FLRXhvbjFScWNmWG5NQlp5MmFXZlMwTHNPdnhyVjg4M1NhQ3lJaGdv?oc=5",
+      "id": "wechat_china:5:Google launches a WeChat mini ga",
+      "title": "Google launches a WeChat mini game in China - South China Morning Post",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOb2tSaGFmR3Y2TXg2NTg5cTRaVGNPZFllOUZwZ0h3TWV4YTU4ZG1zTjd2SDJBZkNyS1hwSnFqdi1qOTJTbmVLU05QVENRT2dVaGZkRXZDNzdzeUV6MURQdnNIbm5Ha3EtS3QxV2pjRFl3LVJjSXFuMUhRNk43NG9FbXFzMTVjc1hUbGNSYktld1XSAZABQVVfeXFMTlhhcW1BT2pZWHJ1ZEhCUDFsN2czeXJqZUJZLUZZeEJPWGlycGF0VERLQk9CUzV2WkpmQllKUGNWbm9XMm5nUzJkay1IY2FueUtHalVlcS1EUW5fVk0xQnNHUmtweEptTGhhUmpJaF9PYlhRbVFLWExydEpDUWtPWmRDQlViS0p1M3JrYWJGTTlR?oc=5",
       "sourceName": "Google News • WeChat Mini-Game",
       "sourceType": "wechat_china",
-      "publishedAt": "2026-12-22",
+      "publishedAt": "2018-07-18",
       "tags": [
         "WeChat Mini-Game"
       ],
@@ -1226,426 +613,26 @@
         "WeChat Mini-Game"
       ],
       "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:8:Unprecedented growth in China's ",
-      "title": "Unprecedented growth in China's HTML5 games market: WeChat Mini Game revenue up 18% - PocketGamer.biz",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVkxVLWI1R3BXVjduaGxzTmNmdDNKX2NEOGRWNWEwQzlVYnYzbk9zV3RNaFZ3WVhScXVBbnlEU09JV1ByNUM1SkpOY1NNZFpYTXZhc2RNRVExTTZzMnhqQXJmbkpOT3ZOS0hZNE1lSzZLbnVpLVFZN3U4dmFUWEFBaXJaQ1U?oc=5",
-      "sourceName": "Google News • WeChat Mini-Game",
-      "sourceType": "wechat_china",
-      "publishedAt": "2020-09-18",
-      "tags": [
-        "WeChat Mini-Game"
-      ],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:9:Tencent appears to copy Ketchapp",
-      "title": "Tencent appears to copy Ketchapp's Bottle Flip for new WeChat mini-game - PocketGamer.biz",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5RNVJrT3VrNmtfck1wS1VNdV9rUTJYZEx6ZWRhRUtTa0JvWTZFbXIwOUt1c3JiZ3FyWnVsSHVCUC0xZWFhTURQUklZamt3MEpjSy1KQjk0M2k0bzlMNXdvbm9LSWpvUmVOSlZhT3BCcUtjV1M4TUtocEc0dUkwdGM?oc=5",
-      "sourceName": "Google News • WeChat Mini-Game",
-      "sourceType": "wechat_china",
-      "publishedAt": "2018-01-10",
-      "tags": [
-        "WeChat Mini-Game"
-      ],
-      "matchedNicheIds": []
     }
   ],
   "socialViralSignals": [
     {
-      "id": "yt:Ra0Et3EUPqo",
-      "title": "I Played Most BAKWAS Games Ever",
-      "link": "https://www.youtube.com/watch?v=Ra0Et3EUPqo",
-      "sourceName": "YouTube • Mythpat",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 4197311,
-        "comments": 2673
-      }
+      "id": "social_viral:0:The top grossing mobile games of",
+      "title": "The top grossing mobile games of 2026 - PocketGamer.biz",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5SOE1TcGlOVE5nLUQ4YUhpNWtKWDdMaEhDQl9qNXZLNlhKZlU1aEoyMkR6Mm1PUWh4Sm5xMC1tTmh2bzdTdFdyZkdpb2NQWU1PUDRMMWlnQ1VhU2U0Vjd4T2tPM3o4TEkxQUJ0UFJHWTdoMV9X?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-12-24",
+      "tags": [],
+      "matchedNicheIds": []
     },
     {
-      "id": "yt:GhnCQ9EsYSE",
-      "title": "MY FIRST DAY OF TRAINING IN FOOTBALL GAME",
-      "link": "https://www.youtube.com/watch?v=GhnCQ9EsYSE",
-      "sourceName": "YouTube • Techno Gamerz",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-21",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 3640115,
-        "comments": 8646
-      }
-    },
-    {
-      "id": "yt:JYc1uRVY8v0",
-      "title": "I&#39;m Back to FF",
-      "link": "https://www.youtube.com/watch?v=JYc1uRVY8v0",
-      "sourceName": "YouTube • Rai Star",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 3068038,
-        "comments": 52388
-      }
-    },
-    {
-      "id": "yt:hKYWCcmVt2U",
-      "title": "💙 #shorts #roblox #jogos #viral",
-      "link": "https://www.youtube.com/watch?v=hKYWCcmVt2U",
-      "sourceName": "YouTube • Atena",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-21",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1914517,
-        "comments": 245
-      }
-    },
-    {
-      "id": "yt:dDsvZI4CEt0",
-      "title": "vingança otáro 😎 #fyp #viral ib@howieazy #stumbleguys",
-      "link": "https://www.youtube.com/watch?v=dDsvZI4CEt0",
-      "sourceName": "YouTube • Gersønjr",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-21",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1826759,
-        "comments": 169
-      }
-    },
-    {
-      "id": "yt:vdmWlRg5lH8",
-      "title": "Playing the Viral SAPUA BHAI Game😱 on Playstore",
-      "link": "https://www.youtube.com/watch?v=vdmWlRg5lH8",
-      "sourceName": "YouTube • Target siblings Gamerz",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1811314,
-        "comments": 1327
-      }
-    },
-    {
-      "id": "yt:7sprOHMr4q8",
-      "title": "😳 I Tried Sapua Bhai Game From Playstore - Sheru Bhai Friend 😳🔥",
-      "link": "https://www.youtube.com/watch?v=7sprOHMr4q8",
-      "sourceName": "YouTube • JebuCore",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-21",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1724548,
-        "comments": 107
-      }
-    },
-    {
-      "id": "yt:IUZGHafRhkk",
-      "title": "playing homescape games #shortvideo # mobile game preview #trending #viral",
-      "link": "https://www.youtube.com/watch?v=IUZGHafRhkk",
-      "sourceName": "YouTube • ONEX GAMER",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-21",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1451048,
-        "comments": 6
-      }
-    },
-    {
-      "id": "yt:XtGu1P9haws",
-      "title": "Finally SHERU BHAI Got New Update😱",
-      "link": "https://www.youtube.com/watch?v=XtGu1P9haws",
-      "sourceName": "YouTube • Target siblings Gamerz",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1407412,
-        "comments": 2763
-      }
-    },
-    {
-      "id": "yt:DPvJ3FIwfVg",
-      "title": "&quot;FRUTIFREEFIRE&quot; #viral #freefire",
-      "link": "https://www.youtube.com/watch?v=DPvJ3FIwfVg",
-      "sourceName": "YouTube • CONKA RODRIGUEZ ( REAL PROFET)",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1057976,
-        "comments": 32
-      }
-    },
-    {
-      "id": "yt:1cjj-ID3NvY",
-      "title": "Your Phone Is Now a Real-Life Gun! 😱 #Shorts",
-      "link": "https://www.youtube.com/watch?v=1cjj-ID3NvY",
-      "sourceName": "YouTube • Nurainshorts",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1049493,
-        "comments": 189
-      }
-    },
-    {
-      "id": "yt:_P7UTrC2jvE",
-      "title": "I PLAYED VIRAL SHERU BHAI GAME😱 New Sapua Update",
-      "link": "https://www.youtube.com/watch?v=_P7UTrC2jvE",
-      "sourceName": "YouTube • Target siblings Gamerz",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-21",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 1011667,
-        "comments": 2694
-      }
-    },
-    {
-      "id": "yt:89lfiy6MKIU",
-      "title": "Aryan Kelvin and bgmi make new add 🔥 #aryankelvin #exposed #bgmi #freefire #cartoon #goviral  #fyp",
-      "link": "https://www.youtube.com/watch?v=89lfiy6MKIU",
-      "sourceName": "YouTube • game_with_us",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 804545,
-        "comments": 192
-      }
-    },
-    {
-      "id": "yt:OJsQdxFciLE",
-      "title": "Draw to Dig Run Level 55 🪬 Gameplay (Android,IOS) Walkthroughs #gameplay #gaming",
-      "link": "https://www.youtube.com/watch?v=OJsQdxFciLE",
-      "sourceName": "YouTube • OLD GAMEPLAYZ",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 705435,
-        "comments": 1
-      }
-    },
-    {
-      "id": "yt:eTuNTzYCuv0",
-      "title": "What&#39;s Inside EVERY Winterfest 2026 Present?",
-      "link": "https://www.youtube.com/watch?v=eTuNTzYCuv0",
-      "sourceName": "YouTube • Ali-A",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-17",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 548009,
-        "comments": 206
-      }
-    },
-    {
-      "id": "yt:GrgW0PAMa1E",
-      "title": "Draw to Dig Run Level 54 🪬 Gameplay (Android,IOS) Walkthroughs #gameplay #gaming",
-      "link": "https://www.youtube.com/watch?v=GrgW0PAMa1E",
-      "sourceName": "YouTube • OLD GAMEPLAYZ",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 385524,
-        "comments": 1
-      }
-    },
-    {
-      "id": "yt:5r-Q1CMGo1Y",
-      "title": "Hey! Where’d the House Go?! 🦍 - Hole.io Gameplay (iOS, Android)",
-      "link": "https://www.youtube.com/watch?v=5r-Q1CMGo1Y",
-      "sourceName": "YouTube • Hyper Gameplay",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-17",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [
-        "hyper-runner-io"
-      ],
-      "engagement": {
-        "views": 99267,
-        "comments": 2
-      }
-    },
-    {
-      "id": "yt:1zpsnOACQrU",
-      "title": "Top 10 NEW Games for Android &amp; iOS 2026 | (Online/Offline)",
-      "link": "https://www.youtube.com/watch?v=1zpsnOACQrU",
-      "sourceName": "YouTube • PROTECH",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-20",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 83390,
-        "comments": 135
-      }
-    },
-    {
-      "id": "yt:GG2mQ9-arY0",
-      "title": "15 BEST Open World Games for Android &amp; iOS 2026 (Huge Maps!)",
-      "link": "https://www.youtube.com/watch?v=GG2mQ9-arY0",
-      "sourceName": "YouTube • Down to Top",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-21",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 51458,
-        "comments": 58
-      }
-    },
-    {
-      "id": "yt:0W-ycFa8t6Q",
-      "title": "15 Best NEW Games for Android/iOS December 2026 | Offline/Online",
-      "link": "https://www.youtube.com/watch?v=0W-ycFa8t6Q",
-      "sourceName": "YouTube • Tekkan",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 50183,
-        "comments": 50
-      }
-    },
-    {
-      "id": "yt:hrUYTKnTJv0",
-      "title": "Global Flight Simulator for iOS and Android",
-      "link": "https://www.youtube.com/watch?v=hrUYTKnTJv0",
-      "sourceName": "YouTube • FlyByLiveries",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
-      "tags": [
-        "YouTube Viral"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 47604,
-        "comments": 139
-      }
-    },
-    {
-      "id": "yt:7FKj8S_boR4",
-      "title": "The Worst Selfie EVER! 🤳💩 - Hole.io Gameplay (iOS, Android)",
-      "link": "https://www.youtube.com/watch?v=7FKj8S_boR4",
-      "sourceName": "YouTube • Hyper Gameplay",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
-      "tags": [
-        "YouTube Viral"
-      ],
-      "matchedNicheIds": [
-        "hyper-runner-io"
-      ],
-      "engagement": {
-        "views": 32809,
-        "comments": 3
-      }
-    },
-    {
-      "id": "social_viral:0:Decoding the Success of New Mobi",
+      "id": "social_viral:1:Decoding the Success of New Mobi",
       "title": "Decoding the Success of New Mobile Game Debuts in 2026 - Sensor Tower",
       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBEVUxvOFc1SUZ1bGhWRUw5cGNicEltcURYQXdIaEliam84VEdmOThkM1MtSm9pZElvTjFoVUFWY3NLNjlBdWwtQVQ1TkZuWWR4NmJHeHFuaG5PNjJDSXRwYU5scDdaV0RlZEZyZnI5eWk4ZDg?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
       "publishedAt": "2026-12-20",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:1:The mobile games industry trends",
-      "title": "The mobile games industry trends that shaped 2026 - Pocket Gamer.biz",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVDlUQWFsdTJaaE03SzV4Skhfa2dLVTJLM0VQWmNtUGVzalowSjIyUTNXeTRPZS05QWZERUQwQnh4eDdKSnBCSVc1b1lJYW9nZ0NESU41cV9nTzNTUVBiQk1fWlpyMG42M1BrY1RHRzJsVG5JUlp0Q0hKQk5TTElSenMzM3k?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-12-18",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -1671,7 +658,7 @@
     },
     {
       "id": "social_viral:4:This popular mobile game wants p",
-      "title": "This popular mobile game wants players to help recover lost Revolutionary War treasures | CNN Business - CNN",
+      "title": "This popular mobile game wants players to help recover lost Revolutionary War treasures - CNN",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQenNwN29LZGVhZnVPeHloY3JHeEd0enhvUlctcWpjOG1Gb0U0UEVqaUFGWk1uTWR1S1E5LTNzM3VhRm12QTlYM0dpQW1iYjd5YzFaRzNRcnk1U2Z3dWdwb1BOaHFyQTFmLVE0NXp4OXZsZ0JFUXM4RUFqdTU4NkdTbWxtbWJKdw?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
@@ -1700,7 +687,17 @@
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:7:UK watchdog bans 3 Kingshot mobi",
+      "id": "social_viral:7:Most Played Video Games Right No",
+      "title": "Most Played Video Games Right Now in 2026 [New Data] - DemandSage",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01Y3A2OENwOVRCZ1Y3MmVDdVloMWF5OU93WWpDV05lUHozZkxORTdmWEoyVWxsYjgxZkY3VzNGb2d5SFpUbjh6bkdlRnVXRkxyQ3k0N1c1RGhvZl9XaGI4NkNVZ1U3UQ?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-11-21",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:8:UK watchdog bans 3 Kingshot mobi",
       "title": "UK watchdog bans 3 Kingshot mobile game ads over misleading gameplay - PPC Land",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcGxhVHlBOFd5a09uQkp4c3dPZUpQNW42bzVIcEJzSDRaNy1VRUpkcVlkdTc2ZHkxVUlJeUFjeE9zWVVMeE9oTGM1aVc2aGNpZFhFemtMdEp1akVWVzY2Q0hZM1BoVU1uZnhqSmlFUTFrNVk3MklWWVo5T3BxclYwWk5nemZaSWpIYVAwblVFNA?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
@@ -1712,16 +709,6 @@
       "matchedNicheIds": [
         "4x-slg-survival"
       ]
-    },
-    {
-      "id": "social_viral:8:Most Played Video Games Right No",
-      "title": "Most Played Video Games Right Now in 2026 [New Data] - DemandSage",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01Y3A2OENwOVRCZ1Y3MmVDdVloMWF5OU93WWpDV05lUHozZkxORTdmWEoyVWxsYjgxZkY3VzNGb2d5SFpUbjh6bkdlRnVXRkxyQ3k0N1c1RGhvZl9XaGI4NkNVZ1U3UQ?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-11-21",
-      "tags": [],
-      "matchedNicheIds": []
     },
     {
       "id": "social_viral:9:Is Block Blast Rigged? A Develop",
@@ -1738,86 +725,6 @@
         "block-blast",
         "hidden-object-detective"
       ]
-    },
-    {
-      "id": "social_viral:10:U.S. loses grip on $121 billion ",
-      "title": "U.S. loses grip on $121 billion mobile gaming sector to China - The Japan Times",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOeVJYdXlTcTdTZWtjbVc1S0JfUFl6bzdObEdHZkhzakFFaFZEXy10V192cWR1NHk5eHYxUWtQXzEwZV80WUg2MGNEaDM4Q1NlY2JXWGNuYndTUWVxQTRoZTdLRnZTOVRUenMyNGpfcDJ5WjkzeDkzVzJ4dk5mZlZMQ2JKSQ?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-11-11",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:11:AI, Creative Velocity, and Playe",
-      "title": "AI, Creative Velocity, and Player Intelligence Are Reshaping Mobile Game Marketing - Game World Observer",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMk1Fd1oyc2d0eXphNzU1VjhoZ3FxTEZnNnozRUxfcXpXY1BXeFJidXBPTW1GbnMtZEFpdjgyQ2RqVnJKSDM0UXZMTGtzNkgzSkFpZ0FMdWdJLVluUDNIWmtZRkdVcWVkMDkxWFhDNmhOak01cEY5ejBQVkFXVXFjallRd2ZnVXRVNGlvT1VMclJldlMzT2hmbWVidjFWOHJweW5TenRJeS01ZnFqTGlrM3ozT1Q2T1BaS1pNaDRn?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-09-18",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:12:Mobile Gaming Nets $6.57B in Aug",
-      "title": "Mobile Gaming Nets $6.57B in August 2026 as Roblox Tops Downloads [2026] - shattered.io",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBtMUxfaUxpTlU4TndzX3hqeHNtdjRBMm9TZ2lVdFE0S2U4RkZGdVBsRDNVRlNDdnJFNmI4MGNUZHFvRXhhZGdHN2JHU2dqa1hudlhlR0xUbmZzeG9xaVZYUVk2aVFRWi0tZ0NDV2llZm1BUXJteDlPRk5R?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-09-27",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:13:Sensor Tower Analyzes Shifting M",
-      "title": "Sensor Tower Analyzes Shifting Monetization Trends in Korean Mobile Games - Inven Global",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNlY2VnZSQkRsbm5uY3B3UFJoeS00QXRZTzVGdzA4WjhuTV8xOW9VeXhnWDJUbU5ITFNFSXRncjhKY0dzTm1MZDBhLWc0QmZWdmdFRzQxODZBcnA0SGd1LVRCWjJSTG9iWllzcWZHZEZOZEc2SGlsbDBkdEZNbXh3NzkzTk03bVJfWHlVRFNlMGdJcllaUnFfeWtoMnJNTFRRU2gtTVpfUVYyZVIxcVRtVlJvVFhBdHc?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-11-01",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:14:Mobile Mavens' biggest games ind",
-      "title": "Mobile Mavens' biggest games industry trends of 2026 | Part 2 - Pocket Gamer.biz",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdV9QQzdHems5YVZUbXdERmlwdENkdEtmVmZTUkxIdWpvNU8tT21fWS1NWjd6RmRHRjZheUc1NndxZVhXSWdOOVg2NkxnQ0dNbVRFZVhuOG85V1lxNFhvcmxsZzJWNzMyampmcDg0OUw2bTljYV9lUFlIVTNOYXJlWElDeXgxMmxmNkdvTXIxSmE?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-12-17",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:15:What China’s mini game market re",
-      "title": "What China’s mini game market reveals about the next phase of mobile game growth - Business of Apps",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeWlFTzFScUU0eTB5VkFlZ0o4TEJ0eVE1ZkZNSmV1TFdDVDRQb1Q4dno5UGdBTjV3SlFTbEdjd3VRU3BwUVd0OFJLWUdpSURkblhfaW52NXBZem9EWGY3cmtRdXhJd3o1eGgzWVJFR09VYkpUUVhoemg0b3dRUU9fNXl2M1JsZl92VnhOT3hKLUUxSVJkYjRmdDQydFg5ekJWVVV6ZVd2aDV5YlBmal93Rnh3ZGt6NEZvV0QwdQ?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-06-08",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:16:State of Gaming 2026 | Mobile, P",
-      "title": "State of Gaming 2026 | Mobile, PC, Console Data - Sensor Tower",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9XajhwNDNDRURxN1dSZS1vcWRUa0xaeTVzU0NyZEVmdG9VRjd1ZWtfZTNBODhNeUlseDFiWnQ1ajdJNnhuTTQ1UC1aREJtaGQzaTdLcE1GQzFQTC1ncDdPeQ?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-02-25",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:17:Mobile Mavens' biggest games ind",
-      "title": "Mobile Mavens' biggest games industry trends of 2026 | Part 1 - Pocket Gamer.biz",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMUpWRVNkODBBaUUtSVgxUUZEUlhLZUtTZU50YUlNMmZydWhvZUxrdDFJamRvV3huUlltNnExdG1ZSVMxakJUYXJaUU9xak92SFdxamVHb3V4MlRBRmFGU05INWV2aVl1RE51NFE4QlBMdl9WZnpMdU0xYkxWQ0RKb2FpWXVjWDNHUW9YSDZqb1M?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-12-16",
-      "tags": [],
-      "matchedNicheIds": []
     },
     {
       "id": "social_viral:0:Your 2026 mobilegamer.biz commun",
@@ -1900,22 +807,154 @@
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:8:Savvy Entertainment is the new p",
-      "title": "Savvy Entertainment is the new parent company of EA, Scopely and more",
-      "link": "https://mobilegamer.biz/savvy-entertainment-is-the-new-parent-company-of-ea-scopely-niantic-and-more/",
-      "sourceName": "MobileGamer.biz",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-12-16",
+      "id": "industry_deep_dive:0:Legal Mistakes That Kill Game St",
+      "title": "Legal Mistakes That Kill Game Studios",
+      "link": "https://www.deconstructoroffun.com/blog/game-law-101-ai-trademarks-and-selling-your-studio",
+      "sourceName": "Deconstructor of Fun",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-21",
       "tags": [],
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:9:AppLovin set to acquire fellow a",
-      "title": "AppLovin set to acquire fellow adtech firm Criteo in $1.5bn deal",
-      "link": "https://mobilegamer.biz/applovin-set-to-acquire-fellow-adtech-firm-criteo-in-1-5bn-deal/",
-      "sourceName": "MobileGamer.biz",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-12-16",
+      "id": "industry_deep_dive:1:Six and a Half Out of Twelve: Gr",
+      "title": "Six and a Half Out of Twelve: Grading My 2026 Predictions",
+      "link": "https://www.deconstructoroffun.com/blog/2026-predictions-scorecard",
+      "sourceName": "Deconstructor of Fun",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-18",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:2:Gaming Is Ignoring Its Biggest A",
+      "title": "Gaming Is Ignoring Its Biggest Audience",
+      "link": "https://www.deconstructoroffun.com/blog/gaming-biggest-audience",
+      "sourceName": "Deconstructor of Fun",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-14",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:3:(VOTING OPEN) Golden TWIG 2026: ",
+      "title": "(VOTING OPEN) Golden TWIG 2026: The Most Honest Awards in the Industry, Year Four",
+      "link": "https://www.deconstructoroffun.com/blog/golden-twig-2026-nominations",
+      "sourceName": "Deconstructor of Fun",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-11",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:4:Dressmaker Is a Glass of Water i",
+      "title": "Dressmaker Is a Glass of Water in Hell",
+      "link": "https://www.deconstructoroffun.com/blog/dressmaker-is-a-glass-of-water-in-hell",
+      "sourceName": "Deconstructor of Fun",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-09",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:0:2026: A Year of Contradictions",
+      "title": "2026: A Year of Contradictions",
+      "link": "https://naavik.co/weekly-digest/2026-a-year-of-contradictions/",
+      "sourceName": "Naavik Digest",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-20",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:1:Moon Active’s Hybridcasual Bet",
+      "title": "Moon Active’s Hybridcasual Bet",
+      "link": "https://naavik.co/f2p-mobile/moon-actives-hybridcasual-bet/",
+      "sourceName": "Naavik Digest",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-15",
+      "tags": [
+        "Hybridcasual"
+      ],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:2:Record Launches, Record Layoffs:",
+      "title": "Record Launches, Record Layoffs: Games in 2026",
+      "link": "https://naavik.co/podcast/record-launches-record-layoffs-games-in-2026/",
+      "sourceName": "Naavik Digest",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-09",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:3:How AI Is Rewriting the Game Por",
+      "title": "How AI Is Rewriting the Game Porting Playbook",
+      "link": "https://naavik.co/ai-gaming/how-ai-is-rewriting-the-game-porting-playbook/",
+      "sourceName": "Naavik Digest",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-08",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:4:GTA VI and Take-Two’s Post-Launc",
+      "title": "GTA VI and Take-Two’s Post-Launch Future",
+      "link": "https://naavik.co/weekly-digest/gta-vi-and-take-twos-post-launch-future/",
+      "sourceName": "Naavik Digest",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-06",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:0:Analyst Bulletin: Mobile game ma",
+      "title": "Analyst Bulletin: Mobile game market review November 2026",
+      "link": "https://www.gamerefinery.com/mobile-game-market-review-november-2026/",
+      "sourceName": "GameRefinery Blog",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-10",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:1:Five rewarded ad placements that",
+      "title": "Five rewarded ad placements that sit right next to the paywall",
+      "link": "https://www.gamerefinery.com/five-rewarded-ad-placements-that-sit-right-next-to-the-paywall/",
+      "sourceName": "GameRefinery Blog",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-12-03",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:2:Analyst Bulletin: Mobile game ma",
+      "title": "Analyst Bulletin: Mobile game market review October 2026",
+      "link": "https://www.gamerefinery.com/mobile-game-market-review-october-2026/",
+      "sourceName": "GameRefinery Blog",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-11-12",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:3:Why Duolingo and Brawl Stars col",
+      "title": "Why Duolingo and Brawl Stars collaboration shouldn&#8217;t surprise you — It was just the start",
+      "link": "https://www.gamerefinery.com/why-duolingo-and-brawl-stars-collaboration-shouldnt-surprise-you/",
+      "sourceName": "GameRefinery Blog",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-11-10",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "industry_deep_dive:4:Analyst Bulletin: Mobile game ma",
+      "title": "Analyst Bulletin: Mobile game market review September 2026",
+      "link": "https://www.gamerefinery.com/mobile-game-market-review-september-2026/",
+      "sourceName": "GameRefinery Blog",
+      "sourceType": "industry_deep_dive",
+      "publishedAt": "2026-10-15",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -1950,7 +989,17 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:3:DummyWar [$2.00] [Shooter] [Wind",
+      "id": "indie_radar:3:Million Drags [$2.00] [Other]",
+      "title": "Million Drags [$2.00] [Other]",
+      "link": "https://k1nggsley.itch.io/million-drags",
+      "sourceName": "itch.io Top Indie",
+      "sourceType": "indie_radar",
+      "publishedAt": "2026-12-18",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "indie_radar:4:DummyWar [$2.00] [Shooter] [Wind",
       "title": "DummyWar [$2.00] [Shooter] [Windows]",
       "link": "https://smilingsnailstudios.itch.io/dummy-warfare",
       "sourceName": "itch.io Top Indie",
@@ -1960,7 +1009,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:4:PilotError26 [EarlyAccess] [25% ",
+      "id": "indie_radar:5:PilotError26 [EarlyAccess] [25% ",
       "title": "PilotError26 [EarlyAccess] [25% Off] [$2.99] [Simulation] [Windows]",
       "link": "https://net-official.itch.io/pe26",
       "sourceName": "itch.io Top Indie",
@@ -1970,7 +1019,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:5:WelcomeHome: Once Upon a Time [$",
+      "id": "indie_radar:6:WelcomeHome: Once Upon a Time [$",
       "title": "WelcomeHome: Once Upon a Time [$1.00] [Visual Novel] [Windows] [macOS] [Android]",
       "link": "https://chang24.itch.io/welcomehome-once-upon-a-time",
       "sourceName": "itch.io Top Indie",
@@ -1980,84 +1029,12 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:6:CafeDrop - Full game [$10.00] [V",
+      "id": "indie_radar:7:CafeDrop - Full game [$10.00] [V",
       "title": "CafeDrop - Full game [$10.00] [Visual Novel] [Windows] [macOS] [Linux] [Android]",
       "link": "https://pushtdarlingx.itch.io/cafedrop",
       "sourceName": "itch.io Top Indie",
       "sourceType": "indie_radar",
       "publishedAt": "2026-12-12",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:7:Night of the Nun... aka Nun Mass",
-      "title": "Night of the Nun... aka Nun Massacre [20% Off] [$3.96] [Survival] [Windows] [macOS]",
-      "link": "https://puppetcombo.itch.io/nun-massacre",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2018-09-29",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:8:What&#039;s In The Present? [$27",
-      "title": "What&#039;s In The Present? [$27.00] [Simulation]",
-      "link": "https://giftgoblingames.itch.io/whats-in-the-present",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2026-12-18",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:9:Hard Landing [$4.99] [Simulation",
-      "title": "Hard Landing [$4.99] [Simulation] [Windows]",
-      "link": "https://hyper183.itch.io/hard-landing",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2026-12-20",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:10:Brazilian Car Dealer Simulator [",
-      "title": "Brazilian Car Dealer Simulator [$7.00] [Simulation] [Windows]",
-      "link": "https://maxtoste.itch.io/brazilian-car-dealer-simulator",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2026-12-08",
-      "tags": [
-        "Idle / Tycoon"
-      ],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:11:The Amazing Digital Circus: Trib",
-      "title": "The Amazing Digital Circus: Tribute Game [Free] [Platformer] [Windows]",
-      "link": "https://otherplanetgames.itch.io/tadc-tribute-game",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2026-12-02",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:12:CHORDOSIS [50% Off] [$4.99] [Adv",
-      "title": "CHORDOSIS [50% Off] [$4.99] [Adventure] [Windows]",
-      "link": "https://adamdubigames.itch.io/chordosis",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2023-08-08",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:13:Usuimo [10% Off] [$13.50] [Simul",
-      "title": "Usuimo [10% Off] [$13.50] [Simulation] [Windows] [macOS] [Linux] [Android]",
-      "link": "https://nlch.itch.io/usuimo",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2026-02-17",
       "tags": [],
       "matchedNicheIds": []
     }

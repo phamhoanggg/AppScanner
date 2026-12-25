@@ -1,5 +1,5 @@
 {
-  "countries": ["us", "vn"],
+  "countries": ["us", "vn", "ca", "ph"],
   "chartLimit": 40,
   "quickChartLimit": 15,
   "nicheSearchLimit": 15,

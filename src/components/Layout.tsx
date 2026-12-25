@@ -37,7 +37,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex bg-[#0B0F19] text-slate-100">
       {/* Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 border-r border-slate-800/80 bg-[#0F1524] shrink-0">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:sticky lg:top-0 lg:h-screen overflow-y-auto border-r border-slate-800/80 bg-[#0F1524] shrink-0">
         <div className="h-16 px-5 flex items-center gap-3 border-b border-slate-800/80">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/20">
             <Gamepad2 className="w-5 h-5" />

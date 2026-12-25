@@ -19,6 +19,11 @@ type TrendTab = 'wechat' | 'search' | 'social';
 
 const CHANNEL_LABELS: Record<string, string> = {
   youtube: 'YouTube',
+  youtube_api: 'YouTube API',
+  reddit_api: 'Reddit',
+  twitch_api: 'Twitch',
+  steam_indie: 'Steam',
+  industry_deep_dive: 'Phân tích',
   google: 'Google',
   google_play: 'CH Play',
   wechat_china: 'WeChat/CN',

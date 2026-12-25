@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T02:12:35.425Z",
+  "countries": [
+    "us"
+  ],
+  "kpis": {
+    "totalGamesTracked": 210,
+    "newReleases30d": 4,
+    "androidGames": 105,
+    "iosGames": 105,
+    "totalEstDailyDownloads": 4212616,
+    "totalEstDailyRevenue": 5423217,
+    "blueOceanNicheCount": 4
+  },
+  "topNewBreakouts": [
+    "android:us:com.CircleGames.TidyRoom",
+    "ios:us:6831317859",
+    "android:us:find.tidy.house.sort.puzzle.game",
+    "ios:us:6829605223",
+    "android:us:com.pg.slice",
+    "android:us:com.tinybuild.restory",
+    "ios:us:6783300653",
+    "ios:us:6841177668"
+  ],
+  "topMomentumMovers": [
+    "ios:us:6831317859",
+    "android:us:com.CircleGames.TidyRoom",
+    "ios:us:6829605223",
+    "android:us:find.tidy.house.sort.puzzle.game",
+    "android:us:com.pg.slice",
+    "ios:us:431946152",
+    "android:us:com.roblox.client",
+    "android:us:com.block.juggle"
+  ],
+  "topGrossingLeaders": [
+    "android:us:com.scopely.monopolygo",
+    "ios:us:431946152",
+    "android:us:com.roblox.client",
+    "ios:us:1621328561",
+    "android:us:com.dreamgames.royalmatch",
+    "ios:us:1482155847",
+    "android:us:com.king.candycrushsaga",
+    "ios:us:1623318294"
+  ],
+  "spotlightNicheIds": [
+    "hidden-object-detective",
+    "goods-water-sort",
+    "bus-traffic-jam",
+    "block-blast",
+    "cozy-asmr-decor"
+  ],
+  "aiInsight": {
+    "provider": "rule_based",
+    "generatedAt": "2026-12-25T02:12:35.425Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-25 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~5598 rating/ngày (~151,342 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Hidden Object & Mystery\" đang dẫn đầu bảng Opportunity Score (64/100) với mức cạnh tranh 19/100 và tỉ lệ game mới lọt top đạt 25%.",
+    "trendingHighlights": [
+      "Tidy Room! (Puzzle • IOS): Momentum 87/100, ước tính ~118,942 tải/ngày & ~$77,717/ngày.",
+      "Tidy Room! (Puzzle • ANDROID): Momentum 85/100, ước tính ~151,342 tải/ngày & ~$98,887/ngày.",
+      "Tidy House: Clean Room Sort (Casual • IOS): Momentum 83/100, ước tính ~38,066 tải/ngày & ~$20,350/ngày."
+    ],
+    "nicheOpportunities": [
+      {
+        "nicheName": "Hidden Object & Mystery",
+        "whyNow": "Opportunity 64/100 (Demand 83, Competition 19). 100% là studio vừa/nhỏ và 25% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.47★ (Quality Gap 21/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Hidden Object & Mystery\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.47★ hiện tại."
+      },
+      {
+        "nicheName": "Sort Puzzle (Water / Goods / Hexa)",
+        "whyNow": "Opportunity 49/100 (Demand 89, Competition 59). 96% là studio vừa/nhỏ và 8% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.74★ (Quality Gap 1/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Sort Puzzle (Water / Goods / Hexa)\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.74★ hiện tại."
+      },
+      {
+        "nicheName": "Bus / Traffic Jam Escape",
+        "whyNow": "Opportunity 49/100 (Demand 76, Competition 48). 80% là studio vừa/nhỏ và 7% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.58★ (Quality Gap 13/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.58★ hiện tại."
+      }
+    ],
+    "watchouts": [
+      "Các ngách Red Ocean có tỉ lệ Big Publisher > 50% đòi hỏi ngân sách UA rất lớn — nên tránh đối đầu trực diện nếu làm team indie/nhỏ.",
+      "Chỉ số lượt tải & doanh thu được ước tính từ bảng xếp hạng và tốc độ rating, nên kết hợp theo dõi liên tục 5–7 ngày trước khi chốt ý tưởng sản phẩm."
+    ]
+  }
+}

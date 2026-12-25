@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-24",
-  "generatedAt": "2026-12-24T07:09:04.053Z",
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T02:12:35.424Z",
   "providers": [
     {
       "id": "apple-rss",
@@ -8,10 +8,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 5,
-      "requestsMade": 6,
-      "latencyMs": 2837,
-      "lastSyncedAt": "2026-12-24T07:06:57.581Z",
+      "recordsCollected": 2,
+      "requestsMade": 3,
+      "latencyMs": 2655,
+      "lastSyncedAt": "2026-12-25T02:12:05.020Z",
       "note": "Official JSON RSS + iTunes Lookup"
     },
     {
@@ -20,10 +20,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 739,
+      "recordsCollected": 105,
       "requestsMade": 0,
-      "latencyMs": 108419,
-      "lastSyncedAt": "2026-12-24T07:08:43.163Z",
+      "latencyMs": 19686,
+      "lastSyncedAt": "2026-12-25T02:12:22.051Z",
       "note": "Top Free/Grossing/Paid + Micro-niches"
     },
     {
@@ -32,10 +32,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 727,
+      "recordsCollected": 103,
       "requestsMade": 0,
-      "latencyMs": 108419,
-      "lastSyncedAt": "2026-12-24T07:08:43.163Z",
+      "latencyMs": 19686,
+      "lastSyncedAt": "2026-12-25T02:12:22.051Z",
       "note": "Top Charts + iTunes Search"
     },
     {
@@ -46,33 +46,46 @@
       "status": "success",
       "recordsCollected": 0,
       "requestsMade": 0,
-      "latencyMs": 108419,
-      "lastSyncedAt": "2026-12-24T07:08:43.163Z",
+      "latencyMs": 19686,
+      "lastSyncedAt": "2026-12-25T02:12:22.051Z",
       "note": "Tạm bỏ qua do rate-limit 429"
     },
     {
       "id": "social-rss-search",
-      "name": "WeChat / News RSS & Search Suggest",
+      "name": "WeChat / Industry RSS & Search Suggest",
       "category": "social_search",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 201,
+      "recordsCollected": 117,
       "requestsMade": 0,
-      "latencyMs": 20746,
-      "lastSyncedAt": "2026-12-24T07:09:04.053Z",
-      "note": "Google News, MobileGamer, itch.io, YouTube/Play Suggest"
+      "latencyMs": 13333,
+      "lastSyncedAt": "2026-12-25T02:12:35.424Z",
+      "note": "WeChat/News, DoF, Naavik, GameRefinery, itch.io, Search Suggest"
+    },
+    {
+      "id": "steam-api",
+      "name": "Steam New & Trending API",
+      "category": "social_search",
+      "enabled": true,
+      "status": "failed",
+      "recordsCollected": 0,
+      "requestsMade": 1,
+      "latencyMs": 11549,
+      "lastSyncedAt": "2026-12-25T02:12:33.650Z",
+      "note": "Public Store API (New Releases & Top Sellers)",
+      "error": "fetch failed"
     },
     {
       "id": "youtube-api",
       "name": "YouTube Data API v3",
       "category": "social_search",
-      "enabled": true,
-      "status": "success",
-      "recordsCollected": 22,
-      "requestsMade": 5,
-      "latencyMs": 1127,
-      "lastSyncedAt": "2026-12-24T07:08:44.449Z",
-      "note": "7-day high-view gaming videos"
+      "enabled": false,
+      "status": "disabled",
+      "recordsCollected": 0,
+      "requestsMade": 0,
+      "latencyMs": 0,
+      "lastSyncedAt": "2026-12-25T02:12:22.101Z",
+      "note": "Chưa cấu hình YOUTUBE_API_KEY (miễn phí trên Google Cloud)"
     },
     {
       "id": "reddit-api",
@@ -83,8 +96,20 @@
       "recordsCollected": 0,
       "requestsMade": 0,
       "latencyMs": 0,
-      "lastSyncedAt": "2026-12-24T07:08:43.323Z",
+      "lastSyncedAt": "2026-12-25T02:12:22.101Z",
       "note": "Chưa cấu hình REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET"
+    },
+    {
+      "id": "twitch-api",
+      "name": "Twitch Helix API",
+      "category": "social_search",
+      "enabled": false,
+      "status": "disabled",
+      "recordsCollected": 0,
+      "requestsMade": 0,
+      "latencyMs": 0,
+      "lastSyncedAt": "2026-12-25T02:12:22.101Z",
+      "note": "Chưa cấu hình TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET"
     }
   ]
 }

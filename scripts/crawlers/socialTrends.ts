@@ -180,6 +180,24 @@ export async function crawlSocialTrends(
       limit: quick ? 8 : 12,
     },
     {
+      name: 'Deconstructor of Fun',
+      type: 'industry_deep_dive',
+      url: 'https://www.deconstructoroffun.com/blog?format=rss',
+      limit: quick ? 5 : 8,
+    },
+    {
+      name: 'Naavik Digest',
+      type: 'industry_deep_dive',
+      url: 'https://naavik.co/feed/',
+      limit: quick ? 5 : 8,
+    },
+    {
+      name: 'GameRefinery Blog',
+      type: 'industry_deep_dive',
+      url: 'https://www.gamerefinery.com/feed/',
+      limit: quick ? 5 : 8,
+    },
+    {
       name: 'itch.io Top Indie',
       type: 'indie_radar',
       url: 'https://itch.io/games/top-sellers.xml',

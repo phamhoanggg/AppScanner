@@ -110,35 +110,65 @@ export function GameDetailDrawer() {
           </button>
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => toggleWatchlistGame(selectedGame.id)}
-            className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm font-medium border transition ${
-              isSaved
-                ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40'
-                : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-600'
-            }`}
-          >
-            <Bookmark className="w-4 h-4" />
-            {isSaved ? 'Đang theo dõi' : 'Lưu Watchlist'}
-          </button>
-          <a
-            href={selectedGame.url}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100"
-          >
-            Store <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href={`https://appmagic.rocks/top-charts/apps?search=${encodeURIComponent(selectedGame.title)}`}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30"
-          >
-            AppMagic <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+        {/* Actions & UA Creative Research Links */}
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => toggleWatchlistGame(selectedGame.id)}
+              className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm font-medium border transition ${
+                isSaved
+                  ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40'
+                  : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-600'
+              }`}
+            >
+              <Bookmark className="w-4 h-4" />
+              {isSaved ? 'Đang theo dõi' : 'Lưu Watchlist'}
+            </button>
+            <a
+              href={selectedGame.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100"
+            >
+              Store <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={`https://appmagic.rocks/top-charts/apps?search=${encodeURIComponent(selectedGame.title)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30"
+            >
+              AppMagic <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
+            <span className="text-slate-500 mr-1">UA Creative:</span>
+            <a
+              href={`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=${encodeURIComponent(selectedGame.title)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/25 transition"
+            >
+              Meta Ads <ExternalLink className="w-3 h-3" />
+            </a>
+            <a
+              href={`https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?keyword=${encodeURIComponent(selectedGame.title)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 text-pink-300 border border-pink-500/25 transition"
+            >
+              TikTok Ads <ExternalLink className="w-3 h-3" />
+            </a>
+            <a
+              href={`https://adstransparency.google.com/?text=${encodeURIComponent(selectedGame.developer)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/25 transition"
+            >
+              Google Ads <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
 
         {/* Key Metrics */}

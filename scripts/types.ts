@@ -210,9 +210,12 @@ export type TrendSourceType =
   | 'wechat_china'
   | 'social_viral'
   | 'indie_radar'
+  | 'steam_indie'
+  | 'industry_deep_dive'
   | 'google_trends'
   | 'youtube_api'
-  | 'reddit_api';
+  | 'reddit_api'
+  | 'twitch_api';
 
 export interface TrendSignalItem {
   id: string;

@@ -7,6 +7,8 @@ import { crawlSocialTrends } from './crawlers/socialTrends.ts';
 import { crawlAppleRss } from './providers/appleRss.ts';
 import { crawlYouTubeApi } from './providers/youtubeApi.ts';
 import { crawlRedditApi } from './providers/redditApi.ts';
+import { crawlSteamApi } from './providers/steamApi.ts';
+import { crawlTwitchApi } from './providers/twitchApi.ts';
 import { ProviderRunTracker } from './providers/base.ts';
 import { enrichGames } from './analytics/estimator.ts';
 import { analyzeNiches } from './analytics/nicheAnalyzer.ts';
@@ -208,32 +210,38 @@ async function main() {
     `Analyzed ${niches.length} niches (${niches.filter((n) => n.quadrant === 'blue_ocean').length} Blue Ocean).`
   );
 
-  // 5. Crawl Social, Search, WeChat/China + Official YouTube & Reddit APIs
+  // 5. Crawl Social, Search, WeChat/China + Steam, YouTube, Reddit & Twitch APIs
   const trendsPath = path.join(PUBLIC_DATA_DIR, 'trends.json');
   const prevTrends = await readJsonSafe<TrendRadarDataset | null>(trendsPath, null);
-  const socialTracker = new ProviderRunTracker('social-rss-search', 'WeChat / News RSS & Search Suggest', 'social_search', true);
+  const socialTracker = new ProviderRunTracker('social-rss-search', 'WeChat / Industry RSS & Search Suggest', 'social_search', true);
 
-  const [trendsDataset, ytResult, redditResult] = await Promise.all([
+  const [trendsDataset, steamResult, ytResult, redditResult, twitchResult] = await Promise.all([
     crawlSocialTrends(today, config, prevTrends, quick),
+    crawlSteamApi(config, quick),
     crawlYouTubeApi(config, quick),
     crawlRedditApi(config, quick),
+    crawlTwitchApi(config, quick),
   ]);
 
   socialTracker.recordsCollected =
     trendsDataset.summary.totalSignals + trendsDataset.summary.searchSuggestionsCount;
   providerHealthList.push(
-    socialTracker.finish('Google News, MobileGamer, itch.io, YouTube/Play Suggest'),
+    socialTracker.finish('WeChat/News, DoF, Naavik, GameRefinery, itch.io, Search Suggest'),
+    steamResult.health,
     ytResult.health,
-    redditResult.health
+    redditResult.health,
+    twitchResult.health
   );
 
-  // Merge official YouTube & Reddit API signals into Trend Radar dataset
-  if (ytResult.signals.length > 0 || redditResult.signals.length > 0) {
-    trendsDataset.socialViralSignals = [
-      ...ytResult.signals,
-      ...redditResult.signals,
-      ...trendsDataset.socialViralSignals,
-    ];
+  // Merge official API signals (Steam, YouTube, Reddit, Twitch) into Trend Radar dataset
+  const extraSignals = [
+    ...ytResult.signals,
+    ...redditResult.signals,
+    ...twitchResult.signals,
+    ...steamResult.signals,
+  ];
+  if (extraSignals.length > 0) {
+    trendsDataset.socialViralSignals = [...extraSignals, ...trendsDataset.socialViralSignals];
     trendsDataset.summary.socialViralCount = trendsDataset.socialViralSignals.length;
     trendsDataset.summary.totalSignals =
       trendsDataset.wechatChinaSignals.length + trendsDataset.socialViralSignals.length;
