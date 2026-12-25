@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "generatedAt": "2026-12-25T04:56:38.557Z",
+  "generatedAt": "2026-12-25T07:34:05.312Z",
   "countries": [
     "us",
     "vn",
@@ -8,87 +8,84 @@
     "ph"
   ],
   "kpis": {
-    "totalGamesTracked": 2906,
-    "newReleases30d": 103,
-    "androidGames": 1466,
-    "iosGames": 1440,
-    "totalEstDailyDownloads": 19931602,
-    "totalEstDailyRevenue": 11183583,
-    "blueOceanNicheCount": 1
+    "totalGamesTracked": 5791,
+    "newReleases30d": 277,
+    "androidGames": 3105,
+    "iosGames": 2686,
+    "totalEstDailyDownloads": 4537583269,
+    "totalEstDailyRevenue": 6956574324,
+    "blueOceanNicheCount": 3
   },
   "topNewBreakouts": [
+    "android:us:net.apex_designs.pb3",
     "android:ph:net.apex_designs.pb3",
-    "android:vn:com.CircleGames.TidyRoom",
+    "android:ca:net.apex_designs.pb3",
     "android:us:com.CircleGames.TidyRoom",
+    "android:vn:com.CircleGames.TidyRoom",
     "ios:us:6831317859",
-    "android:ca:com.CircleGames.TidyRoom",
-    "android:ph:com.CircleGames.TidyRoom",
-    "android:us:puzzle.yarn.sort.craze",
-    "android:us:find.tidy.house.sort.puzzle.game"
+    "android:us:com.tencent.igfit",
+    "android:ca:com.CircleGames.TidyRoom"
   ],
   "topMomentumMovers": [
-    "ios:us:6831317859",
     "ios:vn:6788307486",
+    "ios:us:6831317859",
+    "android:us:com.CircleGames.TidyRoom",
+    "ios:us:6483539426",
     "android:vn:com.garena.game.fcmobilevn",
-    "ios:vn:6737226348",
-    "android:vn:com.mrtgd2vn.google",
+    "ios:vn:6828739746",
     "ios:vn:6810107259",
-    "android:ca:com.CircleGames.TidyRoom",
-    "android:us:com.CircleGames.TidyRoom"
+    "ios:vn:6737226348"
   ],
   "topGrossingLeaders": [
     "android:us:com.scopely.monopolygo",
     "ios:us:431946152",
     "android:vn:com.moonactive.coinmaster",
-    "ios:vn:1150288115",
-    "android:ca:com.scopely.monopolygo",
+    "ios:vn:1574489575",
+    "android:ca:com.roblox.client",
     "ios:ca:431946152",
     "android:ph:com.roblox.client",
     "ios:ph:431946152"
   ],
   "spotlightNicheIds": [
+    "survivor-bullet-heaven",
     "cozy-asmr-decor",
-    "pet-life-sim",
-    "hybrid-rpg-idle",
     "bus-traffic-jam",
-    "block-blast"
+    "hybrid-rpg-idle",
+    "screw-puzzle"
   ],
   "aiInsight": {
     "provider": "rule_based",
-    "generatedAt": "2026-12-25T04:56:38.557Z",
-    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-25 ghi nhận tựa game mới nổi bật nhất là \"Payback 3\" (Arcade, ANDROID) với tốc độ tăng trưởng ~10129.8 rating/ngày (~184,050 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Cozy / ASMR / Organizing\" đang dẫn đầu bảng Opportunity Score (55/100) với mức cạnh tranh 62/100 và tỉ lệ game mới lọt top đạt 45%.",
+    "generatedAt": "2026-12-25T07:34:05.312Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-25 ghi nhận tựa game mới nổi bật nhất là \"Payback 3\" (Arcade, ANDROID) với tốc độ tăng trưởng ~10161.6 rating/ngày (~366,221 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Survivor / Bullet Heaven\" đang dẫn đầu bảng Opportunity Score (66/100) với mức cạnh tranh 52/100 và tỉ lệ game mới lọt top đạt 11%.",
     "trendingHighlights": [
-      "Tidy Room! (Puzzle • IOS): Momentum 90/100, ước tính ~118,942 tải/ngày & ~$29,576/ngày.",
-      "Free Fire VN (Action • IOS): Momentum 90/100, ước tính ~16,814 tải/ngày & ~$3,979/ngày.",
-      "FC Mobile VN (Sports • ANDROID): tăng +9 bậc Top Free, ước tính ~14,650 tải/ngày & ~$2,834/ngày."
+      "Free Fire VN (Action • IOS): tăng +1 bậc Top Free, ước tính ~20,732 tải/ngày & ~$5,121/ngày.",
+      "Tidy Room! (Puzzle • IOS): Momentum 90/100, ước tính ~158,239 tải/ngày & ~$28,807/ngày.",
+      "Tidy Room! (Puzzle • ANDROID): Momentum 89/100, ước tính ~200,544 tải/ngày & ~$9,318/ngày."
     ],
     "nicheOpportunities": [
       {
+        "nicheName": "Survivor / Bullet Heaven",
+        "whyNow": "Opportunity 66/100 (Demand 90, Competition 52). 67% là studio vừa/nhỏ và 11% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 3.77★ (Quality Gap 73/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Survivor / Bullet Heaven\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 3.77★ hiện tại."
+      },
+      {
         "nicheName": "Cozy / ASMR / Organizing",
-        "whyNow": "Opportunity 55/100 (Demand 83, Competition 62). 93% là studio vừa/nhỏ và 45% game mới phát hành dưới 90 ngày đã lọt top.",
+        "whyNow": "Opportunity 56/100 (Demand 90, Competition 64). 96% là studio vừa/nhỏ và 34% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "The game is a good time killer and relaxer and I enjoy playing it before bed. Sometimes the reassembly is a bit messy as you have to put things exactly so, and sometimes the \"hot s",
-          "Initially, I had a very high opinion of this game as it was fairly chill and relaxing. I even bought the ad free option for it since it was very reasonably priced. But I opened it "
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.46★ (Quality Gap 21/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
         ],
-        "gameConceptIdea": "Kết hợp core loop của \"Cozy / ASMR / Organizing\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.57★ hiện tại."
+        "gameConceptIdea": "Kết hợp core loop của \"Cozy / ASMR / Organizing\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.46★ hiện tại."
       },
       {
-        "nicheName": "Pet, Farm & Life Simulator",
-        "whyNow": "Opportunity 50/100 (Demand 94, Competition 74). 67% là studio vừa/nhỏ và 0% game mới phát hành dưới 90 ngày đã lọt top.",
+        "nicheName": "Bus / Traffic Jam Escape",
+        "whyNow": "Opportunity 53/100 (Demand 87, Competition 63). 89% là studio vừa/nhỏ và 29% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "update 2026: no longer as fun. Been playing for 8 yrs! Used to be tons of DIFFERENT mini games (building leap, easter hedges, smoothie bar, bridge builder, and many, many more). th",
-          "Now that all the problems are fixed it's a great game. If I had to say something negative it probably be it needs to be a little easier to get dollars or lower the price on things."
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.58★ (Quality Gap 13/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
         ],
-        "gameConceptIdea": "Kết hợp core loop của \"Pet, Farm & Life Simulator\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.14★ hiện tại."
-      },
-      {
-        "nicheName": "Idle RPG & Gacha",
-        "whyNow": "Opportunity 48/100 (Demand 85, Competition 65). 95% là studio vừa/nhỏ và 19% game mới phát hành dưới 90 ngày đã lọt top.",
-        "painPoints": [
-          "i don't like this game. Like many people. I played the game in the advert ,got an 86 min of fun, balanced gameplay out of it. I was surprised by the real thing... ten minutes in th",
-          "It's a Grind. Good for playing when I have a few idle minutes. Progress is very slow. Two hours in and all I can do is defeat the same enemies over and over until I get strong enou"
-        ],
-        "gameConceptIdea": "Kết hợp core loop của \"Idle RPG & Gacha\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.56★ hiện tại."
+        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.58★ hiện tại."
       }
     ],
     "watchouts": [

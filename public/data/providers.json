@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "generatedAt": "2026-12-25T02:43:37.219Z",
+  "generatedAt": "2026-12-25T07:34:04.544Z",
   "providers": [
     {
       "id": "apple-rss",
@@ -8,10 +8,10 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 7,
-      "requestsMade": 12,
-      "latencyMs": 5279,
-      "lastSyncedAt": "2026-12-25T02:40:52.950Z",
+      "recordsCollected": 10,
+      "requestsMade": 11,
+      "latencyMs": 5117,
+      "lastSyncedAt": "2026-12-25T07:28:26.231Z",
       "note": "Official JSON RSS + iTunes Lookup"
     },
     {
@@ -20,11 +20,11 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 1466,
+      "recordsCollected": 3105,
       "requestsMade": 0,
-      "latencyMs": 162343,
-      "lastSyncedAt": "2026-12-25T02:43:30.013Z",
-      "note": "Top Free/Grossing/Paid + Micro-niches"
+      "latencyMs": 335578,
+      "lastSyncedAt": "2026-12-25T07:33:56.692Z",
+      "note": "Top 100 + Sub-genres + Full Enrichment"
     },
     {
       "id": "app-store",
@@ -32,23 +32,24 @@
       "category": "store_chart",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 1433,
+      "recordsCollected": 2676,
       "requestsMade": 0,
-      "latencyMs": 162343,
-      "lastSyncedAt": "2026-12-25T02:43:30.013Z",
-      "note": "Top Charts + iTunes Search"
+      "latencyMs": 335578,
+      "lastSyncedAt": "2026-12-25T07:33:56.692Z",
+      "note": "Top 100 + Sub-genres + iTunes Search"
     },
     {
       "id": "appbrain",
       "name": "AppBrain Rankings",
       "category": "store_chart",
       "enabled": true,
-      "status": "success",
+      "status": "failed",
       "recordsCollected": 0,
       "requestsMade": 0,
-      "latencyMs": 162343,
-      "lastSyncedAt": "2026-12-25T02:43:30.013Z",
-      "note": "Tạm bỏ qua do rate-limit 429"
+      "latencyMs": 335578,
+      "lastSyncedAt": "2026-12-25T07:33:56.692Z",
+      "note": "Top New Free + Charts",
+      "error": "Không lấy được dữ liệu (HTTP 429 rate-limit)"
     },
     {
       "id": "social-rss-search",
@@ -56,10 +57,10 @@
       "category": "social_search",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 225,
+      "recordsCollected": 217,
       "requestsMade": 0,
-      "latencyMs": 6993,
-      "lastSyncedAt": "2026-12-25T02:43:37.219Z",
+      "latencyMs": 6884,
+      "lastSyncedAt": "2026-12-25T07:34:04.544Z",
       "note": "WeChat/News, DoF, Naavik, GameRefinery, itch.io, Search Suggest"
     },
     {
@@ -68,10 +69,10 @@
       "category": "social_search",
       "enabled": true,
       "status": "success",
-      "recordsCollected": 19,
+      "recordsCollected": 20,
       "requestsMade": 1,
-      "latencyMs": 397,
-      "lastSyncedAt": "2026-12-25T02:43:30.630Z",
+      "latencyMs": 364,
+      "lastSyncedAt": "2026-12-25T07:33:58.031Z",
       "note": "Public Store API (New Releases & Top Sellers)"
     },
     {
@@ -82,8 +83,8 @@
       "status": "success",
       "recordsCollected": 22,
       "requestsMade": 5,
-      "latencyMs": 1321,
-      "lastSyncedAt": "2026-12-25T02:43:31.554Z",
+      "latencyMs": 1164,
+      "lastSyncedAt": "2026-12-25T07:33:58.832Z",
       "note": "7-day high-view gaming videos"
     },
     {
@@ -95,7 +96,7 @@
       "recordsCollected": 0,
       "requestsMade": 0,
       "latencyMs": 0,
-      "lastSyncedAt": "2026-12-25T02:43:30.234Z",
+      "lastSyncedAt": "2026-12-25T07:33:57.668Z",
       "note": "Chưa cấu hình REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET"
     },
     {
@@ -107,7 +108,7 @@
       "recordsCollected": 0,
       "requestsMade": 0,
       "latencyMs": 0,
-      "lastSyncedAt": "2026-12-25T02:43:30.234Z",
+      "lastSyncedAt": "2026-12-25T07:33:57.669Z",
       "note": "Chưa cấu hình TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET"
     }
   ]
