@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { estimateGameMetrics } from './estimator.ts';
+import { convertPriceToUsd, estimateGameMetrics, matchMicroNiches } from './estimator.ts';
 import type { CrawlerConfig, GameHistoryPoint, RawGameData } from '../types.ts';
 
 const mockConfig: CrawlerConfig = {
-  countries: ['us'],
+  countries: ['us', 'vn'],
   chartLimit: 20,
   quickChartLimit: 10,
   nicheSearchLimit: 10,
@@ -14,6 +14,8 @@ const mockConfig: CrawlerConfig = {
   bigPublishers: ['voodoo', 'supercell'],
   microNiches: [
     { id: 'screw-puzzle', name: 'Screw Puzzle', category: 'Puzzle', keywords: ['screw', 'bolt'] },
+    { id: 'card-roguelike', name: 'Deckbuilder', category: 'Card', keywords: ['uno', 'solitaire'] },
+    { id: 'goods-water-sort', name: 'Sort Puzzle', category: 'Puzzle', keywords: ['water sort', 'sort'] },
   ],
 };
 
@@ -86,5 +88,28 @@ describe('estimateGameMetrics', () => {
     expect(metrics.ratingsDelta).toBe(150);
     expect(metrics.confidence).toBe('high');
     expect(metrics.estDailyRevenue).toBeGreaterThan(15000);
+  });
+
+  it('converts local paid game prices (VND) to USD instead of treating 199,000 VND as $199,000 USD', () => {
+    expect(convertPriceToUsd(199000, 'vn')).toBeCloseTo(7.76, 1);
+    const vnPaid = makeGame({
+      country: 'vn',
+      free: false,
+      price: 199000,
+      chartRanks: { topPaid: 3 },
+      ratings: 200,
+    });
+    const metrics = estimateGameMetrics(vnPaid, '2026-12-25', undefined, mockConfig);
+    expect(metrics.estDailyRevenue).toBeLessThan(20000);
+  });
+
+  it('uses strict whole-word boundary matching so substrings like "Toon" or "Resort" never pollute niches', () => {
+    const toonBlast = makeGame({ title: 'Toon Blast', summary: 'Match colorful cubes in this puzzle' });
+    const resortGame = makeGame({ title: 'Beach Resort Tycoon', summary: 'Build your island resort' });
+    const unoGame = makeGame({ title: 'UNO! Classic Card', summary: 'Play cards with friends' });
+
+    expect(matchMicroNiches(toonBlast, mockConfig)).toEqual([]);
+    expect(matchMicroNiches(resortGame, mockConfig)).toEqual([]);
+    expect(matchMicroNiches(unoGame, mockConfig)).toContain('card-roguelike');
   });
 });

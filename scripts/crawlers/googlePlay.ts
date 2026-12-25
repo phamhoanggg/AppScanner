@@ -34,8 +34,7 @@ export async function crawlGooglePlay(
   const upsertBase = (
     item: any,
     chartType?: 'topFree' | 'topGrossing' | 'topPaid',
-    rank?: number,
-    nicheId?: string
+    rank?: number
   ) => {
     const appId = item?.appId;
     if (!appId) return;
@@ -45,9 +44,6 @@ export async function crawlGooglePlay(
     if (existing) {
       if (chartType && rank !== undefined) {
         existing.chartRanks[chartType] = Math.min(existing.chartRanks[chartType] ?? rank, rank);
-      }
-      if (nicheId && !existing.matchedNiches.includes(nicheId)) {
-        existing.matchedNiches.push(nicheId);
       }
       return;
     }
@@ -78,7 +74,7 @@ export async function crawlGooglePlay(
       updated: toIsoDate(item.updated),
       screenshots: Array.isArray(item.screenshots) ? item.screenshots.slice(0, 4) : [],
       chartRanks: {},
-      matchedNiches: nicheId ? [nicheId] : [],
+      matchedNiches: [],
     };
 
     if (chartType && rank !== undefined) {
@@ -112,7 +108,43 @@ export async function crawlGooglePlay(
     await sleep(config.delayBetweenRequestsMs);
   }
 
-  // 2. Crawl Micro-Niches via targeted keyword search
+  // 1b. Crawl Sub-Genre Top Free charts for deeper coverage (100-200+ games across genres)
+  const subGenres = quick
+    ? [gplay.category.GAME_PUZZLE, gplay.category.GAME_CASUAL, gplay.category.GAME_SIMULATION]
+    : [
+        gplay.category.GAME_PUZZLE,
+        gplay.category.GAME_CASUAL,
+        gplay.category.GAME_SIMULATION,
+        gplay.category.GAME_STRATEGY,
+        gplay.category.GAME_ACTION,
+        gplay.category.GAME_ROLE_PLAYING,
+        gplay.category.GAME_ARCADE,
+        gplay.category.GAME_CARD,
+        gplay.category.GAME_ADVENTURE,
+        gplay.category.GAME_WORD,
+      ];
+  const subGenreLimit = quick ? 10 : 30;
+
+  for (const cat of subGenres) {
+    if (!cat) continue;
+    try {
+      const results = await gplay.list({
+        category: cat,
+        collection: gplay.collection.TOP_FREE,
+        num: subGenreLimit,
+        country,
+        lang: 'en',
+        fullDetail: false,
+      });
+      // Do not overwrite main GAME topFree rank; just discover games into the pool
+      results.forEach((item: any) => upsertBase(item));
+    } catch {
+      // Sub-genre optional
+    }
+    await sleep(config.delayBetweenRequestsMs);
+  }
+
+  // 2. Discover candidate games for Micro-Niches (DO NOT blindly assign nicheId here — matchMicroNiches verifies via word-boundary)
   const nichesToScan = quick ? config.microNiches.slice(0, 8) : config.microNiches;
   for (const niche of nichesToScan) {
     const query = niche.keywords[0];
@@ -124,17 +156,16 @@ export async function crawlGooglePlay(
         lang: 'en',
         fullDetail: false,
       });
-      results.forEach((item: any) => upsertBase(item, undefined, undefined, niche.id));
+      results.forEach((item: any) => upsertBase(item));
     } catch (err) {
       console.warn(`  [GP:${country}] Niche search "${query}" failed:`, (err as Error).message);
     }
     await sleep(config.delayBetweenRequestsMs);
   }
 
-  // 3. Enrich details (released date, installs, IAP, ratings, genre) with bounded concurrency
+  // 3. Enrich ALL discovered games (released date, installs, IAP, ratings, genre) with bounded concurrency
   const allGames = Array.from(gamesMap.values());
-  // Prioritize chart games + up to a cap in quick mode to stay fast
-  const maxDetailFetch = quick ? Math.min(allGames.length, 45) : Math.min(allGames.length, 160);
+  const maxDetailFetch = quick ? Math.min(allGames.length, 120) : Math.min(allGames.length, 650);
   const toEnrich = allGames
     .sort((a, b) => {
       const aChart = (a.chartRanks.topFree ?? 999) + (a.chartRanks.topGrossing ?? 999);
@@ -153,11 +184,31 @@ export async function crawlGooglePlay(
       const idx = cursor++;
       const game = toEnrich[idx];
       try {
-        const detail: any = await gplay.app({
+        let detail: any = await gplay.app({
           appId: game.storeId,
           country,
           lang: 'en',
         });
+        // Fallback to US/en if localized Play page omitted release date or ratings
+        if ((!detail?.released || !detail?.ratings) && country.toLowerCase() !== 'us') {
+          try {
+            const usDetail: any = await gplay.app({
+              appId: game.storeId,
+              country: 'us',
+              lang: 'en',
+            });
+            detail = {
+              ...usDetail,
+              ...detail,
+              released: detail.released || usDetail.released,
+              ratings: detail.ratings || usDetail.ratings,
+              reviews: detail.reviews || usDetail.reviews,
+              minInstalls: detail.minInstalls || usDetail.minInstalls,
+            };
+          } catch {
+            // Keep original detail
+          }
+        }
         game.genre = detail.genre || game.genre;
         game.genreId = detail.genreId || game.genreId;
         game.summary = detail.summary || game.summary;
@@ -180,7 +231,7 @@ export async function crawlGooglePlay(
       } catch {
         // Keep base listing fields if detail call fails
       }
-      await sleep(Math.max(100, config.delayBetweenRequestsMs / 2));
+      await sleep(Math.max(80, config.delayBetweenRequestsMs / 2));
     }
   }
 

@@ -184,16 +184,16 @@ async function main() {
     })(),
   ]);
 
+  if (abTracker.recordsCollected === 0) {
+    abTracker.addError('Không lấy được dữ liệu (HTTP 429 rate-limit)');
+  }
+
   collectedLists.push(appleRssResult.games);
   providerHealthList.push(
     appleRssResult.health,
-    gpTracker.finish('Top Free/Grossing/Paid + Micro-niches'),
-    iosTracker.finish('Top Charts + iTunes Search'),
-    abTracker.finish(
-      abTracker.recordsCollected > 0
-        ? 'Top New Free + Charts'
-        : 'Tạm bỏ qua do rate-limit 429'
-    )
+    gpTracker.finish('Top 100 + Sub-genres + Full Enrichment'),
+    iosTracker.finish('Top 100 + Sub-genres + iTunes Search'),
+    abTracker.finish('Top New Free + Charts')
   );
 
   const rawGames = mergeRawGames(collectedLists);

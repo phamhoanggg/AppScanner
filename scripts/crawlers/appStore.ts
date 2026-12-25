@@ -26,7 +26,7 @@ export async function crawlAppStore(
     item: any,
     chartType?: 'topFree' | 'topGrossing' | 'topPaid',
     rank?: number,
-    nicheId?: string
+    requireGameCheck = false
   ) => {
     const storeId = item?.id ? String(item.id) : undefined;
     if (!storeId) return;
@@ -37,7 +37,7 @@ export async function crawlAppStore(
       primaryGenre.toLowerCase().includes('game') ||
       genres.some((g) => g.toLowerCase().includes('game')) ||
       item.primaryGenreId === 6014;
-    if (!isGame && nicheId) return;
+    if (!isGame && requireGameCheck) return;
 
     const key = makeGameKey(country, storeId);
     const existing = gamesMap.get(key);
@@ -45,9 +45,6 @@ export async function crawlAppStore(
     if (existing) {
       if (chartType && rank !== undefined) {
         existing.chartRanks[chartType] = Math.min(existing.chartRanks[chartType] ?? rank, rank);
-      }
-      if (nicheId && !existing.matchedNiches.includes(nicheId)) {
-        existing.matchedNiches.push(nicheId);
       }
       return;
     }
@@ -76,13 +73,13 @@ export async function crawlAppStore(
       reviews: typeof item.reviews === 'number' ? item.reviews : 0,
       price,
       free: item.free !== undefined ? Boolean(item.free) : price === 0,
-      offersIAP: price === 0, // Free iOS chart games overwhelmingly use IAP/Ads; refined if in topGrossing
+      offersIAP: price === 0,
       adSupported: price === 0,
       released: toIsoDate(item.released),
       updated: toIsoDate(item.updated),
       screenshots: Array.isArray(item.screenshots) ? item.screenshots.slice(0, 4) : [],
       chartRanks: {},
-      matchedNiches: nicheId ? [nicheId] : [],
+      matchedNiches: [],
     };
 
     if (chartType && rank !== undefined) {
@@ -115,7 +112,29 @@ export async function crawlAppStore(
     await sleep(config.delayBetweenRequestsMs);
   }
 
-  // 2. Crawl Micro-Niches via iTunes Search
+  // 1b. Crawl core iOS sub-genre charts for deeper discovery
+  const iosSubGenres = quick
+    ? [7012, 7003, 7015] // Puzzle, Casual, Simulation
+    : [7012, 7003, 7015, 7017, 7001, 7014, 7005, 7019]; // Puzzle, Casual, Sim, Strategy, Action, RPG, Card, Word
+  const subGenreLimit = quick ? 10 : 30;
+
+  for (const genreId of iosSubGenres) {
+    try {
+      const results = await store.list({
+        collection: store.collection.TOP_FREE_IOS,
+        category: genreId,
+        num: subGenreLimit,
+        country,
+        fullDetail: true,
+      });
+      results.forEach((item: any) => upsert(item, undefined, undefined, false));
+    } catch {
+      // Optional sub-genre
+    }
+    await sleep(config.delayBetweenRequestsMs);
+  }
+
+  // 2. Discover candidate games for Micro-Niches (matched strictly later via word-boundary)
   const nichesToScan = quick ? config.microNiches.slice(0, 8) : config.microNiches;
   for (const niche of nichesToScan) {
     const query = niche.keywords[0];
@@ -126,7 +145,7 @@ export async function crawlAppStore(
         country,
         lang: 'en-us',
       });
-      results.forEach((item: any) => upsert(item, undefined, undefined, niche.id));
+      results.forEach((item: any) => upsert(item, undefined, undefined, true));
     } catch (err) {
       console.warn(`  [iOS:${country}] Niche search "${query}" failed:`, (err as Error).message);
     }

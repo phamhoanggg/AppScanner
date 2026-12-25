@@ -1,12 +1,12 @@
 {
   "countries": ["us", "vn", "ca", "ph"],
-  "chartLimit": 40,
-  "quickChartLimit": 15,
-  "nicheSearchLimit": 15,
-  "quickNicheSearchLimit": 8,
+  "chartLimit": 100,
+  "quickChartLimit": 25,
+  "nicheSearchLimit": 20,
+  "quickNicheSearchLimit": 10,
   "historyRetentionDays": 90,
-  "detailFetchConcurrency": 4,
-  "delayBetweenRequestsMs": 250,
+  "detailFetchConcurrency": 6,
+  "delayBetweenRequestsMs": 200,
   "bigPublishers": [
     "voodoo",
     "saygames",
@@ -95,7 +95,7 @@
       "id": "merge-2",
       "name": "Merge-2 & Merge Mansion-like",
       "category": "Casual",
-      "keywords": ["merge mansion", "merge cooking", "merge hotel", "travel town", "gossip harbor", "merge dragons", "merge fables", "merge"]
+      "keywords": ["merge mansion", "merge cooking", "merge hotel", "travel town", "gossip harbor", "merge dragons", "merge fables", "merge game", "merge puzzle"]
     },
     {
       "id": "idle-arcade-tycoon",
@@ -125,7 +125,7 @@
       "id": "card-roguelike",
       "name": "Deckbuilder & Card Roguelike",
       "category": "Card",
-      "keywords": ["deckbuilder", "slay the spire", "balatro", "card roguelike", "solitaire", "uno", "card battle"]
+      "keywords": ["deckbuilder", "slay the spire", "balatro", "card roguelike", "solitaire", "uno!", "card battle"]
     },
     {
       "id": "word-trivia",

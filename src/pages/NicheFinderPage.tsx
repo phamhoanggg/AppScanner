@@ -155,8 +155,8 @@ export function NicheFinderPage() {
                 }}
               />
               <ZAxis type="number" dataKey="z" range={[100, 700]} />
-              <ReferenceLine x={55} stroke="#334155" strokeDasharray="4 4" />
-              <ReferenceLine y={52} stroke="#334155" strokeDasharray="4 4" />
+              <ReferenceLine x={45} stroke="#334155" strokeDasharray="4 4" />
+              <ReferenceLine y={55} stroke="#334155" strokeDasharray="4 4" />
               <Tooltip
                 cursor={{ strokeDasharray: '3 3' }}
                 content={({ active, payload }) => {

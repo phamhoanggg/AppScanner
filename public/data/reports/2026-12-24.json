@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "generatedAt": "2026-12-24T07:09:04.685Z",
+  "generatedAt": "2026-12-25T04:56:37.870Z",
   "countries": [
     "us",
     "vn"
@@ -11,8 +11,8 @@
     "androidGames": 739,
     "iosGames": 732,
     "totalEstDailyDownloads": 46836344,
-    "totalEstDailyRevenue": 2730870455,
-    "blueOceanNicheCount": 7
+    "totalEstDailyRevenue": 11174220,
+    "blueOceanNicheCount": 2
   },
   "topNewBreakouts": [
     "android:us:com.CircleGames.TidyRoom",
@@ -45,16 +45,16 @@
     "ios:vn:6814373193"
   ],
   "spotlightNicheIds": [
-    "bus-traffic-jam",
-    "4x-slg-survival",
+    "cozy-asmr-decor",
     "pet-life-sim",
-    "goods-water-sort",
-    "cozy-asmr-decor"
+    "bus-traffic-jam",
+    "hybrid-rpg-idle",
+    "4x-slg-survival"
   ],
   "aiInsight": {
     "provider": "rule_based",
-    "generatedAt": "2026-12-24T07:09:04.685Z",
-    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-24 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~6990 rating/ngày (~180,251 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Bus / Traffic Jam Escape\" đang dẫn đầu bảng Opportunity Score (58/100) với mức cạnh tranh 43/100 và tỉ lệ game mới lọt top đạt 13%.",
+    "generatedAt": "2026-12-25T04:56:37.870Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-24 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~6990 rating/ngày (~180,251 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Cozy / ASMR / Organizing\" đang dẫn đầu bảng Opportunity Score (60/100) với mức cạnh tranh 63/100 và tỉ lệ game mới lọt top đạt 54%.",
     "trendingHighlights": [
       "Tidy Room! (Puzzle • IOS): Momentum 90/100, ước tính ~112,605 tải/ngày & ~$29,576/ngày.",
       "Free Fire VN (Action • IOS): Momentum 90/100, ước tính ~16,796 tải/ngày & ~$4,467/ngày.",
@@ -62,31 +62,30 @@
     ],
     "nicheOpportunities": [
       {
-        "nicheName": "Bus / Traffic Jam Escape",
-        "whyNow": "Opportunity 58/100 (Demand 91, Competition 43). 90% là studio vừa/nhỏ và 13% game mới phát hành dưới 90 ngày đã lọt top.",
+        "nicheName": "Cozy / ASMR / Organizing",
+        "whyNow": "Opportunity 60/100 (Demand 88, Competition 63). 94% là studio vừa/nhỏ và 54% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "As others have said, the levels are way too difficult to pass without getting a booster or watching endless ads. It was really fun in the beginning but literally 15 levels in, it j",
-          "Was a good game to pass the time and keep the brain active but the Bombardment of advertisements has taken away the fun.... Like if I want an extra 40 credits, I can opt to watch a"
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.51★ (Quality Gap 18/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
         ],
-        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.5★ hiện tại."
-      },
-      {
-        "nicheName": "4X Strategy & Survival SLG",
-        "whyNow": "Opportunity 54/100 (Demand 95, Competition 68). 81% là studio vừa/nhỏ và 8% game mới phát hành dưới 90 ngày đã lọt top.",
-        "painPoints": [
-          "FALSE ADVERTISING would be something that I can't say about this game. I can say that this game plays nothing like the ads. If you came here for \"hours of tower defense action\" the",
-          "Pros: The art is good. The characters are interesting, and the city buildings are appealing. CONS: the game is another one of those pay-to-win whale versus free victims games. The "
-        ],
-        "gameConceptIdea": "Kết hợp core loop của \"4X Strategy & Survival SLG\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.26★ hiện tại."
+        "gameConceptIdea": "Kết hợp core loop của \"Cozy / ASMR / Organizing\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.51★ hiện tại."
       },
       {
         "nicheName": "Pet, Farm & Life Simulator",
-        "whyNow": "Opportunity 54/100 (Demand 93, Competition 69). 78% là studio vừa/nhỏ và 2% game mới phát hành dưới 90 ngày đã lọt top.",
+        "whyNow": "Opportunity 51/100 (Demand 94, Competition 72). 64% là studio vừa/nhỏ và 0% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
           "update 2026: no longer as fun. Been playing for 8 yrs! Used to be tons of DIFFERENT mini games (building leap, easter hedges, smoothie bar, bridge builder, and many, many more). th",
           "Now that all the problems are fixed it's a great game. If I had to say something negative it probably be it needs to be a little easier to get dollars or lower the price on things."
         ],
-        "gameConceptIdea": "Kết hợp core loop của \"Pet, Farm & Life Simulator\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.11★ hiện tại."
+        "gameConceptIdea": "Kết hợp core loop của \"Pet, Farm & Life Simulator\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.16★ hiện tại."
+      },
+      {
+        "nicheName": "Bus / Traffic Jam Escape",
+        "whyNow": "Opportunity 49/100 (Demand 88, Competition 65). 83% là studio vừa/nhỏ và 14% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "As others have said, the levels are way too difficult to pass without getting a booster or watching endless ads. It was really fun in the beginning but literally 15 levels in, it j",
+          "Was a good game to pass the time and keep the brain active but the Bombardment of advertisements has taken away the fun.... Like if I want an extra 40 credits, I can opt to watch a"
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.55★ hiện tại."
       }
     ],
     "watchouts": [

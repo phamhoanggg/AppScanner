@@ -21,6 +21,28 @@ const COUNTRY_SCALE: Record<string, { downloadMult: number; revenueMult: number 
   id: { downloadMult: 0.48, revenueMult: 0.07 },
 };
 
+// Approximate FX rates to convert local store currency -> USD
+export const FX_TO_USD: Record<string, number> = {
+  us: 1,
+  ca: 0.72,
+  gb: 1.27,
+  au: 0.65,
+  de: 1.08,
+  jp: 0.0065,
+  kr: 0.00072,
+  ph: 0.017,
+  vn: 0.000039,
+  id: 0.000062,
+};
+
+export function convertPriceToUsd(localPrice: number, country: string): number {
+  if (!Number.isFinite(localPrice) || localPrice <= 0) return 0;
+  const fx = FX_TO_USD[country.toLowerCase()] ?? 0.5;
+  const usd = localPrice * fx;
+  // Guard against malformed store prices or unmapped hyper-inflated currencies
+  return Number(Math.min(60, Math.max(0, usd)).toFixed(2));
+}
+
 const SOFT_LAUNCH_COUNTRIES = new Set(['ca', 'ph', 'au', 'id', 'nz']);
 
 const GENRE_ARPDAU_USD: Record<string, number> = {
@@ -87,12 +109,48 @@ export function isBigPublisher(developer: string, config: CrawlerConfig): boolea
   return config.bigPublishers.some((pub) => lower.includes(pub.toLowerCase()));
 }
 
+function escapeRegex(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasWholeWordMatch(text: string, keyword: string): boolean {
+  const kw = keyword.trim().toLowerCase();
+  if (!kw) return false;
+  // Require strict word boundaries so "uno" never matches "Toon", "sort" never matches "resort", etc.
+  const pattern = new RegExp(`(^|[^a-z0-9])${escapeRegex(kw)}($|[^a-z0-9])`, 'i');
+  return pattern.test(text);
+}
+
+/**
+ * Clean, strict niche assignment:
+ * - Never trusts raw search-result association blindly.
+ * - Matches using whole-word boundaries on title (1 hit sufficient) OR summary (requires >= 2 distinct hits
+ *   or 1 multi-word phrase hit), with basic genre sanity check.
+ */
 export function matchMicroNiches(game: RawGameData, config: CrawlerConfig): string[] {
-  const haystack = `${game.title} ${game.summary ?? ''} ${game.genre}`.toLowerCase();
-  const matched = new Set<string>(game.matchedNiches);
+  const titleText = (game.title || '').toLowerCase();
+  const summaryText = (game.summary || '').toLowerCase();
+  const matched = new Set<string>();
 
   for (const niche of config.microNiches) {
-    if (niche.keywords.some((kw) => haystack.includes(kw.toLowerCase()))) {
+    let titleHit = false;
+    let summaryHits = 0;
+    let multiWordSummaryHit = false;
+
+    for (const kw of niche.keywords) {
+      if (hasWholeWordMatch(titleText, kw)) {
+        titleHit = true;
+        break;
+      }
+      if (summaryText && hasWholeWordMatch(summaryText, kw)) {
+        summaryHits++;
+        if (kw.trim().includes(' ')) {
+          multiWordSummaryHit = true;
+        }
+      }
+    }
+
+    if (titleHit || multiWordSummaryHit || summaryHits >= 2) {
       matched.add(niche.id);
     }
   }
@@ -211,11 +269,12 @@ export function estimateGameMetrics(
     revenueBasis = `Top Grossing #${game.chartRanks.topGrossing}`;
     confidence = previousPoint ? 'high' : 'medium';
   } else {
+    const priceUsd = convertPriceToUsd(game.price, game.country);
     const baseArpdau = getGenreArpdau(game.genre);
     const countryRevFactor = getCountryScale(game.country).revenueMult;
     const monetizationMult =
-      game.price > 0
-        ? game.price * 0.7 // paid app upfront
+      priceUsd > 0
+        ? 1.0
         : (game.offersIAP ? 1.0 : 0.35) + (game.adSupported ? 0.35 : 0);
 
     // Heuristic: active daily players ~ 3.5x daily downloads for steady mobile games
@@ -223,12 +282,15 @@ export function estimateGameMetrics(
     estDailyRevenue = Math.max(
       5,
       Math.round(
-        game.price > 0
-          ? estDailyDownloads * game.price * 0.7
+        priceUsd > 0
+          ? estDailyDownloads * priceUsd * 0.7
           : estDau * baseArpdau * monetizationMult * Math.max(0.25, countryRevFactor)
       )
     );
-    revenueBasis = `ARPDAU thể loại ${game.genre} + mô hình ${game.offersIAP ? 'IAP' : ''}${game.adSupported ? '+Ads' : ''}`;
+    revenueBasis =
+      priceUsd > 0
+        ? `Paid ($${priceUsd.toFixed(2)} USD quy đổi từ ${game.country.toUpperCase()})`
+        : `ARPDAU thể loại ${game.genre} + mô hình ${game.offersIAP ? 'IAP' : ''}${game.adSupported ? '+Ads' : ''}`;
     confidence = game.chartRanks.topFree || previousPoint ? 'medium' : 'low';
   }
 

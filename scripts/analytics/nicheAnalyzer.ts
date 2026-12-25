@@ -43,10 +43,16 @@ function extractEmergingKeywords(games: EnrichedGame[]): string[] {
     .map(([word]) => word);
 }
 
-function classifyQuadrant(demand: number, competition: number, newcomerRate: number): NicheQuadrant {
-  if (demand >= 52 && competition <= 55) return 'blue_ocean';
-  if (demand >= 40 && competition <= 62 && newcomerRate >= 25) return 'rising_trend';
-  if (demand >= 52 && competition > 55) return 'red_ocean';
+function classifyQuadrant(
+  demand: number,
+  competition: number,
+  newcomerRate: number,
+  activeClones: number
+): NicheQuadrant {
+  // Crowded clone-heavy niches (>8 active competing games) can never be "Blue Ocean"
+  if (demand >= 55 && competition <= 45 && activeClones <= 8) return 'blue_ocean';
+  if (demand >= 42 && competition <= 60 && newcomerRate >= 25) return 'rising_trend';
+  if (demand >= 50 && (competition > 45 || activeClones > 8)) return 'red_ocean';
   return 'low_potential';
 }
 
@@ -71,11 +77,12 @@ function computeNicheMetrics(
   const deduped = Array.from(uniqueByStore.values());
   const gameCount = deduped.length;
 
-  const newcomers = deduped.filter(
-    (g) => g.metrics.daysSinceRelease !== null && g.metrics.daysSinceRelease <= 90
-  );
+  const gamesWithAge = deduped.filter((g) => g.metrics.daysSinceRelease !== null);
+  const newcomers = gamesWithAge.filter((g) => (g.metrics.daysSinceRelease ?? 9999) <= 90);
   const newcomerCount = newcomers.length;
-  const newcomerRate = gameCount > 0 ? Math.round((newcomerCount / gameCount) * 100) : 0;
+  // Compute newcomerRate ONLY over games with known release dates (avoid skew from missing Android dates)
+  const newcomerRate =
+    gamesWithAge.length >= 2 ? Math.round((newcomerCount / gamesWithAge.length) * 100) : 0;
 
   const bigPubCount = deduped.filter((g) => g.metrics.isBigPublisher).length;
   const bigPublisherRatio = gameCount > 0 ? Math.round((bigPubCount / gameCount) * 100) : 0;
@@ -87,7 +94,6 @@ function computeNicheMetrics(
       ? Number((ratedGames.reduce((s, g) => s + g.score, 0) / ratedGames.length).toFixed(2))
       : 0;
 
-  const gamesWithAge = deduped.filter((g) => g.metrics.daysSinceRelease !== null);
   const avgAgeDays =
     gamesWithAge.length > 0
       ? Math.round(
@@ -113,31 +119,35 @@ function computeNicheMetrics(
   const demandScore = clamp(dlLogScore + revLogScore + velScore + grossingBonus);
 
   // --- Competition Score (0-100, lower = easier to enter) ---
-  // 1. Big publisher share (0-40)
-  const bigPubPenalty = bigPublisherRatio * 0.4;
-  // 2. Incumbent age barrier (0-30): older top games = more entrenched
-  const agePenalty = Math.min(30, (avgAgeDays / 1200) * 30);
-  // 3. Rating count barrier of top 5 games (0-30)
+  // 1. Active clone saturation / crowding (0-32): high when many clones compete for the same niche
+  const activeClones = deduped.filter(
+    (g) => g.ratings >= 2000 || g.metrics.estDailyDownloads >= 1000
+  ).length;
+  const crowdingPenalty = Math.min(32, activeClones * 2.4 + Math.max(0, gameCount - 6) * 0.9);
+  // 2. Big publisher share (0-28)
+  const bigPubPenalty = bigPublisherRatio * 0.28;
+  // 3. Rating count barrier of top 5 games (0-25)
   const top5 = [...deduped].sort((a, b) => b.ratings - a.ratings).slice(0, 5);
   const avgTop5Ratings =
     top5.length > 0 ? top5.reduce((s, g) => s + g.ratings, 0) / top5.length : 0;
-  const barrierPenalty = Math.min(30, Math.log10(avgTop5Ratings + 1) * 5.2);
-  const competitionScore = clamp(bigPubPenalty + agePenalty + barrierPenalty);
+  const barrierPenalty = Math.min(25, Math.log10(avgTop5Ratings + 1) * 4.2);
+  // 4. Incumbent age barrier (0-15)
+  const agePenalty = Math.min(15, (avgAgeDays / 1200) * 15);
+  const competitionScore = clamp(crowdingPenalty + bigPubPenalty + barrierPenalty + agePenalty);
 
   // --- Quality Gap Score (0-100) ---
-  // High score when avg rating is mediocre (e.g., 3.5-4.3) despite real demand
   const qualityGapScore =
-    avgRating > 0 ? clamp(((4.75 - avgRating) / 1.35) * 100) : 45;
+    avgRating > 0 ? clamp(((4.75 - avgRating) / 1.35) * 100) : 40;
 
-  // --- Opportunity Score (0-100) ---
+  // --- Opportunity Score (0-100) with contrast stretch so niches clearly separate ---
   const rawOpportunity =
-    0.4 * demandScore +
-    0.3 * (100 - competitionScore) +
-    0.15 * newcomerRate +
-    0.15 * qualityGapScore;
-  const opportunityScore = clamp(rawOpportunity);
+    0.38 * demandScore +
+    0.34 * (100 - competitionScore) +
+    0.16 * newcomerRate +
+    0.12 * qualityGapScore;
+  const opportunityScore = clamp(50 + (rawOpportunity - 50) * 1.45, 5, 98);
 
-  const quadrant = classifyQuadrant(demandScore, competitionScore, newcomerRate);
+  const quadrant = classifyQuadrant(demandScore, competitionScore, newcomerRate, activeClones);
 
   const topGameIds = [...deduped]
     .sort((a, b) => b.metrics.momentumScore - a.metrics.momentumScore)

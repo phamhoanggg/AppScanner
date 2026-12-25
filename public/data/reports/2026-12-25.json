@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "generatedAt": "2026-12-25T02:44:29.296Z",
+  "generatedAt": "2026-12-25T04:56:38.557Z",
   "countries": [
     "us",
     "vn",
@@ -12,9 +12,9 @@
     "newReleases30d": 103,
     "androidGames": 1466,
     "iosGames": 1440,
-    "totalEstDailyDownloads": 19963160,
-    "totalEstDailyRevenue": 2617239731,
-    "blueOceanNicheCount": 8
+    "totalEstDailyDownloads": 19931602,
+    "totalEstDailyRevenue": 11183583,
+    "blueOceanNicheCount": 1
   },
   "topNewBreakouts": [
     "android:ph:net.apex_designs.pb3",
@@ -47,63 +47,53 @@
     "ios:ph:431946152"
   ],
   "spotlightNicheIds": [
-    "bus-traffic-jam",
     "cozy-asmr-decor",
-    "4x-slg-survival",
-    "screw-puzzle",
-    "goods-water-sort"
+    "pet-life-sim",
+    "hybrid-rpg-idle",
+    "bus-traffic-jam",
+    "block-blast"
   ],
   "aiInsight": {
-    "provider": "gemini",
-    "generatedAt": "2026-12-25T02:44:29.296Z",
-    "executiveSummary": "Thị trường Mobile Game ngày 2026-12-25 chứng kiến làn sóng bùng nổ áp đảo của dòng Puzzle/Organizing do Tidy Room! dẫn dắt trên cả iOS lẫn Android, song hành cùng tân binh Arcade Payback 3 đạt tốc độ tăng trưởng ấn tượng. Nhu cầu ở các ngách casual và 4X đều rất cao (demandScore 89–95) với tỷ lệ indie lớn (84–94%), mở ra cơ hội rõ ràng cho studio nhỏ nếu giải quyết được vấn đề quảng cáo dày đặc, tường độ khó sớm và quảng cáo sai sự thật mà người chơi đang phản ứng mạnh.",
+    "provider": "rule_based",
+    "generatedAt": "2026-12-25T04:56:38.557Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-25 ghi nhận tựa game mới nổi bật nhất là \"Payback 3\" (Arcade, ANDROID) với tốc độ tăng trưởng ~10129.8 rating/ngày (~184,050 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Cozy / ASMR / Organizing\" đang dẫn đầu bảng Opportunity Score (55/100) với mức cạnh tranh 62/100 và tỉ lệ game mới lọt top đạt 45%.",
     "trendingHighlights": [
-      "Tidy Room! (Puzzle) áp đảo bảng breakout với 5 bản ghi trên Android/iOS (tuổi đời 37–44 ngày), giữ vững Top 1 Free iOS (momentum 90) và tạo tổng ước tính ~548K lượt tải/ngày cùng ~$178K doanh thu/ngày; đáng chú ý một bản Android 44 ngày tuổi đạt tới $104.86K/ngày (~$0.65/lượt tải), chứng tỏ tiềm năng hybrid monetization cực tốt.",
-      "Payback 3 (Arcade, Android) bứt phá mạnh chỉ sau 18 ngày phát hành với 184K lượt tải/ngày, rating 4.77 và tốc độ nhận đánh giá 10,129.8/ngày; tuy nhiên doanh thu mới ở mức $16.4K/ngày (~$0.09/lượt tải), cho thấy động lực tăng trưởng đang thiên nặng về organic/UA quy mô lớn hơn là tối ưu ARPD.",
-      "Nhóm game live-ops tại Việt Nam giữ nhịp cao dịp lễ: Free Fire VN bám trụ Top 3 Free iOS (momentum 90), trong khi FC Mobile VN bật tăng +9 bậc trên Android lên hạng 21 và ổn định hạng 16 iOS (momentum 88).",
-      "Duck Survival:Đại Chiến Zombie duy trì hiệu suất tốt ở cả vai trò Strategy (hạng 12 Android, giảm nhẹ -2 bậc) và RPG (hạng 6 iOS, momentum 86), khẳng định sức hút của đề tài sinh tồn pha yếu tố hài hước/bản địa hóa."
+      "Tidy Room! (Puzzle • IOS): Momentum 90/100, ước tính ~118,942 tải/ngày & ~$29,576/ngày.",
+      "Free Fire VN (Action • IOS): Momentum 90/100, ước tính ~16,814 tải/ngày & ~$3,979/ngày.",
+      "FC Mobile VN (Sports • ANDROID): tăng +9 bậc Top Free, ước tính ~14,650 tải/ngày & ~$2,834/ngày."
     ],
     "nicheOpportunities": [
       {
-        "nicheName": "Bus / Traffic Jam Escape",
-        "whyNow": "Điểm cơ hội cao nhất (56) với nhu cầu 90 nhưng cạnh tranh còn khá mềm (45), tỷ lệ indie 91% và tỷ lệ tân binh lọt top đạt 11% — phù hợp để studio nhỏ nhảy vào nhanh với chi phí sản xuất thấp.",
-        "painPoints": [
-          "Độ khó dựng đứng ngay từ màn 15 khiến người chơi không thể qua màn nếu không mua booster hoặc xem quảng cáo mở ô liên tục.",
-          "Tần suất quảng cáo bị nhồi nhét quá đà làm mất cảm giác giải trí trí tuệ, kể cả các phần thưởng tưởng như tùy chọn nhưng thực tế gần như ép xem."
-        ],
-        "gameConceptIdea": "Game giải đố điều phối xe/hành khách theo chủ đề bến xe buýt giờ cao điểm với cam kết 'qua màn 100% bằng tư duy': thiết kế đường cong độ khó mượt (thử thách tăng nhờ cơ chế mới như xe ưu tiên/đèn tín hiệu thay vì bóp không gian), thay ép quảng cáo bằng Rewarded Ad cho gợi ý, skin thành phố và combo thu thập tem du lịch."
-      },
-      {
         "nicheName": "Cozy / ASMR / Organizing",
-        "whyNow": "Điểm cơ hội 55, nhu cầu 89 và tỷ lệ tân binh cao nhất (22%), đồng thời đang có minh chứng thương mại hóa bùng nổ trực tiếp từ làn sóng Tidy Room! trên cả hai nền tảng.",
+        "whyNow": "Opportunity 55/100 (Demand 83, Competition 62). 93% là studio vừa/nhỏ và 45% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "Thao tác sắp xếp/lắp ráp thiếu mượt, vùng bắt dính (hitbox/hot spot) quá khắt khe gây bực bội và phá hỏng trải nghiệm thư giãn trước khi ngủ.",
-          "Cấu trúc màn chơi dễ lặp lại đơn điệu, đồng thời vấn đề quản lý gói bỏ quảng cáo (ad-free) kém ổn định dễ làm mất niềm tin từ nhóm người dùng chịu chi."
+          "The game is a good time killer and relaxer and I enjoy playing it before bed. Sometimes the reassembly is a bit messy as you have to put things exactly so, and sometimes the \"hot s",
+          "Initially, I had a very high opinion of this game as it was fairly chill and relaxing. I even bought the ad free option for it since it was very reasonably priced. But I opened it "
         ],
-        "gameConceptIdea": "Game dọn dẹp/phục chế đồ vật vintage kết hợp âm thanh ASMR mượt với cơ chế 'snap-assist' thông minh (vùng bắt dính rộng, phản hồi xúc giác êm) và xen kẽ các minigame ngắn như hàn mạch, lau bụi, pha màu để chống nhàm chán; bán gói Starter/Ad-Free minh bạch kèm bộ sưu tập căn phòng theo mùa."
+        "gameConceptIdea": "Kết hợp core loop của \"Cozy / ASMR / Organizing\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.57★ hiện tại."
       },
       {
-        "nicheName": "4X Strategy & Survival SLG",
-        "whyNow": "Sở hữu nhu cầu cao nhất bảng (95), nhưng rating trung bình thấp nhất (4.35) do kỳ vọng của người chơi không được đáp ứng — cơ hội nằm ở ngách hybrid-casual SLG trung thực với quảng cáo.",
+        "nicheName": "Pet, Farm & Life Simulator",
+        "whyNow": "Opportunity 50/100 (Demand 94, Competition 74). 67% là studio vừa/nhỏ và 0% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "Quảng cáo sai sự thật (bait-and-switch): UA hiển thị lối chơi chế tạo vũ khí/sinh tồn hấp dẫn nhưng vào game lại là merge hoặc SLG hoàn toàn khác.",
-          "Thiếu cơ chế bảo vệ người chơi yếu, để xảy ra tình trạng một tài khoản bị tấn công liên tiếp tới 26 lần gây ức chế và rời bỏ game."
+          "update 2026: no longer as fun. Been playing for 8 yrs! Used to be tons of DIFFERENT mini games (building leap, easter hedges, smoothie bar, bridge builder, and many, many more). th",
+          "Now that all the problems are fixed it's a great game. If I had to say something negative it probably be it needs to be a little easier to get dollars or lower the price on things."
         ],
-        "gameConceptIdea": "Hybrid-SLG sinh tồn quy mô gọn nơi 20 phút đầu và core loop thực sự xoay quanh rèn vũ khí/phòng thủ căn cứ đúng như creative quảng cáo, tích hợp khiên bảo vệ thông minh và giới hạn số lần bị cướp mỗi ngày (raid cap) để giữ chân nhóm người chơi phổ thông."
+        "gameConceptIdea": "Kết hợp core loop của \"Pet, Farm & Life Simulator\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.14★ hiện tại."
       },
       {
-        "nicheName": "Screw & Bolt Puzzle",
-        "whyNow": "Nhu cầu rất vững (90), cạnh tranh trung bình (52), rating 4.55 và indie chiếm tới 94%; đặc biệt cơ chế PvP nhẹ trong dòng này đang được người chơi đánh giá cao.",
+        "nicheName": "Idle RPG & Gacha",
+        "whyNow": "Opportunity 48/100 (Demand 85, Competition 65). 95% là studio vừa/nhỏ và 19% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "Các sự kiện đua top bị thiết kế thiên vị nhằm ép người chơi nạp tiền, cộng thêm tần suất quảng cáo dày.",
-          "Thiếu hệ thống lưu dữ liệu đám mây (cloud save) và hỗ trợ kém khiến người chơi lâu năm mất toàn bộ tiến độ khi đổi máy (như mất save màn 2022)."
+          "i don't like this game. Like many people. I played the game in the advert ,got an 86 min of fun, balanced gameplay out of it. I was surprised by the real thing... ten minutes in th",
+          "It's a Grind. Good for playing when I have a few idle minutes. Progress is very slow. Two hours in and all I can do is defeat the same enemies over and over until I get strong enou"
         ],
-        "gameConceptIdea": "Game tháo ốc 3D nhấn mạnh tính công bằng với chế độ PvP giải đố thời gian thực tách biệt ví tiền (chỉ ghép cặp theo kỹ năng), tích hợp đồng bộ Cloud Save bắt buộc ngay từ sớm qua Apple/Google ID và bán Battle Pass cosmetic/bàn cơ khí theo chủ đề."
+        "gameConceptIdea": "Kết hợp core loop của \"Idle RPG & Gacha\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.56★ hiện tại."
       }
     ],
     "watchouts": [
-      "Rào cản xâm nhập không đồng đều: Screw & Bolt Puzzle có newcomerRate 0% và 4X Strategy & Survival SLG có cạnh tranh cao (66) cùng newcomerRate chỉ 9% — studio nhỏ không nên clone trực diện mà phải tạo hook gameplay/sự kiện rõ rệt hoặc hướng sang Cozy/ASMR (newcomerRate 22%) và Bus Escape (cạnh tranh 45).",
-      "Cảnh giác bẫy 'lượt tải ảo' và biến động dữ liệu: Payback 3 có tải rất lớn nhưng ARPD thấp (~$0.09/lượt tải), còn Tidy Room! ghi nhận nhiều bản ghi với chênh lệch doanh thu/lượt tải gấp nhiều lần ($0.16 so với $0.65). Trước khi mở rộng UA cần kiểm chứng kỹ mô hình IAP/hybrid monetization và tránh lạm dụng quảng cáo ép buộc hay creative sai lệch dẫn đến làn sóng 1 sao."
+      "Các ngách Red Ocean có tỉ lệ Big Publisher > 50% đòi hỏi ngân sách UA rất lớn — nên tránh đối đầu trực diện nếu làm team indie/nhỏ.",
+      "Chỉ số lượt tải & doanh thu được ước tính từ bảng xếp hạng và tốc độ rating, nên kết hợp theo dõi liên tục 5–7 ngày trước khi chốt ý tưởng sản phẩm."
     ]
   }
 }

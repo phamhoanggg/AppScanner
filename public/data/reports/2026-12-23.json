@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "generatedAt": "2026-12-23T10:12:25.400Z",
+  "generatedAt": "2026-12-25T04:56:37.470Z",
   "countries": [
     "us",
     "vn"
@@ -11,8 +11,8 @@
     "androidGames": 738,
     "iosGames": 722,
     "totalEstDailyDownloads": 9875141,
-    "totalEstDailyRevenue": 2252400030,
-    "blueOceanNicheCount": 8
+    "totalEstDailyRevenue": 8204215,
+    "blueOceanNicheCount": 3
   },
   "topNewBreakouts": [
     "android:vn:com.CircleGames.TidyRoom",
@@ -25,14 +25,14 @@
     "ios:us:6829605223"
   ],
   "topMomentumMovers": [
-    "android:us:com.roblox.client",
-    "android:vn:com.garena.ffvn",
-    "android:vn:com.mrtgd2vn.google",
+    "ios:us:6831317859",
     "ios:vn:6788307486",
     "ios:vn:6810107259",
-    "ios:us:6831317859",
-    "android:vn:com.roblox.client.vnggames",
-    "ios:vn:6803825299"
+    "android:vn:com.mrtgd2vn.google",
+    "android:us:com.CircleGames.TidyRoom",
+    "ios:us:6829605223",
+    "android:vn:com.projecthibiya.badminton",
+    "android:us:find.tidy.house.sort.puzzle.game"
   ],
   "topGrossingLeaders": [
     "android:us:com.scopely.monopolygo",
@@ -45,63 +45,52 @@
     "ios:vn:6803825299"
   ],
   "spotlightNicheIds": [
-    "bus-traffic-jam",
-    "4x-slg-survival",
-    "screw-puzzle",
     "cozy-asmr-decor",
-    "pet-life-sim"
+    "pet-life-sim",
+    "bus-traffic-jam",
+    "screw-puzzle",
+    "block-blast"
   ],
   "aiInsight": {
-    "provider": "gemini",
-    "generatedAt": "2026-12-23T10:12:25.400Z",
-    "executiveSummary": "Thị trường ngày 2026-12-23 chứng kiến sự bùng nổ áp đảo của làn sóng game Cozy/Organizing/Puzzle, dẫn đầu bởi Tidy Room! với hơn 232K lượt tải và 93K USD doanh thu ước tính mỗi ngày trên 3 bản ghi Android/iOS. Song song đó, phân khúc Puzzle vẫn có cơ hội tối ưu lợi nhuận rõ rệt cho studio vừa và nhỏ (tỷ lệ indie 90-96%), trong khi thị trường Việt Nam duy trì sức nóng ở nhóm game hành động/sinh tồn nội địa hóa như Free Fire VN và Duck Survival:Đại Chiến Zombie.",
+    "provider": "rule_based",
+    "generatedAt": "2026-12-25T04:56:37.469Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-23 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~2712.5 rating/ngày (~65,498 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Cozy / ASMR / Organizing\" đang dẫn đầu bảng Opportunity Score (58/100) với mức cạnh tranh 63/100 và tỉ lệ game mới lọt top đạt 44%.",
     "trendingHighlights": [
-      "Tidy Room! thống trị nhóm breakout: chiếm 3/6 vị trí đầu bảng (iOS rank #1 Free), đạt tốc độ tăng rating 2.211-2.712/ngày, chứng tỏ core gameplay sắp xếp/dọn dẹp đang có organic & paid traction cực mạnh.",
-      "Cozy Repair™ (Android, 37 ngày) đạt rating ấn tượng 4.77 với 26.9K DL/ngày và 14.4K USD/ngày (~0.53 USD/DL), củng cố xu hướng 'chữa lành - sửa chữa - sắp xếp' đang ăn khách kép cả tải lẫn doanh thu.",
-      "Yarn Sort Craze! chỉ đạt rating 4.02 nhưng doanh thu đạt 11.3K USD trên 17.3K DL/ngày (~0.65 USD/DL), cho thấy tệp user Sort Puzzle sẵn sàng chi trả cao nếu thiết kế monetization hợp lý nhưng dễ tụt điểm đánh giá khi ép tiền.",
-      "Ở nhóm topMovers (momentum 99-100), các tựa game bản địa hóa như Free Fire VN (rank #1 Android, #2 iOS) và Duck Survival:Đại Chiến Zombie (rank #4 iOS RPG, #8 Android Strategy) giữ nhiệt tốt bên cạnh ông lớn Roblox (226.8K DL/ngày)."
+      "Tidy Room! (Puzzle • IOS): Momentum 90/100, ước tính ~86,136 tải/ngày & ~$29,576/ngày.",
+      "Free Fire VN (Action • IOS): Momentum 90/100, ước tính ~18,157 tải/ngày & ~$5,121/ngày.",
+      "Duck Survival:Đại Chiến Zombie (Role-Playing • IOS): Momentum 89/100, ước tính ~11,099 tải/ngày & ~$6,692/ngày."
     ],
     "nicheOpportunities": [
       {
-        "nicheName": "Bus / Traffic Jam Escape",
-        "whyNow": "Điểm cơ hội cao nhất bảng (58), nhu cầu cực lớn (91) nhưng mức độ cạnh tranh thấp nhất (43), tỷ lệ người mới thành công ổn (13%) và indie chiếm 90%.",
-        "painPoints": [
-          "Độ khó tăng sốc từ khoảng level 15 khiến người chơi cảm giác bị ép mua booster hoặc xem quảng cáo liên tục mới qua màn.",
-          "Tần suất quảng cáo chen ngang dày đặc, thậm chí hiện popup bắt 'break time', phá vỡ trải nghiệm thư giãn cốt lõi."
-        ],
-        "gameConceptIdea": "Làm game Traffic/Color Queue Escape phong cách cozy tối giản: cân bằng độ khó mượt 50 level đầu, giới hạn interstitial ad nghiêm ngặt, thay bằng rewarded ad tự nguyện (xem để cứu màn/nhận skin xe) kết hợp gói Remove Ads giá mềm + season pass nhẹ."
-      },
-      {
-        "nicheName": "4X Strategy & Survival SLG",
-        "whyNow": "Nhu cầu thị trường cao nhất toàn bảng (95) với ARPU/chuyển đổi tiềm năng lớn; người dùng đang ngán các bản clone lừa quảng cáo và có động thái tích cực với đề tài sinh tồn/zombie bản địa hóa như Duck Survival.",
-        "painPoints": [
-          "Quảng cáo sai sự thật (creative hứa hẹn tower defense nhiều giờ nhưng vào game lại là SLG xây thành thuần túy).",
-          "Cơ chế Pay-to-Win nặng nề, spam gói nạp/popup và khóa nhiều sự kiện khiến người chơi miễn phí gần như không thể hoàn thành."
-        ],
-        "gameConceptIdea": "Phát triển game Hybrid Casual Tower Defense + Lite Survival SLG (chơi đúng như ad creative từ phút đầu tiên), rút gọn loop xây dựng và tạo lộ trình F2P hoàn thành được event cơ bản để giữ chân và kéo rating vượt mức 4.26 trung bình ngách."
-      },
-      {
-        "nicheName": "Screw & Bolt Puzzle",
-        "whyNow": "Nhu cầu rất vững (90), cạnh tranh vừa phải (51) và gần như hoàn toàn thuộc sân chơi indie (96%); dư địa cải thiện nằm ở trải nghiệm công bằng và hạ tầng tài khoản.",
-        "painPoints": [
-          "Các sự kiện đua top/PvP bị người chơi nghi ngờ dùng thủ thuật thiếu công bằng để ép chi tiêu, cộng thêm tần suất quảng cáo dày.",
-          "Thiếu đồng bộ lưu trữ đám mây (cloud save) và hỗ trợ kém khiến người chơi trung thành mất sạch tiến trình (tới level 2022) khi đổi thiết bị."
-        ],
-        "gameConceptIdea": "Screw Puzzle kết hợp PvP đua giải màn công bằng theo bracket kỹ năng (không ép P2W) với đồ họa 3D thỏa mãn xúc giác, tích hợp sẵn đăng nhập Google/Apple Cloud Save ngay từ v1.0 để bảo vệ tệp user LTV cao."
-      },
-      {
         "nicheName": "Cozy / ASMR / Organizing",
-        "whyNow": "Tỷ lệ người mới vào top cao nhất bảng (17%), nhu cầu lớn (91) và được chứng thực trực tiếp bởi breakout cực mạnh của Tidy Room! và Cozy Repair™ hôm nay.",
+        "whyNow": "Opportunity 58/100 (Demand 89, Competition 63). 95% là studio vừa/nhỏ và 44% game mới phát hành dưới 90 ngày đã lọt top.",
         "painPoints": [
-          "Dữ liệu hiện chưa ghi nhận mẫu phàn nàn trực tiếp nào trong bộ review của ngách (rating trung bình cao 4.53), phản ánh tiêu chuẩn hài lòng của người dùng đang ở ngưỡng rất cao.",
-          "Áp lực chất lượng hình ảnh/ASMR rõ rệt khi mức độ cạnh tranh đã lên 58 và các game Puzzle ăn theo nếu tối ưu trải nghiệm kém dễ tụt điểm rating (như Yarn Sort Craze! chỉ đạt 4.02)."
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.55★ (Quality Gap 15/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
         ],
-        "gameConceptIdea": "Kết hợp cơ chế dọn dẹp/phân loại của Tidy Room! với chủ đề sửa chữa - phục chế đồ cổ micro-story (như Cozy Repair™) theo từng chương ngắn, chú trọng âm thanh ASMR chất lượng cao và hybrid monetization không làm đứt mạch cảm xúc."
+        "gameConceptIdea": "Kết hợp core loop của \"Cozy / ASMR / Organizing\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.55★ hiện tại."
+      },
+      {
+        "nicheName": "Pet, Farm & Life Simulator",
+        "whyNow": "Opportunity 51/100 (Demand 94, Competition 72). 64% là studio vừa/nhỏ và 0% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "update 2026: no longer as fun. Been playing for 8 yrs! Used to be tons of DIFFERENT mini games (building leap, easter hedges, smoothie bar, bridge builder, and many, many more). th",
+          "Now that all the problems are fixed it's a great game. If I had to say something negative it probably be it needs to be a little easier to get dollars or lower the price on things."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Pet, Farm & Life Simulator\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.16★ hiện tại."
+      },
+      {
+        "nicheName": "Bus / Traffic Jam Escape",
+        "whyNow": "Opportunity 49/100 (Demand 87, Competition 65). 84% là studio vừa/nhỏ và 16% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "As others have said, the levels are way too difficult to pass without getting a booster or watching endless ads. It was really fun in the beginning but literally 15 levels in, it j",
+          "Was a good game to pass the time and keep the brain active but the Bombardment of advertisements has taken away the fun.... Like if I want an extra 40 credits, I can opt to watch a"
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.53★ hiện tại."
       }
     ],
     "watchouts": [
-      "Cảnh báo bão hòa & rào cản UA ở các ngách Puzzle phổ biến: Screw & Bolt có tỷ lệ newcomer chỉ còn 2% (người mới cực khó bật lên nếu không có creative thật sự khác biệt), trong khi Cozy/ASMR đã có mức cạnh tranh 58 và Tidy Room! đang chiếm sóng ở cả iOS lẫn Android.",
-      "Rủi ro tụt retention/rating khi ép monetization sớm và thiếu hạ tầng căn bản: cả Bus Escape lẫn 4X SLG đều bị user phản ứng gay gắt với quảng cáo dày/P2W/false ads; nếu studio chạy KPI ngắn hạn theo kiểu này, chi phí UA sẽ phình to nhanh chóng khi rating rớt quanh ngưỡng 4.0."
+      "Các ngách Red Ocean có tỉ lệ Big Publisher > 50% đòi hỏi ngân sách UA rất lớn — nên tránh đối đầu trực diện nếu làm team indie/nhỏ.",
+      "Chỉ số lượt tải & doanh thu được ước tính từ bảng xếp hạng và tốc độ rating, nên kết hợp theo dõi liên tục 5–7 ngày trước khi chốt ý tưởng sản phẩm."
     ]
   }
 }
