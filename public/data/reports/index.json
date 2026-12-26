@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-26",
+    "totalGamesTracked": 5796,
+    "newReleases30d": 264,
+    "blueOceanNicheCount": 2,
+    "provider": "rule_based"
+  },
+  {
     "date": "2026-12-25",
     "totalGamesTracked": 5791,
     "newReleases30d": 277,

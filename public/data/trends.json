@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-25",
-  "generatedAt": "2026-12-25T07:34:04.544Z",
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T07:09:06.249Z",
   "summary": {
-    "totalSignals": 128,
-    "wechatChinaCount": 27,
+    "totalSignals": 129,
+    "wechatChinaCount": 28,
     "socialViralCount": 101,
     "searchSuggestionsCount": 131,
     "newSpikesCount": 3
@@ -71,8 +71,8 @@
     },
     {
       "keyword": "WeChat Mini-Game",
-      "mentions": 9,
-      "spikeScore": 43,
+      "mentions": 10,
+      "spikeScore": 47,
       "channels": [
         "wechat_china"
       ],
@@ -89,6 +89,15 @@
       ],
       "isNew": false,
       "matchedNicheId": "4x-slg-survival"
+    },
+    {
+      "keyword": "Card / Deckbuilder",
+      "mentions": 1,
+      "spikeScore": 14,
+      "channels": [
+        "wechat_china"
+      ],
+      "isNew": true
     },
     {
       "keyword": "Block Puzzle",
@@ -200,6 +209,12 @@
       "isNew": false
     },
     {
+      "term": "mobile game reward hub",
+      "seed": "mobile game",
+      "channel": "google_play",
+      "isNew": true
+    },
+    {
       "term": "mobile games focused on vehicle customization",
       "seed": "mobile game",
       "channel": "google_play",
@@ -213,12 +228,6 @@
     },
     {
       "term": "mobile games offline",
-      "seed": "mobile game",
-      "channel": "google_play",
-      "isNew": false
-    },
-    {
-      "term": "mobile games related to baseball",
       "seed": "mobile game",
       "channel": "google_play",
       "isNew": false
@@ -260,13 +269,19 @@
       "isNew": false
     },
     {
-      "term": "puzzle game online",
+      "term": "puzzle game where you cut the pieces",
       "seed": "puzzle game",
       "channel": "google",
       "isNew": false
     },
     {
-      "term": "puzzle game where you cut the pieces",
+      "term": "puzzle game torture",
+      "seed": "puzzle game",
+      "channel": "google",
+      "isNew": false
+    },
+    {
+      "term": "puzzle game online",
       "seed": "puzzle game",
       "channel": "google",
       "isNew": false
@@ -288,12 +303,6 @@
       "seed": "puzzle game",
       "channel": "google",
       "isNew": false
-    },
-    {
-      "term": "puzzle game torture",
-      "seed": "puzzle game",
-      "channel": "google",
-      "isNew": true
     },
     {
       "term": "puzzle games",
@@ -395,7 +404,7 @@
       "term": "idle game reddit",
       "seed": "idle game",
       "channel": "google",
-      "isNew": true
+      "isNew": false
     },
     {
       "term": "idle games",
@@ -678,17 +687,17 @@
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
-      "term": "cozy game streams",
-      "seed": "cozy game",
-      "channel": "youtube",
-      "isNew": true,
-      "matchedNicheId": "cozy-asmr-decor"
-    },
-    {
       "term": "cozy game recommendations",
       "seed": "cozy game",
       "channel": "youtube",
       "isNew": false,
+      "matchedNicheId": "cozy-asmr-decor"
+    },
+    {
+      "term": "cozy game review",
+      "seed": "cozy game",
+      "channel": "youtube",
+      "isNew": true,
       "matchedNicheId": "cozy-asmr-decor"
     },
     {
@@ -945,7 +954,17 @@
   ],
   "wechatChinaSignals": [
     {
-      "id": "wechat_china:0:AI智能体TapTap制造“11个月催生2.2万款游戏”！赵天一",
+      "id": "wechat_china:0:腾讯 Hy3D+ Astra 6.3，我找到了性价比最高的 3D",
+      "title": "腾讯 Hy3D+ Astra 6.3，我找到了性价比最高的 3D 游戏开发组合【附3个玩法】",
+      "link": "http://www.gamelook.com.cn/2026/12/609563/",
+      "sourceName": "GameLook (CN/WeChat)",
+      "sourceType": "wechat_china",
+      "publishedAt": "2026-12-26",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "wechat_china:1:AI智能体TapTap制造“11个月催生2.2万款游戏”！赵天一",
       "title": "AI智能体TapTap制造“11个月催生2.2万款游戏”！赵天一：数百款收入破万元",
       "link": "http://www.gamelook.com.cn/2026/12/609630/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -955,7 +974,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:1:买量大佬发力！点点第四款休闲SLG出炉，三七下场3D消除",
+      "id": "wechat_china:2:买量大佬发力！点点第四款休闲SLG出炉，三七下场3D消除",
       "title": "买量大佬发力！点点第四款休闲SLG出炉，三七下场3D消除",
       "link": "http://www.gamelook.com.cn/2026/12/609528/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -968,7 +987,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:2:《三体短篇集：平行之境》动画剧集发布，网友热议：“有爱死机那味儿",
+      "id": "wechat_china:3:《三体短篇集：平行之境》动画剧集发布，网友热议：“有爱死机那味儿",
       "title": "《三体短篇集：平行之境》动画剧集发布，网友热议：“有爱死机那味儿”！",
       "link": "http://www.gamelook.com.cn/2026/12/609566/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -978,7 +997,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:3:字节下场 AI 3D模型生成！朱诗敏：Seed3D 3.0如何搞",
+      "id": "wechat_china:4:字节下场 AI 3D模型生成！朱诗敏：Seed3D 3.0如何搞",
       "title": "字节下场 AI 3D模型生成！朱诗敏：Seed3D 3.0如何搞定3D美术资产生成？",
       "link": "http://www.gamelook.com.cn/2026/12/609516/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -988,7 +1007,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:4:三角洲爆红，天美J3总经理姚远：“每天花一小时逛社区，核心玩家要",
+      "id": "wechat_china:5:三角洲爆红，天美J3总经理姚远：“每天花一小时逛社区，核心玩家要",
       "title": "三角洲爆红，天美J3总经理姚远：“每天花一小时逛社区，核心玩家要认真对待”",
       "link": "http://www.gamelook.com.cn/2026/12/609505/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -998,7 +1017,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:5:AI摧毁线上电竞？Cygame《影之诗》防AI作弊，强制选手“直",
+      "id": "wechat_china:6:AI摧毁线上电竞？Cygame《影之诗》防AI作弊，强制选手“直",
       "title": "AI摧毁线上电竞？Cygame《影之诗》防AI作弊，强制选手“直播身体手部操作”",
       "link": "http://www.gamelook.com.cn/2026/12/609617/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1008,7 +1027,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:6:与玩家一年共筑之后《传奇世界重制版》今日正式上线",
+      "id": "wechat_china:7:与玩家一年共筑之后《传奇世界重制版》今日正式上线",
       "title": "与玩家一年共筑之后《传奇世界重制版》今日正式上线",
       "link": "http://www.gamelook.com.cn/2026/12/609606/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1018,7 +1037,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:7:Steam 2026官方报告：玩家仅10%时间玩新游戏，两年下降",
+      "id": "wechat_china:8:Steam 2026官方报告：玩家仅10%时间玩新游戏，两年下降",
       "title": "Steam 2026官方报告：玩家仅10%时间玩新游戏，两年下降33%；老游戏上升24%",
       "link": "http://www.gamelook.com.cn/2026/12/609494/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1028,7 +1047,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:8:Cygames欲哭无泪：《赛马娘》《碧蓝幻想》停服半个月后恢复服",
+      "id": "wechat_china:9:Cygames欲哭无泪：《赛马娘》《碧蓝幻想》停服半个月后恢复服",
       "title": "Cygames欲哭无泪：《赛马娘》《碧蓝幻想》停服半个月后恢复服务器",
       "link": "http://www.gamelook.com.cn/2026/12/609481/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1038,7 +1057,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:9:《塞尔达传说》电影首支预告片发布：实景质感获玩家赞誉，加侬多夫选",
+      "id": "wechat_china:10:《塞尔达传说》电影首支预告片发布：实景质感获玩家赞誉，加侬多夫选",
       "title": "《塞尔达传说》电影首支预告片发布：实景质感获玩家赞誉，加侬多夫选角惹争议",
       "link": "http://www.gamelook.com.cn/2026/12/609437/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1048,7 +1067,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:10:轰动游戏圈！超级主播隐姓埋名4年做游戏，爆卖400万套、还拒绝T",
+      "id": "wechat_china:11:轰动游戏圈！超级主播隐姓埋名4年做游戏，爆卖400万套、还拒绝T",
       "title": "轰动游戏圈！超级主播隐姓埋名4年做游戏，爆卖400万套、还拒绝TGA提名？",
       "link": "http://www.gamelook.com.cn/2026/12/609438/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1058,7 +1077,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:11:案例太真！巨人CDO朱永明：AI数字员工涌入公司，如何熬过混乱构",
+      "id": "wechat_china:12:案例太真！巨人CDO朱永明：AI数字员工涌入公司，如何熬过混乱构",
       "title": "案例太真！巨人CDO朱永明：AI数字员工涌入公司，如何熬过混乱构建新秩序？",
       "link": "http://www.gamelook.com.cn/2026/12/609417/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1068,7 +1087,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:12:鹰角开拓芯投资总监：每年看上千项目，AI时代“厉害的人会更厉害”",
+      "id": "wechat_china:13:鹰角开拓芯投资总监：每年看上千项目，AI时代“厉害的人会更厉害”",
       "title": "鹰角开拓芯投资总监：每年看上千项目，AI时代“厉害的人会更厉害”！",
       "link": "http://www.gamelook.com.cn/2026/12/609412/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1078,7 +1097,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:13:米哈游UE5旗舰定名《雨之城》，都市开放世界“压轴之作”挑战有多",
+      "id": "wechat_china:14:米哈游UE5旗舰定名《雨之城》，都市开放世界“压轴之作”挑战有多",
       "title": "米哈游UE5旗舰定名《雨之城》，都市开放世界“压轴之作”挑战有多大？",
       "link": "http://www.gamelook.com.cn/2026/12/609400/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1088,7 +1107,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:14:腾讯光子：LAP拉普，AI×3D 场景全链路资产生成实践",
+      "id": "wechat_china:15:腾讯光子：LAP拉普，AI×3D 场景全链路资产生成实践",
       "title": "腾讯光子：LAP拉普，AI×3D 场景全链路资产生成实践",
       "link": "http://www.gamelook.com.cn/2026/12/609361/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1098,7 +1117,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:15:游戏开发终结者？OpenAI发布GPT-Ada，Demo效果极其",
+      "id": "wechat_china:16:游戏开发终结者？OpenAI发布GPT-Ada，Demo效果极其",
       "title": "游戏开发终结者？OpenAI发布GPT-Ada，Demo效果极其惊人",
       "link": "http://www.gamelook.com.cn/2026/12/609347/",
       "sourceName": "GameLook (CN/WeChat)",
@@ -1108,19 +1127,9 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:16:《太吾绘卷》制作人茄子：如何用制作人思维与AI协作",
+      "id": "wechat_china:17:《太吾绘卷》制作人茄子：如何用制作人思维与AI协作",
       "title": "《太吾绘卷》制作人茄子：如何用制作人思维与AI协作",
       "link": "http://www.gamelook.com.cn/2026/12/609269/",
-      "sourceName": "GameLook (CN/WeChat)",
-      "sourceType": "wechat_china",
-      "publishedAt": "2026-12-23",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:17:黄一孟官宣海外AI游戏平台TapTap Play，心动单日股价暴",
-      "title": "黄一孟官宣海外AI游戏平台TapTap Play，心动单日股价暴涨近10%",
-      "link": "http://www.gamelook.com.cn/2026/12/609239/",
       "sourceName": "GameLook (CN/WeChat)",
       "sourceType": "wechat_china",
       "publishedAt": "2026-12-23",
@@ -1188,19 +1197,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:5:WeChat Mini Game Developer Confe",
-      "title": "WeChat Mini Game Developer Conference 2018 welcomes exciting collaboration with overseas developers - PR Newswire",
-      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNcHd2VGRERGFITVpIZXE3R0hfSlhScXc0LXZaMlVVSkhfd21hX2pEVGFUV3BrVVlHMVptbjV1ZDA1cmFtRm1wMUxtSVVXa2p4eWUySmNpMmlvOWY2QjdUbFYwcERhbXJtb3k1b2FJWjZtTHRuYXVERi1mM2taWWhRMElQNk5zLUFqUE92OEZYaGZ5YmlHaWkyVW03NXI1LVQxV2g4RjdxbFpGbzVvdmRfUkpFUGVfRE8tWWZ2YjFWTTB2dktuZ3UxQ0JhQzlUNFliTWR3ZEZlT3BlTWJiYWx1cnNya0hqYTg5VVlBTGgtT0NKX28?oc=5",
-      "sourceName": "Google News • WeChat Mini-Game",
-      "sourceType": "wechat_china",
-      "publishedAt": "2018-11-19",
-      "tags": [
-        "WeChat Mini-Game"
-      ],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "wechat_china:6:Apple and Tencent agree to 15% f",
+      "id": "wechat_china:5:Apple and Tencent agree to 15% f",
       "title": "Apple and Tencent agree to 15% fee on WeChat mini game purchases - The Business Times",
       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNakY1LTBETUJwQXd2dW9XbVBJVHpuc2tMaVR2cllaTEFPSFpxakFqNmNjM1Q4SldrQ1ZvRGprbFRkMHBPXzlHLVdPOXhWbVJyRXhoQzRUOF9oSVM3VnVlZVd3c1B3d3ZmTnRFMl9EMkxZcHRaNzVmSC1ZV2FpaDZBemJqMTNCZTFDVENwQWdxY0c3cTdKYUJKczZDR3VGdFVPQzI2NExaLXhoa0pIRUJHVHNJeXNUZGsybDFNUC1yT2dDd3Vj?oc=5",
       "sourceName": "Google News • WeChat Mini-Game",
@@ -1212,7 +1209,31 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:7:Unprecedented growth in China's ",
+      "id": "wechat_china:6:What the West can learn from Chi",
+      "title": "What the West can learn from China's WeChat mini-games - Pocket Gamer.biz",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbW85WllQRTlsYkJnblpoZlpwd0dxRUV6TDZaQ2ROQ2NNdEQtZV9rREpNRG15MmJKa3BWVnBBSnl4UnQ0bVZHRWs5S3BkOXJ6WUZTaDNYZjhNNzNVQ3o4YUNOTGgxMDNEakpBOUhQeTNwNWVGTkE4S1kzN19aYWxsR2w3V2NQUklwZzkwYk9SNTBnOFdBbGlzWDZaZGlyOFBxUURTT2NOMk1qQQ?oc=5",
+      "sourceName": "Google News • WeChat Mini-Game",
+      "sourceType": "wechat_china",
+      "publishedAt": "2026-06-29",
+      "tags": [
+        "WeChat Mini-Game"
+      ],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "wechat_china:7:15M Copies Sold, 340K Concurrent",
+      "title": "15M Copies Sold, 340K Concurrent Players: Phenomenal Steam Ported Mini-Game Topped Popularity #1 Amid Dozens of Competing Titles - eu.36kr.com",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9jeFUxVE81U0JjWDZMNkZlak5ZT2ZzemdDdFB2d29KNmNkZ2RNSkZ3S1JFNUt6OER3ZmE3Q1NUZ09EM0paUWFSNGJ4V3N0cDFhTjNV?oc=5",
+      "sourceName": "Google News • WeChat Mini-Game",
+      "sourceType": "wechat_china",
+      "publishedAt": "2026-08-04",
+      "tags": [
+        "WeChat Mini-Game"
+      ],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "wechat_china:8:Unprecedented growth in China's ",
       "title": "Unprecedented growth in China's HTML5 games market: WeChat Mini Game revenue up 18% - PocketGamer.biz",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVkxVLWI1R3BXVjduaGxzTmNmdDNKX2NEOGRWNWEwQzlVYnYzbk9zV3RNaFZ3WVhScXVBbnlEU09JV1ByNUM1SkpOY1NNZFpYTXZhc2RNRVExTTZzMnhqQXJmbkpOT3ZOS0hZNE1lSzZLbnVpLVFZN3U4dmFUWEFBaXJaQ1U?oc=5",
       "sourceName": "Google News • WeChat Mini-Game",
@@ -1224,14 +1245,15 @@
       "matchedNicheIds": []
     },
     {
-      "id": "wechat_china:8:Tencent appears to copy Ketchapp",
-      "title": "Tencent appears to copy Ketchapp's Bottle Flip for new WeChat mini-game - PocketGamer.biz",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5RNVJrT3VrNmtfck1wS1VNdV9rUTJYZEx6ZWRhRUtTa0JvWTZFbXIwOUt1c3JiZ3FyWnVsSHVCUC0xZWFhTURQUklZamt3MEpjSy1KQjk0M2k0bzlMNXdvbm9LSWpvUmVOSlZhT3BCcUtjV1M4TUtocEc0dUkwdGM?oc=5",
+      "id": "wechat_china:9:Guangzhou-Developed Multi-Card M",
+      "title": "Guangzhou-Developed Multi-Card Mini-Games Hit Top 4 Rankings: Can AI-Driven Dark Style Revitalize Traditional Game Categories & Unlock New Growth Momentum? - 36Kr",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjaWJuaWNwSzF6eklna2ZIS0MzVXdCZmR2dGN4Q2FhNWNaMHppVkZxR1VWTDM0MTNIa2FOaDc5UkhnS1RzdGloenhaNF9XN0pDMi1J?oc=5",
       "sourceName": "Google News • WeChat Mini-Game",
       "sourceType": "wechat_china",
-      "publishedAt": "2018-01-10",
+      "publishedAt": "2026-09-15",
       "tags": [
-        "WeChat Mini-Game"
+        "WeChat Mini-Game",
+        "Card / Deckbuilder"
       ],
       "matchedNicheIds": []
     }
@@ -1250,8 +1272,8 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 4540048,
-        "comments": 2806
+        "views": 4762540,
+        "comments": 2885
       }
     },
     {
@@ -1267,42 +1289,8 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 4066080,
-        "comments": 9418
-      }
-    },
-    {
-      "id": "yt:JYc1uRVY8v0",
-      "title": "I&#39;m Back to FF",
-      "link": "https://www.youtube.com/watch?v=JYc1uRVY8v0",
-      "sourceName": "YouTube • Rai Star",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 3166011,
-        "comments": 52995
-      }
-    },
-    {
-      "id": "yt:uQH_6MrUK8g",
-      "title": "[HINDI] Google Play Arena | BGMI Finals - Day 3",
-      "link": "https://www.youtube.com/watch?v=uQH_6MrUK8g",
-      "sourceName": "YouTube • NODWIN Gaming",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-20",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 2457179,
-        "comments": 157
+        "views": 4398745,
+        "comments": 10046
       }
     },
     {
@@ -1320,8 +1308,25 @@
         "pet-life-sim"
       ],
       "engagement": {
-        "views": 2283213,
-        "comments": 466
+        "views": 3711827,
+        "comments": 715
+      }
+    },
+    {
+      "id": "yt:Oq3QmofLMKs",
+      "title": "sheru bhai ka aura 💀 #sheru #bhai #ai #video #and #freefire #viral #trending #shorts #subscribe",
+      "link": "https://www.youtube.com/watch?v=Oq3QmofLMKs",
+      "sourceName": "YouTube • AMIT GAMING YT",
+      "sourceType": "youtube_api",
+      "publishedAt": "2026-12-21",
+      "tags": [
+        "YouTube Viral",
+        "50K+ Views"
+      ],
+      "matchedNicheIds": [],
+      "engagement": {
+        "views": 3576544,
+        "comments": 56
       }
     },
     {
@@ -1337,25 +1342,25 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 2163434,
-        "comments": 16
+        "views": 2499022,
+        "comments": 19
       }
     },
     {
-      "id": "yt:hKYWCcmVt2U",
-      "title": "💙 #shorts #roblox #jogos #viral",
-      "link": "https://www.youtube.com/watch?v=hKYWCcmVt2U",
-      "sourceName": "YouTube • Atena",
+      "id": "yt:uQH_6MrUK8g",
+      "title": "[HINDI] Google Play Arena | BGMI Finals - Day 3",
+      "link": "https://www.youtube.com/watch?v=uQH_6MrUK8g",
+      "sourceName": "YouTube • NODWIN Gaming",
       "sourceType": "youtube_api",
-      "publishedAt": "2026-12-21",
+      "publishedAt": "2026-12-20",
       "tags": [
         "YouTube Viral",
         "50K+ Views"
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 2021553,
-        "comments": 256
+        "views": 2463182,
+        "comments": 159
       }
     },
     {
@@ -1371,8 +1376,42 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 1998306,
-        "comments": 120
+        "views": 2108917,
+        "comments": 127
+      }
+    },
+    {
+      "id": "yt:dDsvZI4CEt0",
+      "title": "vingança otáro 😎 #fyp #viral ib@howieazy #stumbleguys",
+      "link": "https://www.youtube.com/watch?v=dDsvZI4CEt0",
+      "sourceName": "YouTube • Gersønjr",
+      "sourceType": "youtube_api",
+      "publishedAt": "2026-12-21",
+      "tags": [
+        "YouTube Viral",
+        "50K+ Views"
+      ],
+      "matchedNicheIds": [],
+      "engagement": {
+        "views": 2102985,
+        "comments": 190
+      }
+    },
+    {
+      "id": "yt:hKYWCcmVt2U",
+      "title": "💙 #shorts #roblox #jogos #viral",
+      "link": "https://www.youtube.com/watch?v=hKYWCcmVt2U",
+      "sourceName": "YouTube • Atena",
+      "sourceType": "youtube_api",
+      "publishedAt": "2026-12-21",
+      "tags": [
+        "YouTube Viral",
+        "50K+ Views"
+      ],
+      "matchedNicheIds": [],
+      "engagement": {
+        "views": 2046386,
+        "comments": 256
       }
     },
     {
@@ -1388,85 +1427,66 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 1947954,
-        "comments": 1386
+        "views": 2043634,
+        "comments": 1424
       }
     },
     {
-      "id": "yt:OYwFcDKO28A",
-      "title": "GA KUAT! Game Block Puzzle Paling Seram!",
-      "link": "https://www.youtube.com/watch?v=OYwFcDKO28A",
-      "sourceName": "YouTube • Fanny Tjandra",
+      "id": "yt:esWVYPLSDXs",
+      "title": "SHERU BHAI KA BUNDLE FREE ME MIL GYA 😈 WAIT FOR END #freefire #shorts #trending",
+      "link": "https://www.youtube.com/watch?v=esWVYPLSDXs",
+      "sourceName": "YouTube • Black Flag Army",
       "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [
-        "block-blast"
-      ],
-      "engagement": {
-        "views": 1892217,
-        "comments": 1717
-      }
-    },
-    {
-      "id": "yt:NUgIeFIQmho",
-      "title": "sheru bhai ka power 💀 #sheru #bhai #ai #video #and #freefire #viral #trending #shorts #subscribe",
-      "link": "https://www.youtube.com/watch?v=NUgIeFIQmho",
-      "sourceName": "YouTube • AMIT GAMING YT",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-19",
+      "publishedAt": "2026-12-22",
       "tags": [
         "YouTube Viral",
         "50K+ Views"
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 1870117,
-        "comments": 89
+        "views": 1322142,
+        "comments": 403
       }
     },
     {
-      "id": "yt:szmxJuJj4t8",
-      "title": "THREW MY HEADPHONES playing this horror game 😭",
-      "link": "https://www.youtube.com/watch?v=szmxJuJj4t8",
-      "sourceName": "YouTube • MythPlays",
+      "id": "yt:EXe-VGr3pRc",
+      "title": "Raistar is Live | Comeback in Moba Legend",
+      "link": "https://www.youtube.com/watch?v=EXe-VGr3pRc",
+      "sourceName": "YouTube • Rai Star",
       "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-21",
       "tags": [
         "YouTube Viral",
         "50K+ Views"
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 1492330,
-        "comments": 2423
+        "views": 1192922,
+        "comments": 2335
       }
     },
     {
-      "id": "yt:kUBqcgw2a9Q",
-      "title": "Bimasakti he andar 😱 new event #shorts #freefire",
-      "link": "https://www.youtube.com/watch?v=kUBqcgw2a9Q",
-      "sourceName": "YouTube • Sk28 Gaming",
+      "id": "yt:_P7UTrC2jvE",
+      "title": "I PLAYED VIRAL SHERU BHAI GAME😱 New Sapua Update",
+      "link": "https://www.youtube.com/watch?v=_P7UTrC2jvE",
+      "sourceName": "YouTube • Target siblings Gamerz",
       "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-21",
       "tags": [
         "YouTube Viral",
         "50K+ Views"
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 1459406,
-        "comments": 88
+        "views": 1151322,
+        "comments": 2852
       }
     },
     {
-      "id": "yt:1cjj-ID3NvY",
-      "title": "Your Phone Is Now a Real-Life Gun! 😱 #Shorts",
-      "link": "https://www.youtube.com/watch?v=1cjj-ID3NvY",
-      "sourceName": "YouTube • Nurainshorts",
+      "id": "yt:9Xp8Ne8TM8I",
+      "title": "eFootball™ Championship 2027 | Borussia Dortmund Club Finals",
+      "link": "https://www.youtube.com/watch?v=9Xp8Ne8TM8I",
+      "sourceName": "YouTube • eFootball",
       "sourceType": "youtube_api",
       "publishedAt": "2026-12-19",
       "tags": [
@@ -1475,8 +1495,8 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 1080123,
-        "comments": 196
+        "views": 1137123,
+        "comments": 689
       }
     },
     {
@@ -1492,7 +1512,7 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 706339,
+        "views": 708159,
         "comments": 1
       }
     },
@@ -1509,7 +1529,7 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 386151,
+        "views": 387095,
         "comments": 1
       }
     },
@@ -1526,25 +1546,42 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 90399,
-        "comments": 142
+        "views": 97031,
+        "comments": 149
       }
     },
     {
-      "id": "yt:HjrPVzbZd_0",
-      "title": "4 absolute best mobile games on android and ios 🫡🔥📱best mobile games",
-      "link": "https://www.youtube.com/watch?v=HjrPVzbZd_0",
-      "sourceName": "YouTube • ULTRAGEARyt",
+      "id": "yt:jtI2w01U3jA",
+      "title": "How To Download Light Wars Ar New Game 😱",
+      "link": "https://www.youtube.com/watch?v=jtI2w01U3jA",
+      "sourceName": "YouTube • POONAM GAMING",
       "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-19",
       "tags": [
         "YouTube Viral",
         "50K+ Views"
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 64115,
-        "comments": 13
+        "views": 72562,
+        "comments": 16
+      }
+    },
+    {
+      "id": "yt:h5p0oy4tIR8",
+      "title": "Top 3 High Graphics Games For Android #shorts",
+      "link": "https://www.youtube.com/watch?v=h5p0oy4tIR8",
+      "sourceName": "YouTube • Orevo shorts",
+      "sourceType": "youtube_api",
+      "publishedAt": "2026-12-20",
+      "tags": [
+        "YouTube Viral",
+        "50K+ Views"
+      ],
+      "matchedNicheIds": [],
+      "engagement": {
+        "views": 64010,
+        "comments": 14
       }
     },
     {
@@ -1560,42 +1597,8 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 56005,
-        "comments": 60
-      }
-    },
-    {
-      "id": "yt:0W-ycFa8t6Q",
-      "title": "15 Best NEW Games for Android/iOS December 2026 | Offline/Online",
-      "link": "https://www.youtube.com/watch?v=0W-ycFa8t6Q",
-      "sourceName": "YouTube • Tekkan",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 54237,
-        "comments": 50
-      }
-    },
-    {
-      "id": "yt:hrUYTKnTJv0",
-      "title": "Global Flight Simulator for iOS and Android",
-      "link": "https://www.youtube.com/watch?v=hrUYTKnTJv0",
-      "sourceName": "YouTube • FlyByLiveries",
-      "sourceType": "youtube_api",
-      "publishedAt": "2026-12-18",
-      "tags": [
-        "YouTube Viral",
-        "50K+ Views"
-      ],
-      "matchedNicheIds": [],
-      "engagement": {
-        "views": 51347,
-        "comments": 147
+        "views": 60067,
+        "comments": 65
       }
     },
     {
@@ -1610,86 +1613,147 @@
       ],
       "matchedNicheIds": [],
       "engagement": {
-        "views": 40246,
+        "views": 41560,
         "comments": 18
       }
     },
     {
-      "id": "steam:5763220",
-      "title": "Just Fuck My Shit Up",
-      "link": "https://store.steampowered.com/app/5763220",
+      "id": "yt:7FKj8S_boR4",
+      "title": "The Worst Selfie EVER! 🤳💩 - Hole.io Gameplay (iOS, Android)",
+      "link": "https://www.youtube.com/watch?v=7FKj8S_boR4",
+      "sourceName": "YouTube • Hyper Gameplay",
+      "sourceType": "youtube_api",
+      "publishedAt": "2026-12-19",
+      "tags": [
+        "YouTube Viral"
+      ],
+      "matchedNicheIds": [
+        "hyper-runner-io"
+      ],
+      "engagement": {
+        "views": 33836,
+        "comments": 3
+      }
+    },
+    {
+      "id": "steam:3686020",
+      "title": "Cozy Trails",
+      "link": "https://store.steampowered.com/app/3686020",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
-        "$8.79",
+        "$7.99",
+        "-20%"
+      ],
+      "matchedNicheIds": [
+        "cozy-asmr-decor"
+      ]
+    },
+    {
+      "id": "steam:5428300",
+      "title": "MOI",
+      "link": "https://store.steampowered.com/app/5428300",
+      "sourceName": "Steam • New & Trending",
+      "sourceType": "steam_indie",
+      "publishedAt": "2026-12-26",
+      "tags": [
+        "Steam New & Trending",
+        "$2.39",
         "-20%"
       ],
       "matchedNicheIds": []
     },
     {
-      "id": "steam:5617150",
-      "title": "Shardfall",
-      "link": "https://store.steampowered.com/app/5617150",
+      "id": "steam:5043970",
+      "title": "Splitbeat",
+      "link": "https://store.steampowered.com/app/5043970",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
-        "$15.99",
+        "$3.99",
         "-20%"
       ],
       "matchedNicheIds": []
     },
     {
-      "id": "steam:3660780",
-      "title": "Running Goo",
-      "link": "https://store.steampowered.com/app/3660780",
+      "id": "steam:5786040",
+      "title": "Pencilman Legend",
+      "link": "https://store.steampowered.com/app/5786040",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
-        "$1.99"
+        "$0.99"
       ],
       "matchedNicheIds": []
     },
     {
-      "id": "steam:4754730",
-      "title": "Cypris",
-      "link": "https://store.steampowered.com/app/4754730",
+      "id": "steam:5519820",
+      "title": "BUBBA PEG SURVIVORS",
+      "link": "https://store.steampowered.com/app/5519820",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
-        "$10.61",
+        "$2.39",
+        "-20%"
+      ],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "steam:4908860",
+      "title": "Kanade Escape",
+      "link": "https://store.steampowered.com/app/4908860",
+      "sourceName": "Steam • New & Trending",
+      "sourceType": "steam_indie",
+      "publishedAt": "2026-12-26",
+      "tags": [
+        "Steam New & Trending",
+        "$12.99"
+      ],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "steam:5443930",
+      "title": "Idle Dojo",
+      "link": "https://store.steampowered.com/app/5443930",
+      "sourceName": "Steam • New & Trending",
+      "sourceType": "steam_indie",
+      "publishedAt": "2026-12-26",
+      "tags": [
+        "Steam New & Trending",
+        "$6.79",
         "-15%"
       ],
       "matchedNicheIds": []
     },
     {
-      "id": "steam:4945920",
-      "title": "VIZZA",
-      "link": "https://store.steampowered.com/app/4945920",
+      "id": "steam:4598920",
+      "title": "The Pyroxene Ages",
+      "link": "https://store.steampowered.com/app/4598920",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
-        "$8.99",
-        "-10%"
+        "$5.94",
+        "-15%"
       ],
       "matchedNicheIds": []
     },
     {
-      "id": "steam:5409760",
-      "title": "Futa World: Flesh Farm of Futanari Dairy Cows",
-      "link": "https://store.steampowered.com/app/5409760",
+      "id": "steam:5633730",
+      "title": "Montamon",
+      "link": "https://store.steampowered.com/app/5633730",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
         "$0.59",
@@ -1698,84 +1762,43 @@
       "matchedNicheIds": []
     },
     {
-      "id": "steam:4172060",
-      "title": "DRAMAtical Murder re:code NITRO ARCHIVE",
-      "link": "https://store.steampowered.com/app/4172060",
+      "id": "steam:3625250",
+      "title": "Square Off",
+      "link": "https://store.steampowered.com/app/3625250",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
-        "$20.99",
+        "$5.59",
         "-30%"
       ],
       "matchedNicheIds": []
     },
     {
-      "id": "steam:5608930",
-      "title": "Alchemage Re",
-      "link": "https://store.steampowered.com/app/5608930",
+      "id": "steam:5772990",
+      "title": "Salty Pop!",
+      "link": "https://store.steampowered.com/app/5772990",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
-        "$7.19",
-        "-20%"
+        "$1.00"
       ],
       "matchedNicheIds": []
     },
     {
-      "id": "steam:5219030",
-      "title": "YumeGirl",
-      "link": "https://store.steampowered.com/app/5219030",
+      "id": "steam:5188910",
+      "title": "Mokkoji",
+      "link": "https://store.steampowered.com/app/5188910",
       "sourceName": "Steam • New & Trending",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam New & Trending",
-        "$0.99",
-        "-50%"
-      ],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "steam:4621840",
-      "title": "The Fun-gi Haven",
-      "link": "https://store.steampowered.com/app/4621840",
-      "sourceName": "Steam • New & Trending",
-      "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
-      "tags": [
-        "Steam New & Trending",
-        "$5.99"
-      ],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "steam:5039610",
-      "title": "Paper Bride 8 Tree of Myriadborn",
-      "link": "https://store.steampowered.com/app/5039610",
-      "sourceName": "Steam • New & Trending",
-      "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
-      "tags": [
-        "Steam New & Trending",
-        "$8.99",
+        "$4.49",
         "-10%"
-      ],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "steam:5663770",
-      "title": "Gorilla vs 100 Humans",
-      "link": "https://store.steampowered.com/app/5663770",
-      "sourceName": "Steam • New & Trending",
-      "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
-      "tags": [
-        "Steam New & Trending",
-        "$1.99"
       ],
       "matchedNicheIds": []
     },
@@ -1785,7 +1808,7 @@
       "link": "https://store.steampowered.com/app/4165910",
       "sourceName": "Steam • Top Sellers",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam Top Sellers",
         "$1049.00"
@@ -1798,7 +1821,7 @@
       "link": "https://store.steampowered.com/app/1675200",
       "sourceName": "Steam • Top Sellers",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam Top Sellers",
         "$399.00"
@@ -1811,7 +1834,7 @@
       "link": "https://store.steampowered.com/app/2406770",
       "sourceName": "Steam • Top Sellers",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam Top Sellers",
         "$24.99",
@@ -1825,7 +1848,7 @@
       "link": "https://store.steampowered.com/app/4435490",
       "sourceName": "Steam • Top Sellers",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam Top Sellers",
         "$48.99",
@@ -1839,24 +1862,11 @@
       "link": "https://store.steampowered.com/app/1086940",
       "sourceName": "Steam • Top Sellers",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam Top Sellers",
         "$38.99",
         "-35%"
-      ],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "steam:2272360",
-      "title": "Warhammer 40,000: Dawn of War IV",
-      "link": "https://store.steampowered.com/app/2272360",
-      "sourceName": "Steam • Top Sellers",
-      "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
-      "tags": [
-        "Steam Top Sellers",
-        "$59.99"
       ],
       "matchedNicheIds": []
     },
@@ -1866,7 +1876,7 @@
       "link": "https://store.steampowered.com/app/1245620",
       "sourceName": "Steam • Top Sellers",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam Top Sellers",
         "$38.99",
@@ -1875,23 +1885,44 @@
       "matchedNicheIds": []
     },
     {
-      "id": "steam:2868840",
-      "title": "Slay the Spire 2",
-      "link": "https://store.steampowered.com/app/2868840",
+      "id": "steam:1091500",
+      "title": "Cyberpunk 2077",
+      "link": "https://store.steampowered.com/app/1091500",
       "sourceName": "Steam • Top Sellers",
       "sourceType": "steam_indie",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [
         "Steam Top Sellers",
-        "$19.99",
-        "-20%"
+        "$17.99",
+        "-70%"
       ],
-      "matchedNicheIds": [
-        "card-roguelike"
-      ]
+      "matchedNicheIds": []
     },
     {
-      "id": "social_viral:0:The top grossing mobile games of",
+      "id": "steam:2272360",
+      "title": "Warhammer 40,000: Dawn of War IV",
+      "link": "https://store.steampowered.com/app/2272360",
+      "sourceName": "Steam • Top Sellers",
+      "sourceType": "steam_indie",
+      "publishedAt": "2026-12-26",
+      "tags": [
+        "Steam Top Sellers",
+        "$59.99"
+      ],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:0:Singular: Trends in Mobile Game ",
+      "title": "Singular: Trends in Mobile Game Marketing in Q3'26 | GameDev Reports is powered by Mellow - Substack",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOX2RydktCWWJNTTlWN2ZzQmJGQXBsWjkyX2RGbzQxeEZfNUpwVU53S24tNl9BRktwYnJTcGZOTDV4dW9YWHVhX1RYZTBtNlRPREExLUVsSThodGJyT0kxY1R1dzMzQXk5Wkh4S1MzUFRGRzFuaHJfMWdwbzhpb3QyZUJnal9wems5S3c?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-12-25",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:1:The top grossing mobile games of",
       "title": "The top grossing mobile games of 2026 - Pocket Gamer.biz",
       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5SOE1TcGlOVE5nLUQ4YUhpNWtKWDdMaEhDQl9qNXZLNlhKZlU1aEoyMkR6Mm1PUWh4Sm5xMC1tTmh2bzdTdFdyZkdpb2NQWU1PUDRMMWlnQ1VhU2U0Vjd4T2tPM3o4TEkxQUJ0UFJHWTdoMV9X?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
@@ -1901,27 +1932,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:1:Decoding the Success of New Mobi",
-      "title": "Decoding the Success of New Mobile Game Debuts in 2026 - Sensor Tower",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBEVUxvOFc1SUZ1bGhWRUw5cGNicEltcURYQXdIaEliam84VEdmOThkM1MtSm9pZElvTjFoVUFWY3NLNjlBdWwtQVQ1TkZuWWR4NmJHeHFuaG5PNjJDSXRwYU5scDdaV0RlZEZyZnI5eWk4ZDg?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-12-20",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:2:The mobile game Destiny Rising i",
-      "title": "The mobile game Destiny Rising is shutting down. - virus.hr",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTjhTdVBFODhqaEFqb2NjekpOU3pzVzZ6bEd3cHBJUW1lcHM1RW9LSHlXVnpRc3FPVU5SQXdGVEtDNzcwNXBobjd0M19NQ3hiSldXd0lLX21Gb3V0RHQwQ1g4T1JBcXUweGFmRGhJX1RUdkRjeEs3VVY3cVZxRVVUZlJLYw?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-12-21",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:3:The Best Android Games for 2026:",
+      "id": "social_viral:2:The Best Android Games for 2026:",
       "title": "The Best Android Games for 2026: Your Next Mobile Gaming Addiction Starts Here - PCMag",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ibWs0TERRSzk5NE1mZWp0N19BSGtnak85WU53OFVnbjVxUlJob0pxd2g0SldseTRZUDVGb0lFc0Joc2liWG9VV0IzT3B6c3RuM1JCSFFFNWFrX3FfQWV3?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
@@ -1931,17 +1942,7 @@
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:4:This popular mobile game wants p",
-      "title": "This popular mobile game wants players to help recover lost Revolutionary War treasures - CNN",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQenNwN29LZGVhZnVPeHloY3JHeEd0enhvUlctcWpjOG1Gb0U0UEVqaUFGWk1uTWR1S1E5LTNzM3VhRm12QTlYM0dpQW1iYjd5YzFaRzNRcnk1U2Z3dWdwb1BOaHFyQTFmLVE0NXp4OXZsZ0JFUXM4RUFqdTU4NkdTbWxtbWJKdw?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-07-08",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:5:Demon Slayer Gets 3D Action Mobi",
+      "id": "social_viral:3:Demon Slayer Gets 3D Action Mobi",
       "title": "Demon Slayer Gets 3D Action Mobile Game in Spring 2027 - Anime Trending",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSWxfbk9mV3ZTU3JVRjlpcVl1V3VBZTNuMmhWNHB6S09BdUZ1cmNQcndjbnI4T1BfNjNaX3BWMDJqb2w1YTRIcWlHbVhmdDZuNEdDZXZEcUUxbVJtSlUtd2J6ZlcyUkxYQ09mR1lOTEtzYTE5VF90Uk9Icko0cXNNR0V6R1MyWXo2UW5hMS1GT3lpbURuOXNuSS1vUXBRdnJiUnc?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
@@ -1951,22 +1952,42 @@
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:6:Singular: Trends in Mobile Game ",
-      "title": "Singular: Trends in Mobile Game Marketing in Q2'26 - powered by Mellow - Substack",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNQXBJV0FVRFZqUlBxUFJQcFQzcF91ZDB3Q2JESFRSc0VqZllZSG1BVDBOakNxb2xlRVpPWmxYV3h3Qndvc1dRODdUSl9IaFV6ZGdZMGhpYmhYdm5xaGdISTg1WFdOWWt4RkRZeHZPYXhTeURQUEVLNmhRYnF3ellRVHowTWJOU1I0Qmc?oc=5",
+      "id": "social_viral:4:Decoding the Success of New Mobi",
+      "title": "Decoding the Success of New Mobile Game Debuts in 2026 - Sensor Tower",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVE1nLTN6QUduaFVFbjBvVXdiVkF5QnZoUnl1aHJGbXkyeFFqMlpOaGk1VjFSWlh4UEEyQjZHeFRQSjlmQ0JiR2wtMV9FZ2pHMHR3TlE2Sjk1SUE4VzZZN09fV3J3d0ZZRmV1YWlMMDNOYlBJNm02NFRzaVNCQmF4WjlMMm4wRTFqeE5n?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
-      "publishedAt": "2026-10-05",
+      "publishedAt": "2026-12-15",
       "tags": [],
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:7:Only 15% of mobile game whales s",
+      "id": "social_viral:5:This popular mobile game wants p",
+      "title": "This popular mobile game wants players to help recover lost Revolutionary War treasures - CNN",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQenNwN29LZGVhZnVPeHloY3JHeEd0enhvUlctcWpjOG1Gb0U0UEVqaUFGWk1uTWR1S1E5LTNzM3VhRm12QTlYM0dpQW1iYjd5YzFaRzNRcnk1U2Z3dWdwb1BOaHFyQTFmLVE0NXp4OXZsZ0JFUXM4RUFqdTU4NkdTbWxtbWJKdw?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-07-08",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:6:Only 15% of mobile game whales s",
       "title": "Only 15% of mobile game whales show up at launch - Business of Apps",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRjRzLUVaeWh5NlJ4d0pEU1U3X0pBNXVfakpIUHhteDhkM21Rbmp0SS1zWmJXUEpKaXhmMkFPTF8zWFZGc1pMLWVDMzVOWkN3RldCYXpzSHJleWwyNi1ZdmR6S3BHTVdFSlZ1OFNoZ05nd0h6MFFiWkF6Z1BIMEdxcnF6Q3V6UVl3UVBHME9n?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
       "publishedAt": "2026-11-26",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:7:Mobile Game Revenue Hits $6.57B ",
+      "title": "Mobile Game Revenue Hits $6.57B in August 2026 - shattered.io",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBtMUxfaUxpTlU4TndzX3hqeHNtdjRBMm9TZ2lVdFE0S2U4RkZGdVBsRDNVRlNDdnJFNmI4MGNUZHFvRXhhZGdHN2JHU2dqa1hudlhlR0xUbmZzeG9xaVZYUVk2aVFRWi0tZ0NDV2llZm1BUXJteDlPRk5R?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-09-27",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -1985,12 +2006,12 @@
       ]
     },
     {
-      "id": "social_viral:9:Most Played Video Games Right No",
-      "title": "Most Played Video Games Right Now in 2026 [New Data] - DemandSage",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01Y3A2OENwOVRCZ1Y3MmVDdVloMWF5OU93WWpDV05lUHozZkxORTdmWEoyVWxsYjgxZkY3VzNGb2d5SFpUbjh6bkdlRnVXRkxyQ3k0N1c1RGhvZl9XaGI4NkNVZ1U3UQ?oc=5",
+      "id": "social_viral:9:Microdramas Bid For Big Bucks; T",
+      "title": "Microdramas Bid For Big Bucks; The Truth Behind Mobile Game Ad Algorithms - AdExchanger",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE95MEhNdmdQWWIybUZ3WHBucGxJaDJ1T0IyRDd2S1o3ZmpkYlFtYVg5V1pWZmNCaVRaTlNaSnYzWXJNdEZOVG5rU0tIRnlaaFYtU2JDVUVHTFdyMXlvTDJHZmNEY080a1BFdUp1TnZibGRQRTQ?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
-      "publishedAt": "2026-11-21",
+      "publishedAt": "2026-10-15",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -2011,22 +2032,22 @@
       ]
     },
     {
-      "id": "social_viral:11:AI, Creative Velocity, and Playe",
+      "id": "social_viral:11:U.S. loses grip on $121 billion ",
+      "title": "U.S. loses grip on $121 billion mobile gaming sector to China - The Japan Times",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOeVJYdXlTcTdTZWtjbVc1S0JfUFl6bzdObEdHZkhzakFFaFZEXy10V192cWR1NHk5eHYxUWtQXzEwZV80WUg2MGNEaDM4Q1NlY2JXWGNuYndTUWVxQTRoZTdLRnZTOVRUenMyNGpfcDJ5WjkzeDkzVzJ4dk5mZlZMQ2JKSQ?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-11-11",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:12:AI, Creative Velocity, and Playe",
       "title": "AI, Creative Velocity, and Player Intelligence Are Reshaping Mobile Game Marketing - Game World Observer",
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMk1Fd1oyc2d0eXphNzU1VjhoZ3FxTEZnNnozRUxfcXpXY1BXeFJidXBPTW1GbnMtZEFpdjgyQ2RqVnJKSDM0UXZMTGtzNkgzSkFpZ0FMdWdJLVluUDNIWmtZRkdVcWVkMDkxWFhDNmhOak01cEY5ejBQVkFXVXFjallRd2ZnVXRVNGlvT1VMclJldlMzT2hmbWVidjFWOHJweW5TenRJeS01ZnFqTGlrM3ozT1Q2T1BaS1pNaDRn?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
       "publishedAt": "2026-09-18",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:12:Mobile Game Revenue Hits $6.57B ",
-      "title": "Mobile Game Revenue Hits $6.57B in August 2026 - shattered.io",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBtMUxfaUxpTlU4TndzX3hqeHNtdjRBMm9TZ2lVdFE0S2U4RkZGdVBsRDNVRlNDdnJFNmI4MGNUZHFvRXhhZGdHN2JHU2dqa1hudlhlR0xUbmZzeG9xaVZYUVk2aVFRWi0tZ0NDV2llZm1BUXJteDlPRk5R?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-09-27",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -2041,18 +2062,8 @@
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:14:Mobile Gaming in 2026: Key Trend",
-      "title": "Mobile Gaming in 2026: Key Trends - Yahoo Tech",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTEpnOVhQb0dGcmtJVlVta3JfWWFmZjM5anluRl9UN3VxeGdTM0JaR0thTkIwN2JUTDEwMFA0SEhENVZUc2llQXdNckZUZWJoNkJPWTdQakNCVVRDa0U5TGxIalh0R1R1NEY2OUNQazc0QzJZdGFnSVZpcVVwUGpvN0xuZGowYWZvZWI4?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-09-16",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:15:Mobile Mavens' biggest games ind",
-      "title": "Mobile Mavens' biggest games industry trends of 2026 | Part 2 - PocketGamer.biz",
+      "id": "social_viral:14:Mobile Mavens' biggest games ind",
+      "title": "Mobile Mavens' biggest games industry trends of 2026 | Part 2 - Pocket Gamer.biz",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdV9QQzdHems5YVZUbXdERmlwdENkdEtmVmZTUkxIdWpvNU8tT21fWS1NWjd6RmRHRjZheUc1NndxZVhXSWdOOVg2NkxnQ0dNbVRFZVhuOG85V1lxNFhvcmxsZzJWNzMyampmcDg0OUw2bTljYV9lUFlIVTNOYXJlWElDeXgxMmxmNkdvTXIxSmE?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
@@ -2061,22 +2072,32 @@
       "matchedNicheIds": []
     },
     {
-      "id": "social_viral:16:What China’s mini game market re",
+      "id": "social_viral:15:Singular: Trends in Mobile Game ",
+      "title": "Singular: Trends in Mobile Game Marketing in Q2'26 - powered by Mellow - Substack",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNQXBJV0FVRFZqUlBxUFJQcFQzcF91ZDB3Q2JESFRSc0VqZllZSG1BVDBOakNxb2xlRVpPWmxYV3h3Qndvc1dRODdUSl9IaFV6ZGdZMGhpYmhYdm5xaGdISTg1WFdOWWt4RkRZeHZPYXhTeURQUEVLNmhRYnF3ellRVHowTWJOU1I0Qmc?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-10-05",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:16:The Best iPhone Games for 2026 -",
+      "title": "The Best iPhone Games for 2026 - PCMag",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBGV0hOc0F4TGxfRmhBb2FrNk1vaW5lbXNTeHdVbXFYcllWMEdNTXhMcmJwNktRNlBZZTByMXkwbWF4S0JmYk5zN1ljREVhcFluang3RndaZlk?oc=5",
+      "sourceName": "Google News • Viral/TikTok Mobile",
+      "sourceType": "social_viral",
+      "publishedAt": "2026-06-26",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "social_viral:17:What China’s mini game market re",
       "title": "What China’s mini game market reveals about the next phase of mobile game growth - Business of Apps",
       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeWlFTzFScUU0eTB5VkFlZ0o4TEJ0eVE1ZkZNSmV1TFdDVDRQb1Q4dno5UGdBTjV3SlFTbEdjd3VRU3BwUVd0OFJLWUdpSURkblhfaW52NXBZem9EWGY3cmtRdXhJd3o1eGgzWVJFR09VYkpUUVhoemg0b3dRUU9fNXl2M1JsZl92VnhOT3hKLUUxSVJkYjRmdDQydFg5ekJWVVV6ZVd2aDV5YlBmal93Rnh3ZGt6NEZvV0QwdQ?oc=5",
       "sourceName": "Google News • Viral/TikTok Mobile",
       "sourceType": "social_viral",
       "publishedAt": "2026-06-08",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "social_viral:17:Mobile Mavens' biggest games ind",
-      "title": "Mobile Mavens' biggest games industry trends of 2026 | Part 1 - PocketGamer.biz",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMUpWRVNkODBBaUUtSVgxUUZEUlhLZUtTZU50YUlNMmZydWhvZUxrdDFJamRvV3huUlltNnExdG1ZSVMxakJUYXJaUU9xak92SFdxamVHb3V4MlRBRmFGU05INWV2aVl1RE51NFE4QlBMdl9WZnpMdU0xYkxWQ0RKb2FpWXVjWDNHUW9YSDZqb1M?oc=5",
-      "sourceName": "Google News • Viral/TikTok Mobile",
-      "sourceType": "social_viral",
-      "publishedAt": "2026-12-16",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -2353,22 +2374,22 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:1:Hamburger Hill [20% Off] [$3.99]",
-      "title": "Hamburger Hill [20% Off] [$3.99] [Shooter] [Windows] [macOS] [Linux]",
-      "link": "https://weswaregames.itch.io/hamburger-hill",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2026-10-22",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:2:Empty Box:空盒子 [$2.99] [Visual No",
+      "id": "indie_radar:1:Empty Box:空盒子 [$2.99] [Visual No",
       "title": "Empty Box:空盒子 [$2.99] [Visual Novel] [Windows] [macOS]",
       "link": "https://mimu2026.itch.io/empty-box",
       "sourceName": "itch.io Top Indie",
       "sourceType": "indie_radar",
       "publishedAt": "2026-05-22",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "indie_radar:2:Hamburger Hill [20% Off] [$3.99]",
+      "title": "Hamburger Hill [20% Off] [$3.99] [Shooter] [Windows] [macOS] [Linux]",
+      "link": "https://weswaregames.itch.io/hamburger-hill",
+      "sourceName": "itch.io Top Indie",
+      "sourceType": "indie_radar",
+      "publishedAt": "2026-10-22",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -2393,7 +2414,17 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:5:PilotError26 [EarlyAccess] [25% ",
+      "id": "indie_radar:5:Insomnia: A Christmas Special [2",
+      "title": "Insomnia: A Christmas Special [20% Off] [$1.99] [Visual Novel] [Windows] [macOS] [Android]",
+      "link": "https://mcryxstudios.itch.io/insomnia-christmas",
+      "sourceName": "itch.io Top Indie",
+      "sourceType": "indie_radar",
+      "publishedAt": "2026-12-24",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "indie_radar:6:PilotError26 [EarlyAccess] [25% ",
       "title": "PilotError26 [EarlyAccess] [25% Off] [$2.99] [Simulation] [Windows]",
       "link": "https://net-official.itch.io/pe26",
       "sourceName": "itch.io Top Indie",
@@ -2403,22 +2434,12 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:6:WelcomeHome: Once Upon a Time [$",
-      "title": "WelcomeHome: Once Upon a Time [$1.00] [Visual Novel] [Windows] [macOS] [Android]",
-      "link": "https://chang24.itch.io/welcomehome-once-upon-a-time",
+      "id": "indie_radar:7:Hard Landing [$4.99] [Simulation",
+      "title": "Hard Landing [$4.99] [Simulation] [Windows]",
+      "link": "https://hyper183.itch.io/hard-landing",
       "sourceName": "itch.io Top Indie",
       "sourceType": "indie_radar",
-      "publishedAt": "2026-11-27",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "indie_radar:7:CafeDrop - Full game [$10.00] [V",
-      "title": "CafeDrop - Full game [$10.00] [Visual Novel] [Windows] [macOS] [Linux] [Android]",
-      "link": "https://pushtdarlingx.itch.io/cafedrop",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2026-12-12",
+      "publishedAt": "2026-12-20",
       "tags": [],
       "matchedNicheIds": []
     },
@@ -2433,27 +2454,37 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:9:Hard Landing [$4.99] [Simulation",
-      "title": "Hard Landing [$4.99] [Simulation] [Windows]",
-      "link": "https://hyper183.itch.io/hard-landing",
+      "id": "indie_radar:9:CafeDrop - Full game [$10.00] [V",
+      "title": "CafeDrop - Full game [$10.00] [Visual Novel] [Windows] [macOS] [Linux] [Android]",
+      "link": "https://pushtdarlingx.itch.io/cafedrop",
       "sourceName": "itch.io Top Indie",
       "sourceType": "indie_radar",
-      "publishedAt": "2026-12-20",
+      "publishedAt": "2026-12-12",
       "tags": [],
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:10:What&#039;s In The Present? [$27",
-      "title": "What&#039;s In The Present? [$27.00] [Simulation]",
-      "link": "https://giftgoblingames.itch.io/whats-in-the-present",
+      "id": "indie_radar:10:WelcomeHome: Once Upon a Time [$",
+      "title": "WelcomeHome: Once Upon a Time [$1.00] [Visual Novel] [Windows] [macOS] [Android]",
+      "link": "https://chang24.itch.io/welcomehome-once-upon-a-time",
       "sourceName": "itch.io Top Indie",
       "sourceType": "indie_radar",
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-11-27",
       "tags": [],
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:11:Brazilian Car Dealer Simulator [",
+      "id": "indie_radar:11:WrestleFest Plus [Free] [Fightin",
+      "title": "WrestleFest Plus [Free] [Fighting] [Windows] [Android]",
+      "link": "https://heybotgaming.itch.io/wrestlefest-plus",
+      "sourceName": "itch.io Top Indie",
+      "sourceType": "indie_radar",
+      "publishedAt": "2026-12-12",
+      "tags": [],
+      "matchedNicheIds": []
+    },
+    {
+      "id": "indie_radar:12:Brazilian Car Dealer Simulator [",
       "title": "Brazilian Car Dealer Simulator [$7.00] [Simulation] [Windows]",
       "link": "https://maxtoste.itch.io/brazilian-car-dealer-simulator",
       "sourceName": "itch.io Top Indie",
@@ -2465,32 +2496,22 @@
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:12:The Amazing Digital Circus: Trib",
-      "title": "The Amazing Digital Circus: Tribute Game [Free] [Platformer] [Windows]",
-      "link": "https://otherplanetgames.itch.io/tadc-tribute-game",
+      "id": "indie_radar:13:All Papers Must DIE! [$1.50] [Ac",
+      "title": "All Papers Must DIE! [$1.50] [Action] [Android]",
+      "link": "https://keip-juicey.itch.io/all-papers-must-die",
       "sourceName": "itch.io Top Indie",
       "sourceType": "indie_radar",
-      "publishedAt": "2026-12-02",
+      "publishedAt": "2026-12-19",
       "tags": [],
       "matchedNicheIds": []
     },
     {
-      "id": "indie_radar:13:WrestleFest Plus [Free] [Fightin",
-      "title": "WrestleFest Plus [Free] [Fighting] [Windows] [Android]",
-      "link": "https://heybotgaming.itch.io/wrestlefest-plus",
-      "sourceName": "itch.io Top Indie",
-      "sourceType": "indie_radar",
-      "publishedAt": "2026-12-12",
-      "tags": [],
-      "matchedNicheIds": []
-    },
-    {
-      "id": "google_trends:2:nintendo",
-      "title": "nintendo",
+      "id": "google_trends:5:warriors game today",
+      "title": "warriors game today",
       "link": "https://trends.google.com/trending/rss?geo=US",
       "sourceName": "Google Trends (US)",
       "sourceType": "google_trends",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "tags": [],
       "matchedNicheIds": []
     }

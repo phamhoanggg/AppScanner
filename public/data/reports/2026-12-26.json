@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T07:09:13.538Z",
+  "countries": [
+    "us",
+    "vn",
+    "ca",
+    "ph"
+  ],
+  "kpis": {
+    "totalGamesTracked": 5796,
+    "newReleases30d": 264,
+    "androidGames": 3108,
+    "iosGames": 2688,
+    "totalEstDailyDownloads": 373274088,
+    "totalEstDailyRevenue": 112484947,
+    "blueOceanNicheCount": 2
+  },
+  "topNewBreakouts": [
+    "android:vn:com.CircleGames.TidyRoom",
+    "android:ph:com.CircleGames.TidyRoom",
+    "android:us:com.CircleGames.TidyRoom",
+    "android:ca:com.CircleGames.TidyRoom",
+    "android:ca:net.apex_designs.pb3",
+    "android:us:net.apex_designs.pb3",
+    "android:ph:net.apex_designs.pb3",
+    "ios:us:6831317859"
+  ],
+  "topMomentumMovers": [
+    "android:ca:com.tocaboca.tocalifeworld",
+    "ios:vn:6810107259",
+    "ios:vn:6788307486",
+    "ios:us:6831317859",
+    "ios:vn:6828739746",
+    "android:us:com.CircleGames.TidyRoom",
+    "android:ca:com.epicgames.fortnite",
+    "android:vn:com.warline.gp.vn"
+  ],
+  "topGrossingLeaders": [
+    "android:us:com.scopely.monopolygo",
+    "ios:us:431946152",
+    "android:vn:com.moonactive.coinmaster",
+    "ios:vn:6798147110",
+    "android:ca:com.roblox.client",
+    "ios:ca:431946152",
+    "android:ph:com.roblox.client",
+    "ios:ph:431946152"
+  ],
+  "spotlightNicheIds": [
+    "survivor-bullet-heaven",
+    "cozy-asmr-decor",
+    "bus-traffic-jam",
+    "hybrid-rpg-idle",
+    "card-roguelike"
+  ],
+  "aiInsight": {
+    "provider": "rule_based",
+    "generatedAt": "2026-12-26T07:09:13.538Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-26 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~6958 rating/ngày (~168,296 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Survivor / Bullet Heaven\" đang dẫn đầu bảng Opportunity Score (66/100) với mức cạnh tranh 52/100 và tỉ lệ game mới lọt top đạt 11%.",
+    "trendingHighlights": [
+      "Toca Boca World (Educational • ANDROID): tăng +42 bậc Top Free, ước tính ~21,599 tải/ngày & ~$1,824/ngày.",
+      "Duck Survival:Đại Chiến Zombie (Role-Playing • IOS): tăng +1 bậc Top Free, ước tính ~10,017 tải/ngày & ~$5,121/ngày.",
+      "Free Fire VN (Action • IOS): Momentum 91/100, ước tính ~18,942 tải/ngày & ~$5,543/ngày."
+    ],
+    "nicheOpportunities": [
+      {
+        "nicheName": "Survivor / Bullet Heaven",
+        "whyNow": "Opportunity 66/100 (Demand 87, Competition 52). 67% là studio vừa/nhỏ và 11% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 3.66★ (Quality Gap 81/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Survivor / Bullet Heaven\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 3.66★ hiện tại."
+      },
+      {
+        "nicheName": "Cozy / ASMR / Organizing",
+        "whyNow": "Opportunity 56/100 (Demand 90, Competition 65). 95% là studio vừa/nhỏ và 38% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.49★ (Quality Gap 19/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Cozy / ASMR / Organizing\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.49★ hiện tại."
+      },
+      {
+        "nicheName": "Bus / Traffic Jam Escape",
+        "whyNow": "Opportunity 52/100 (Demand 87, Competition 63). 89% là studio vừa/nhỏ và 29% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.61★ (Quality Gap 10/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.61★ hiện tại."
+      }
+    ],
+    "watchouts": [
+      "Các ngách Red Ocean có tỉ lệ Big Publisher > 50% đòi hỏi ngân sách UA rất lớn — nên tránh đối đầu trực diện nếu làm team indie/nhỏ.",
+      "Chỉ số lượt tải & doanh thu được ước tính từ bảng xếp hạng và tốc độ rating, nên kết hợp theo dõi liên tục 5–7 ngày trước khi chốt ý tưởng sản phẩm."
+    ]
+  }
+}
