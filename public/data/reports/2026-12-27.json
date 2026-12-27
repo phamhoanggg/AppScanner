@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T07:05:08.851Z",
+  "countries": [
+    "us",
+    "vn",
+    "ca",
+    "ph"
+  ],
+  "kpis": {
+    "totalGamesTracked": 5827,
+    "newReleases30d": 270,
+    "androidGames": 3137,
+    "iosGames": 2690,
+    "totalEstDailyDownloads": 115544697,
+    "totalEstDailyRevenue": 28665243,
+    "blueOceanNicheCount": 3
+  },
+  "topNewBreakouts": [
+    "android:vn:com.CircleGames.TidyRoom",
+    "ios:us:6831317859",
+    "android:us:net.apex_designs.pb3",
+    "android:ph:net.apex_designs.pb3",
+    "android:ca:find.tidy.house.sort.puzzle.game",
+    "android:us:find.tidy.house.sort.puzzle.game",
+    "android:vn:find.tidy.house.sort.puzzle.game",
+    "android:ph:find.tidy.house.sort.puzzle.game"
+  ],
+  "topMomentumMovers": [
+    "ios:vn:6828739746",
+    "android:vn:com.warline.gp.vn",
+    "ios:ca:6831317859",
+    "ios:us:6831317859",
+    "android:ca:com.tocaboca.tocalifeworld",
+    "ios:us:1482155847",
+    "ios:vn:6788307486",
+    "ios:vn:6810107259"
+  ],
+  "topGrossingLeaders": [
+    "android:us:com.roblox.client",
+    "ios:us:431946152",
+    "android:vn:com.moonactive.coinmaster",
+    "ios:vn:6798147110",
+    "android:ca:com.roblox.client",
+    "ios:ca:431946152",
+    "android:ph:com.roblox.client",
+    "ios:ph:431946152"
+  ],
+  "spotlightNicheIds": [
+    "cozy-asmr-decor",
+    "survivor-bullet-heaven",
+    "bus-traffic-jam",
+    "hybrid-rpg-idle",
+    "block-blast"
+  ],
+  "aiInsight": {
+    "provider": "rule_based",
+    "generatedAt": "2026-12-27T07:05:08.851Z",
+    "executiveSummary": "Báo cáo thị trường Mobile Game ngày 2026-12-27 ghi nhận tựa game mới nổi bật nhất là \"Tidy Room!\" (Puzzle, ANDROID) với tốc độ tăng trưởng ~11940 rating/ngày (~267,549 lượt tải ước tính/ngày). Về cơ hội ngách sản phẩm, \"Cozy / ASMR / Organizing\" đang dẫn đầu bảng Opportunity Score (59/100) với mức cạnh tranh 63/100 và tỉ lệ game mới lọt top đạt 44%.",
+    "trendingHighlights": [
+      "Warline: Xạ Thủ (Strategy • IOS): Momentum 100/100, ước tính ~28,048 tải/ngày & ~$2,045/ngày.",
+      "Warline: Xạ Thủ (Strategy • ANDROID): tăng +1 bậc Top Free, ước tính ~27,530 tải/ngày & ~$883/ngày.",
+      "Tidy Room! (Puzzle • IOS): Momentum 96/100, ước tính ~9,259 tải/ngày & ~$3,063/ngày."
+    ],
+    "nicheOpportunities": [
+      {
+        "nicheName": "Cozy / ASMR / Organizing",
+        "whyNow": "Opportunity 59/100 (Demand 90, Competition 63). 95% là studio vừa/nhỏ và 44% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.45★ (Quality Gap 22/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Cozy / ASMR / Organizing\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.45★ hiện tại."
+      },
+      {
+        "nicheName": "Survivor / Bullet Heaven",
+        "whyNow": "Opportunity 55/100 (Demand 66, Competition 50). 70% là studio vừa/nhỏ và 10% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 3.69★ (Quality Gap 79/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Survivor / Bullet Heaven\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 3.69★ hiện tại."
+      },
+      {
+        "nicheName": "Bus / Traffic Jam Escape",
+        "whyNow": "Opportunity 54/100 (Demand 88, Competition 62). 89% là studio vừa/nhỏ và 31% game mới phát hành dưới 90 ngày đã lọt top.",
+        "painPoints": [
+          "Điểm đánh giá trung bình hiện tại chỉ đạt 4.59★ (Quality Gap 12/100) — dư địa lớn để tối ưu trải nghiệm người chơi và tần suất quảng cáo."
+        ],
+        "gameConceptIdea": "Kết hợp core loop của \"Bus / Traffic Jam Escape\" với meta nhẹ (collection/decor) và giảm quảng cáo ép buộc ở 5 màn đầu để vượt ngưỡng rating 4.59★ hiện tại."
+      }
+    ],
+    "watchouts": [
+      "Các ngách Red Ocean có tỉ lệ Big Publisher > 50% đòi hỏi ngân sách UA rất lớn — nên tránh đối đầu trực diện nếu làm team indie/nhỏ.",
+      "Chỉ số lượt tải & doanh thu được ước tính từ bảng xếp hạng và tốc độ rating, nên kết hợp theo dõi liên tục 5–7 ngày trước khi chốt ý tưởng sản phẩm."
+    ]
+  }
+}
