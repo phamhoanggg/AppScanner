@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T07:57:49.167Z",
+  "countries": [
+    "us",
+    "vn",
+    "ca",
+    "ph"
+  ],
+  "kpis": {
+    "totalGamesTracked": 5843,
+    "newReleases30d": 265,
+    "androidGames": 3147,
+    "iosGames": 2696,
+    "totalEstDailyDownloads": 93804910,
+    "totalEstDailyRevenue": 49407435,
+    "blueOceanNicheCount": 4
+  },
+  "topNewBreakouts": [
+    "android:vn:com.CircleGames.TidyRoom",
+    "ios:us:6831317859",
+    "android:ph:net.apex_designs.pb3",
+    "android:us:net.apex_designs.pb3",
+    "android:us:puzzle.yarn.sort.craze",
+    "android:ca:puzzle.yarn.sort.craze",
+    "android:ph:puzzle.yarn.sort.craze",
+    "android:ca:com.alexb.skyscraper"
+  ],
+  "topMomentumMovers": [
+    "ios:ca:6831317859",
+    "ios:us:6831317859",
+    "android:vn:com.warline.gp.vn",
+    "ios:us:6829605223",
+    "ios:us:6820968108",
+    "ios:vn:6828739746",
+    "ios:vn:6788307486",
+    "ios:us:6739554056"
+  ],
+  "topGrossingLeaders": [
+    "android:us:com.roblox.client",
+    "ios:us:431946152",
+    "android:vn:com.moonactive.coinmaster",
+    "ios:vn:6798147110",
+    "android:ca:com.roblox.client",
+    "ios:ca:431946152",
+    "android:ph:com.roblox.client",
+    "ios:ph:431946152"
+  ],
+  "spotlightNicheIds": [
+    "survivor-bullet-heaven",
+    "cozy-asmr-decor",
+    "bus-traffic-jam",
+    "hybrid-rpg-idle",
+    "4x-slg-survival"
+  ],
+  "aiInsight": {
+    "provider": "gemini",
+    "generatedAt": "2026-12-28T07:57:49.167Z",
+    "executiveSummary": "Thị trường ngày 2026-12-28 bị thống trị bởi làn sóng game sắp xếp thư giãn (Organizing/Cozy) với Tidy Room! càn quét cả lượng tải lẫn doanh thu trên cả hai nền tảng, kéo theo nhiều bản ăn theo như Tidy House tăng hạng mạnh. Song song đó, phân khúc Puzzle kết hợp cơ chế sort/word (Yarn Sort Craze!, Hexa Word!) và Arcade tốc độ cao (Payback 3) cho thấy dư địa doanh thu rất tốt trong giai đoạn cuối năm. Đáng chú ý, dữ liệu ngách hé lộ sự phân hóa rõ rệt giữa các ngách dễ vào cho indie (Cozy, Traffic Jam) và ngách có nhu cầu cao nhưng đối thủ đang gây thất vọng về trải nghiệm (Survivor).",
+    "trendingHighlights": [
+      "Tidy Room! (Puzzle) là hiện tượng lớn nhất sau ~40 ngày ra mắt: đạt tổng cộng hơn 457 nghìn lượt tải/ngày và gần 79 nghìn USD/ngày trên cả Android lẫn iOS (rating 4.59–4.69), đồng thời giữ top 1–2 iOS Free. Kéo theo Tidy House: Clean Room Sort (+6 hạng, ~39.5 nghìn tải/ngày) chứng minh sức hút bền vững của chủ đề dọn dẹp/sắp xếp.",
+      "Payback 3 (Arcade, 21 ngày tuổi) bứt phá mạnh trên Android với rating cao (4.69–4.76) và một bản ghi nhận doanh thu lên tới ~77.7 nghìn USD/ngày từ ~218 nghìn tải/ngày — cho thấy tệp Arcade vẫn sẵn sàng chi trả tốt khi game có vòng lặp gameplay lôi cuốn.",
+      "Puzzle biến tấu tiếp tục có cửa thắng: Yarn Sort Craze! (38 ngày) duy trì gần 60 nghìn tải/ngày với một nhánh đạt ~39 nghìn USD/ngày, còn Hexa Word! (Word, iOS) nhảy vọt +13 hạng để đạt momentum 90 với ~39.6 nghìn tải/ngày.",
+      "Warline: Xạ Thủ (Strategy) giữ vững phong độ top đầu ở cả iOS (#1 Free) và Android (#3 Free) với khoảng 28–32 nghìn tải/ngày mỗi nền tảng, khẳng định game chiến thuật bắn súng bản địa hóa tốt vẫn giữ được tệp người chơi trung thành ổn định."
+    ],
+    "nicheOpportunities": [
+      {
+        "nicheName": "Survivor / Bullet Heaven",
+        "whyNow": "Điểm cơ hội cao nhất (59/100) với nhu cầu lớn (84) nhưng cạnh tranh chỉ ở mức trung bình (51); đặc biệt điểm rating trung bình toàn ngách chỉ đạt 3.88, tạo khoảng trống chất lượng rất lớn so với các ngách khác.",
+        "painPoints": [
+          "Dữ liệu chi tiết phàn nàn chưa ghi nhận mẫu cụ thể, nhưng avgRating 3.88 (thấp nhất trong top 4 ngách) phản ánh rõ sự bất mãn của người chơi về chất lượng sản phẩm, cân bằng độ khó hoặc cách kiếm tiền quá gắt của các tựa game hiện hành.",
+          "Tỷ lệ tân binh thành công (newcomerRate) ở mức 0% cho thấy người chơi dễ nản với các bản clone rập khuôn thiếu đột phá hoặc tối ưu kỹ thuật kém."
+        ],
+        "gameConceptIdea": "Làm game Survivor dọc (one-hand portrait) kết hợp meta dọn phòng/xây căn cứ nhẹ (hybrid Cozy base), thiết kế nhịp màn ngắn 3–5 phút, giảm tối đa quảng cáo cưỡng ép giữa trận và tập trung vào nâng cấp vũ khí trực quan, mượt mà."
+      },
+      {
+        "nicheName": "Cozy / ASMR / Organizing",
+        "whyNow": "Nhu cầu chạm ngưỡng 90/100, tỷ lệ tân binh lọt top lên tới 39% và 95% đến từ indie — trùng khớp trực tiếp với đà bùng nổ của Tidy Room! và Tidy House hôm nay.",
+        "painPoints": [
+          "Dù chưa có mẫu review phàn nàn chi tiết, rating trung bình 4.47 vẫn thấp hơn nhóm Traffic Jam/Idle RPG, gợi ý các game đi nhanh thường bị hụt hơi về độ đa dạng màn chơi hoặc chèn quá nhiều quảng cáo làm đứt mạch thư giãn ASMR.",
+          "Mức cạnh tranh đã tăng lên 64/100 do quá nhiều studio lao vào sao chép cùng một chủ đề dọn phòng cơ bản."
+        ],
+        "gameConceptIdea": "Triển khai game sắp xếp ASMR theo chủ đề ngách rõ ràng (ví dụ: sắp xếp tiệm bánh, góc bàn sửa đồ điện tử hoặc vali du lịch theo cốt truyện ngắn), giữ âm thanh tactile chất lượng cao và tối ưu hóa doanh thu bằng gói xóa quảng cáo + mở khóa phòng VIP thay vì spam interstitial."
+      },
+      {
+        "nicheName": "Bus / Traffic Jam Escape",
+        "whyNow": "Nhu cầu rất cao (89), cạnh tranh vừa phải hơn Cozy/Idle (62), tỷ lệ newcomer cao (32%) và indie chiếm tới 89% với chất lượng mặt bằng rất tốt (rating 4.61).",
+        "painPoints": [
+          "Mặt bằng rating 4.61 cho thấy đối thủ làm rất chuẩn phần lõi giải đố — nếu không có cơ chế mới, game mới khó giữ chân và rất dễ bị rơi vào cuộc đua chi phí UA.",
+          "Do chưa có dữ liệu complaint cụ thể, cần tự kiểm thử đối thủ top đầu để tránh các điểm gây ức chế phổ biến của dòng jam escape như màn chơi khóa cứng buộc xem ads hoặc thiết kế màu sắc rối mắt."
+        ],
+        "gameConceptIdea": "Kết hợp cơ chế phân loại màu/ghép sợi giống Yarn Sort Craze! vào bối cảnh điều phối giao thông (ví dụ: trạm sạc xe điện hoặc bến tàu thủy mini) để tạo cảm giác thị giác mới mẻ, đồng thời thiết kế hệ thống bổ trợ thông minh giúp người chơi vẫn qua màn bằng kỹ năng."
+      },
+      {
+        "nicheName": "Idle RPG & Gacha",
+        "whyNow": "Nhu cầu tối đa (90) và indie vẫn chiếm 91% thị phần, phù hợp với studio muốn tối ưu doanh thu IAP dài hạn thay vì phụ thuộc hoàn toàn vào quảng cáo.",
+        "painPoints": [
+          "Điểm cạnh tranh cao nhất trong bảng (69/100) và newcomerRate giảm xuống 21%, báo hiệu chi phí kéo người chơi (CPI) và áp lực nội dung dài hạn đè nặng lên các studio mới.",
+          "Dù rating trung bình đạt 4.52 và chưa có mẫu phàn nàn đi kèm, sự cạnh tranh khốc liệt đòi hỏi vòng lặp tân thủ 10 phút đầu phải cực gọn và hào phóng hơn đối thủ để tránh rớt D1."
+        ],
+        "gameConceptIdea": "Thu nhỏ quy mô sản xuất bằng Hybrid-casual Idle RPG: thay thế gacha tướng phức tạp bằng cơ chế ghép trang bị/từ khóa trực quan (lấy cảm hứng từ tốc độ giải quyết của Puzzle/Arcade) và theme hài hước dễ chạy creative."
+      }
+    ],
+    "watchouts": [
+      "Cảnh báo bão hòa clone và đội giá UA ở ngách Organizing/Sort: Tidy Room!, Tidy House và Yarn Sort Craze! đang hút phần lớn sự chú ý. Nếu chỉ làm lại cùng skin dọn phòng mà không có móc nối creative khác biệt hoặc tối ưu LTV/IAP tốt hơn, studio nhỏ rất dễ lỗ UA trước sức ép cạnh tranh 64/100.",
+      "Cẩn trọng trước bẫy 'nhu cầu ảo' ở ngách Survivor và nhiễu dữ liệu: Survivor có điểm cơ hội cao nhất nhưng newcomerRate bằng 0%, nghĩa là độ khó chen chân vào top thực tế rất khắt khe dù đối thủ bị đánh giá thấp (3.88). Ngoài ra, báo cáo thô hôm nay xuất hiện một số bản ghi trùng tên khác chỉ số (Payback 3, Yarn Sort Craze!, Tidy Room! trên cùng nền tảng) — cần đối chiếu lại mã package/bundle ID và dữ liệu lịch sử nhiều ngày trước khi chốt ngân sách sản xuất hoặc UA."
+    ]
+  }
+}
