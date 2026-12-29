@@ -127,29 +127,29 @@ export function TrendRadarPage() {
                 }
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                {/* No fragments here: recharts 2 does not find axes inside a React 19 fragment. */}
                 {isMobile ? (
-                  <>
-                    <XAxis type="number" domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 10 }} />
-                    <YAxis
-                      type="category"
-                      dataKey="keyword"
-                      width={110}
-                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
-                      interval={0}
-                    />
-                  </>
+                  <XAxis type="number" domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 10 }} />
                 ) : (
-                  <>
-                    <XAxis
-                      dataKey="keyword"
-                      tick={{ fill: '#94a3b8', fontSize: 11 }}
-                      interval={0}
-                      angle={-18}
-                      textAnchor="end"
-                      height={52}
-                    />
-                    <YAxis domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                  </>
+                  <XAxis
+                    dataKey="keyword"
+                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    interval={0}
+                    angle={-18}
+                    textAnchor="end"
+                    height={52}
+                  />
+                )}
+                {isMobile ? (
+                  <YAxis
+                    type="category"
+                    dataKey="keyword"
+                    width={110}
+                    tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                    interval={0}
+                  />
+                ) : (
+                  <YAxis domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
                 )}
                 <Tooltip
                   cursor={false}

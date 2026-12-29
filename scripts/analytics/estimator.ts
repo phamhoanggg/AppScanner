@@ -21,6 +21,29 @@ const COUNTRY_SCALE: Record<string, { downloadMult: number; revenueMult: number 
   id: { downloadMult: 0.48, revenueMult: 0.07 },
 };
 
+/**
+ * Google Play exposes ratings and installs as WORLDWIDE totals, identical in every storefront, while the
+ * App Store reports them per country. Android signals derived from those totals must therefore be scaled
+ * down to one market. These are rough shares of worldwide Google Play game downloads (assumptions, not
+ * measured data) and are only used when the game has no download-chart rank in that country.
+ */
+const ANDROID_GLOBAL_SHARE: Record<string, number> = {
+  us: 0.05,
+  vn: 0.028,
+  ph: 0.025,
+  ca: 0.006,
+  id: 0.065,
+  de: 0.012,
+  gb: 0.01,
+  jp: 0.008,
+  kr: 0.008,
+  au: 0.003,
+};
+const DEFAULT_ANDROID_GLOBAL_SHARE = 0.01;
+
+/** Store charts are crawled down to this rank; a game missing from a chart sits below it. */
+const CHART_DEPTH = 100;
+
 // Approximate FX rates to convert local store currency -> USD
 export const FX_TO_USD: Record<string, number> = {
   us: 1,
@@ -73,6 +96,12 @@ function getGenreArpdau(genre: string): number {
     if (lower.includes(key)) return val;
   }
   return 0.18;
+}
+
+/** Merges the store-specific spellings of a genre ("Role-Playing", "Roleplaying") into one. */
+export function normalizeGenre(genre: string): string {
+  const trimmed = (genre || '').trim();
+  return /^role[\s-]?playing$/i.test(trimmed) ? 'Role Playing' : trimmed || 'Games';
 }
 
 export function daysBetween(dateA: string, dateB: string): number {
@@ -161,7 +190,9 @@ export function estimateGameMetrics(
   game: RawGameData,
   today: string,
   previousPoint: GameHistoryPoint | undefined,
-  config: CrawlerConfig
+  config: CrawlerConfig,
+  /** Latest earlier point with a real rating count. Differs from previousPoint after a failed crawl. */
+  ratingBaseline: GameHistoryPoint | null = previousPoint ?? null
 ): GameMetrics {
   const daysSinceRelease = game.released ? Math.max(1, daysBetween(game.released, today)) : null;
   const isNewRelease =
@@ -174,16 +205,19 @@ export function estimateGameMetrics(
   let ratingsDelta: number | null = null;
 
   if (previousPoint) {
-    const gapDays = Math.max(1, daysBetween(previousPoint.date, today));
     if (game.chartRanks.topFree && previousPoint.rankFree) {
       rankDeltaFree = previousPoint.rankFree - game.chartRanks.topFree;
     }
     if (game.chartRanks.topGrossing && previousPoint.rankGrossing) {
       rankDeltaGrossing = previousPoint.rankGrossing - game.chartRanks.topGrossing;
     }
-    if (game.ratings >= previousPoint.ratings) {
-      ratingsDelta = Math.round(((game.ratings - previousPoint.ratings) / gapDays) * 10) / 10;
-    }
+  }
+
+  // A stored rating count of 0 means the detail request failed that day, so it is never a valid baseline:
+  // comparing against it would count the whole lifetime total as a single day's growth.
+  if (ratingBaseline && ratingBaseline.ratings > 0 && game.ratings >= ratingBaseline.ratings) {
+    const gapDays = Math.max(1, daysBetween(ratingBaseline.date, today));
+    ratingsDelta = Math.round(((game.ratings - ratingBaseline.ratings) / gapDays) * 10) / 10;
   }
 
   // Age-normalized rating velocity (works even on Day 1 cold start!)
@@ -201,6 +235,17 @@ export function estimateGameMetrics(
 
   // --- Estimate Daily Downloads ---
   const ratingToInstallMult = game.platform === 'android' ? 58 : 42;
+  const hasDownloadRank = Boolean(
+    game.chartRanks.topFree || game.chartRanks.topNewFree || game.chartRanks.topPaid
+  );
+  // iOS ratings are per country and can be combined with the rank. Android totals are worldwide: a local
+  // chart rank is the better signal when there is one, otherwise only this market's share is used.
+  const usesGlobalTotals = game.platform === 'android';
+  const useVolumeSignals = !usesGlobalTotals || !hasDownloadRank;
+  const marketShare = usesGlobalTotals
+    ? (ANDROID_GLOBAL_SHARE[game.country.toLowerCase()] ?? DEFAULT_ANDROID_GLOBAL_SHARE)
+    : 1;
+  const shareNote = usesGlobalTotals ? ` toàn cầu × ${(marketShare * 100).toFixed(1)}%` : '';
   const signals: { value: number; weight: number; label: string }[] = [];
 
   if (game.chartRanks.topFree) {
@@ -223,26 +268,26 @@ export function estimateGameMetrics(
     });
   }
 
-  if (ratingsDelta !== null && ratingsDelta > 0) {
+  if (useVolumeSignals && ratingsDelta !== null && ratingsDelta > 0) {
     signals.push({
-      value: Math.round(ratingsDelta * ratingToInstallMult),
+      value: Math.round(ratingsDelta * ratingToInstallMult * marketShare),
       weight: 0.5,
-      label: `Rating velocity (+${ratingsDelta}/ngày)`,
+      label: `Rating velocity (+${ratingsDelta}/ngày${shareNote})`,
     });
-  } else if (ageNormalizedVelocity > 0) {
+  } else if (useVolumeSignals && ageNormalizedVelocity > 0) {
     signals.push({
-      value: Math.round(ageNormalizedVelocity * ratingToInstallMult * 0.75),
+      value: Math.round(ageNormalizedVelocity * ratingToInstallMult * 0.75 * marketShare),
       weight: 0.35,
-      label: `Tuổi game & tổng rating`,
+      label: `Tuổi game & tổng rating${shareNote}`,
     });
   }
 
-  if (game.minInstalls && daysSinceRelease) {
+  if (useVolumeSignals && game.minInstalls && daysSinceRelease) {
     const avgDailyInstalls = Math.round(game.minInstalls / Math.max(7, daysSinceRelease));
     signals.push({
-      value: avgDailyInstalls,
+      value: Math.round(avgDailyInstalls * marketShare),
       weight: 0.3,
-      label: `Google Play installs (${game.minInstalls.toLocaleString()}+)`,
+      label: `Google Play installs (${game.minInstalls.toLocaleString('en-US')}+${shareNote})`,
     });
   }
 
@@ -252,6 +297,14 @@ export function estimateGameMetrics(
     estDailyDownloads = Math.max(
       25,
       Math.round(signals.reduce((acc, s) => acc + s.value * s.weight, 0) / totalWeight)
+    );
+  }
+
+  // Not in the Top Free chart: it cannot out-download the last game that is in it.
+  if (!hasDownloadRank) {
+    estDailyDownloads = Math.min(
+      estDailyDownloads,
+      estimateDownloadsFromRank(CHART_DEPTH, game.platform, game.country)
     );
   }
 
@@ -287,11 +340,19 @@ export function estimateGameMetrics(
           : estDau * baseArpdau * monetizationMult * Math.max(0.25, countryRevFactor)
       )
     );
+    // Same reasoning as downloads: not in Top Grossing means earning less than the last game in it.
+    estDailyRevenue = Math.min(
+      estDailyRevenue,
+      estimateRevenueFromGrossingRank(CHART_DEPTH, game.platform, game.country)
+    );
     revenueBasis =
       priceUsd > 0
         ? `Paid ($${priceUsd.toFixed(2)} USD quy đổi từ ${game.country.toUpperCase()})`
         : `ARPDAU thể loại ${game.genre} + mô hình ${game.offersIAP ? 'IAP' : ''}${game.adSupported ? '+Ads' : ''}`;
-    confidence = game.chartRanks.topFree || previousPoint ? 'medium' : 'low';
+    const hasLocalEvidence = usesGlobalTotals
+      ? hasDownloadRank
+      : Boolean(game.chartRanks.topFree || previousPoint);
+    confidence = hasLocalEvidence ? 'medium' : 'low';
   }
 
   // --- Separate Popularity Score (Scale) vs Rising Score (Velocity/Change) ---
@@ -447,20 +508,26 @@ export function enrichGames(
   config: CrawlerConfig
 ): EnrichedGame[] {
   return rawGames.map((raw) => {
+    const history = historyMap[raw.id] ?? [];
+    const past = history.filter((p) => p.date < today);
+    const previousPoint = past[past.length - 1];
+    const rated = past.filter((p) => p.ratings > 0);
+    const lastRated = rated[rated.length - 1];
+
+    // Today's detail request failed but we already know this game: carry the last real values forward.
+    const ratingsCarried = raw.ratings === 0 && lastRated !== undefined;
     const enrichedRaw: RawGameData = {
       ...raw,
+      genre: normalizeGenre(raw.genre),
+      ratings: ratingsCarried ? lastRated.ratings : raw.ratings,
+      score: ratingsCarried && raw.score === 0 ? lastRated.score : raw.score,
+      ratingsCarried: ratingsCarried || undefined,
       matchedNiches: matchMicroNiches(raw, config),
     };
-    const history = historyMap[raw.id] ?? [];
-    const previousPoint = history.length > 0 ? history[history.length - 1] : undefined;
-    const prevNotToday =
-      previousPoint && previousPoint.date === today
-        ? history.length > 1
-          ? history[history.length - 2]
-          : undefined
-        : previousPoint;
 
-    const metrics = estimateGameMetrics(enrichedRaw, today, prevNotToday, config);
+    // With carried values there is no growth to measure today, so fall back to the age-based velocity.
+    const ratingBaseline = ratingsCarried ? null : (lastRated ?? null);
+    const metrics = estimateGameMetrics(enrichedRaw, today, previousPoint, config, ratingBaseline);
     const firstSeenDate = history.length > 0 ? history[0].date : today;
 
     return {

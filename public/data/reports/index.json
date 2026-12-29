@@ -1,51 +1,51 @@
 [
   {
     "date": "2026-12-29",
-    "totalGamesTracked": 5865,
-    "newReleases30d": 266,
-    "blueOceanNicheCount": 3,
-    "provider": "gemini"
+    "totalGamesTracked": 3213,
+    "newReleases30d": 185,
+    "blueOceanNicheCount": 0,
+    "provider": "rule_based"
   },
   {
     "date": "2026-12-28",
-    "totalGamesTracked": 5843,
-    "newReleases30d": 265,
-    "blueOceanNicheCount": 4,
-    "provider": "gemini"
+    "totalGamesTracked": 3213,
+    "newReleases30d": 186,
+    "blueOceanNicheCount": 0,
+    "provider": "rule_based"
   },
   {
     "date": "2026-12-27",
-    "totalGamesTracked": 5827,
-    "newReleases30d": 270,
-    "blueOceanNicheCount": 3,
+    "totalGamesTracked": 3225,
+    "newReleases30d": 197,
+    "blueOceanNicheCount": 0,
     "provider": "rule_based"
   },
   {
     "date": "2026-12-26",
-    "totalGamesTracked": 5796,
-    "newReleases30d": 264,
-    "blueOceanNicheCount": 2,
+    "totalGamesTracked": 3206,
+    "newReleases30d": 187,
+    "blueOceanNicheCount": 0,
     "provider": "rule_based"
   },
   {
     "date": "2026-12-25",
-    "totalGamesTracked": 5791,
-    "newReleases30d": 277,
-    "blueOceanNicheCount": 3,
+    "totalGamesTracked": 3220,
+    "newReleases30d": 191,
+    "blueOceanNicheCount": 0,
     "provider": "rule_based"
   },
   {
     "date": "2026-12-24",
-    "totalGamesTracked": 1471,
-    "newReleases30d": 59,
-    "blueOceanNicheCount": 2,
+    "totalGamesTracked": 1184,
+    "newReleases30d": 56,
+    "blueOceanNicheCount": 0,
     "provider": "rule_based"
   },
   {
     "date": "2026-12-23",
-    "totalGamesTracked": 1460,
-    "newReleases30d": 56,
-    "blueOceanNicheCount": 3,
+    "totalGamesTracked": 1168,
+    "newReleases30d": 52,
+    "blueOceanNicheCount": 0,
     "provider": "rule_based"
   }
 ]

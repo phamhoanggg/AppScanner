@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Bookmark, Compass, Sparkles, X } from 'lucide-react';
 import {
   CartesianGrid,
@@ -16,11 +16,18 @@ import { useData } from '../context/DataContext';
 import { formatCompact, formatCurrency, quadrantMeta } from '../lib/format';
 import { analyzeNicheWithAI, type StructuredAIAnalysis } from '../lib/aiClient';
 import { AIAnalysisModal } from '../components/AIAnalysisModal';
+import { GameIcon } from '../components/GameIcon';
+import { useDialog } from '../lib/useDialog';
+import { analyzeNiches } from '../../scripts/analytics/nicheAnalyzer';
+import crawlerConfig from '../../config/crawler.config.json';
 import type { EnrichedGame, NicheMetrics } from '../../scripts/types';
 
 export function NicheFinderPage() {
   const {
-    niches,
+    niches: marketNiches,
+    filteredGames,
+    platformFilter,
+    countryFilter,
     gameById,
     setSelectedGame,
     watchlistNiches,
@@ -33,6 +40,17 @@ export function NicheFinderPage() {
   const [aiData, setAiData] = useState<StructuredAIAnalysis | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+
+  // niches.json covers every market; with a filter on, score the niches again for that slice only.
+  const isFiltered = platformFilter !== 'all' || countryFilter !== 'all';
+  const niches = useMemo(
+    () => (isFiltered ? analyzeNiches(filteredGames, crawlerConfig) : marketNiches),
+    [isFiltered, filteredGames, marketNiches]
+  );
+  const drawerRef = useDialog<HTMLDivElement>(activeNiche !== null, () => setActiveNiche(null));
+
+  // A drawer left open would keep showing the figures of the previous filter.
+  useEffect(() => setActiveNiche(null), [platformFilter, countryFilter]);
 
   const visibleNiches = useMemo(() => {
     return niches.filter((n) => (nicheType === 'all' ? true : n.type === nicheType));
@@ -93,6 +111,7 @@ export function NicheFinderPage() {
             <button
               key={t.id}
               onClick={() => setNicheType(t.id as any)}
+              aria-pressed={nicheType === t.id}
               className={`px-3 py-1.5 rounded-lg font-semibold transition ${
                 nicheType === t.id ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400 hover:text-slate-200'
               }`}
@@ -221,7 +240,7 @@ export function NicheFinderPage() {
                   className="hover:bg-slate-800/50 cursor-pointer transition"
                 >
                   <td className="px-4 py-3">
-                    <div className="font-semibold text-white">{n.name}</div>
+                    <button className="font-semibold text-white text-left">{n.name}</button>
                     <div className="text-xs text-slate-400">
                       {n.gameCount} games • Avg {n.avgRating}★
                     </div>
@@ -246,14 +265,31 @@ export function NicheFinderPage() {
                 </tr>
               );
             })}
+            {visibleNiches.length === 0 && (
+              <tr>
+                <td colSpan={9} className="px-4 py-12 text-center text-slate-400 text-sm">
+                  Không đủ game để phân tích ngách với bộ lọc này.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
 
       {/* Niche Drill-Down Modal / Drawer */}
       {activeNiche && (
-        <div className="fixed inset-0 z-40 flex justify-end bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-2xl bg-[#0F1524] border-l border-slate-800 h-full overflow-y-auto p-6 space-y-5 shadow-2xl">
+        <div
+          className="fixed inset-0 z-40 flex justify-end bg-black/60 backdrop-blur-xs"
+          onClick={(e) => e.target === e.currentTarget && setActiveNiche(null)}
+        >
+          <div
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeNiche.name}
+            tabIndex={-1}
+            className="outline-none w-full max-w-2xl bg-[#0F1524] border-l border-slate-800 h-full overflow-y-auto p-6 space-y-5 shadow-2xl"
+          >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span
@@ -278,11 +314,14 @@ export function NicheFinderPage() {
                       : 'bg-slate-900 text-slate-400 border-slate-700'
                   }`}
                   title="Lưu ngách"
+                  aria-label="Lưu ngách"
+                  aria-pressed={watchlistNiches.includes(activeNiche.id)}
                 >
                   <Bookmark className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setActiveNiche(null)}
+                  aria-label="Đóng"
                   className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
                 >
                   <X className="w-5 h-5" />
@@ -366,7 +405,7 @@ export function NicheFinderPage() {
                     onClick={() => setSelectedGame(g)}
                     className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition"
                   >
-                    {g.icon && <img src={g.icon} alt={g.title} className="w-10 h-10 rounded-xl object-cover" />}
+                    <GameIcon src={g.icon} size={40} />
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold text-white truncate">{g.title}</div>
                       <div className="text-xs text-slate-400 truncate">

@@ -14,6 +14,7 @@ import {
 import { useData } from '../context/DataContext';
 import { formatCompact, formatCurrency, gameLabelMeta } from '../lib/format';
 import { useIsMobile } from '../lib/useIsMobile';
+import { GameIcon } from '../components/GameIcon';
 
 type Tab = 'rising' | 'breakout' | 'topFree' | 'topGrossing';
 
@@ -95,6 +96,7 @@ export function TrendingPage() {
             <button
               key={t.id}
               onClick={() => setTab(t.id as Tab)}
+              aria-pressed={tab === t.id}
               className={`px-3 py-1.5 rounded-lg font-semibold transition ${
                 tab === t.id ? 'bg-cyan-500/20 text-cyan-300' : 'text-slate-400 hover:text-slate-200'
               }`}
@@ -128,44 +130,44 @@ export function TrendingPage() {
               margin={
                 isMobile
                   ? { top: 4, right: 16, left: 4, bottom: 4 }
-                  : { top: 5, right: 16, left: 4, bottom: 28 }
+                  : { top: 5, right: 16, left: 24, bottom: 28 }
               }
             >
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+              {/* No fragments here: recharts 2 does not find axes inside a React 19 fragment. */}
               {isMobile ? (
-                <>
-                  <XAxis
-                    type="number"
-                    tick={{ fill: '#94a3b8', fontSize: 10 }}
-                    tickFormatter={(v) =>
-                      tab === 'topGrossing' ? formatCurrency(Number(v)) : formatCompact(Number(v))
-                    }
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="name"
-                    width={118}
-                    tick={{ fill: '#cbd5e1', fontSize: 11 }}
-                    interval={0}
-                  />
-                </>
+                <XAxis
+                  type="number"
+                  tick={{ fill: '#94a3b8', fontSize: 10 }}
+                  tickFormatter={(v) =>
+                    tab === 'topGrossing' ? formatCurrency(Number(v)) : formatCompact(Number(v))
+                  }
+                />
               ) : (
-                <>
-                  <XAxis
-                    dataKey="name"
-                    tick={{ fill: '#94a3b8', fontSize: 11 }}
-                    interval={0}
-                    angle={-22}
-                    textAnchor="end"
-                    height={56}
-                  />
-                  <YAxis
-                    tick={{ fill: '#94a3b8', fontSize: 11 }}
-                    tickFormatter={(v) =>
-                      tab === 'topGrossing' ? formatCurrency(Number(v)) : formatCompact(Number(v))
-                    }
-                  />
-                </>
+                <XAxis
+                  dataKey="name"
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  interval={0}
+                  angle={-22}
+                  textAnchor="end"
+                  height={56}
+                />
+              )}
+              {isMobile ? (
+                <YAxis
+                  type="category"
+                  dataKey="name"
+                  width={118}
+                  tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                  interval={0}
+                />
+              ) : (
+                <YAxis
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tickFormatter={(v) =>
+                    tab === 'topGrossing' ? formatCurrency(Number(v)) : formatCompact(Number(v))
+                  }
+                />
               )}
               <Tooltip
                 cursor={false}
@@ -259,13 +261,9 @@ export function TrendingPage() {
                   <td className="px-4 py-3 font-mono font-bold text-slate-300">#{rank}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      {g.icon ? (
-                        <img src={g.icon} alt={g.title} className="w-9 h-9 rounded-xl object-cover shrink-0" />
-                      ) : (
-                        <div className="w-9 h-9 rounded-xl bg-slate-800 shrink-0" />
-                      )}
+                      <GameIcon src={g.icon} size={36} />
                       <div className="min-w-0">
-                        <div className="font-semibold text-white truncate max-w-[260px]">{g.title}</div>
+                        <button className="block text-left font-semibold text-white truncate max-w-[260px]">{g.title}</button>
                         <div className="text-xs text-slate-400 truncate max-w-[260px]">
                           {g.developer} •{' '}
                           <span className="uppercase text-cyan-400">{g.platform}</span>/{g.country.toUpperCase()}

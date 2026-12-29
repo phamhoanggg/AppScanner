@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   Compass,
@@ -12,7 +12,10 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
-import { GameDetailDrawer } from './GameDetailDrawer';
+
+const GameDetailDrawer = lazy(() =>
+  import('./GameDetailDrawer').then((m) => ({ default: m.GameDetailDrawer }))
+);
 
 const NAV_ITEMS = [
   { to: '/', label: 'Báo cáo ngày', icon: FileBarChart2 },
@@ -28,12 +31,15 @@ const NAV_ITEMS = [
 export function Layout({ children }: { children: React.ReactNode }) {
   const {
     dataset,
+    error,
     platformFilter,
     setPlatformFilter,
     countryFilter,
     setCountryFilter,
     availableCountries,
     watchlistGames,
+    reportIndex,
+    selectedGame,
   } = useData();
 
   return (
@@ -76,8 +82,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="p-4 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
-          <span className="text-emerald-400 font-mono">{dataset?.date ?? '—'}</span>
-          <span className="text-slate-200 font-semibold">{dataset?.totalGames ?? 0} games</span>
+          <span className="text-emerald-400 font-mono">{dataset?.date ?? reportIndex[0]?.date ?? '—'}</span>
+          <span className="text-slate-200 font-semibold">{dataset?.uniqueGames ?? reportIndex[0]?.totalGamesTracked ?? 0} games</span>
         </div>
       </aside>
 
@@ -113,6 +119,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <button
                   key={p}
                   onClick={() => setPlatformFilter(p)}
+                  aria-pressed={platformFilter === p}
                   className={`px-2.5 py-1 rounded-md font-medium transition ${
                     platformFilter === p
                       ? 'bg-cyan-500/20 text-cyan-300'
@@ -140,10 +147,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto">
+          {error && (
+            <div role="alert" className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-sm text-rose-200">
+              {error}
+            </div>
+          )}
+          {children}
+        </main>
       </div>
 
-      <GameDetailDrawer />
+      {selectedGame && (
+        <Suspense fallback={null}>
+          <GameDetailDrawer />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -1,8 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Bookmark, Download, GitCompare, Search } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { formatCompact, formatCurrency } from '../lib/format';
+import { normalizeText } from '../lib/text';
+import { GameIcon } from '../components/GameIcon';
+import { ShowMore } from '../components/ShowMore';
 import type { EnrichedGame } from '../../scripts/types';
+
+const PAGE_SIZE = 80;
 
 export function ExplorerPage() {
   const { filteredGames, watchlistGames, toggleWatchlistGame, setSelectedGame, loading } = useData();
@@ -10,21 +15,31 @@ export function ExplorerPage() {
   const [onlyWatchlist, setOnlyWatchlist] = useState(false);
   const [compareIds, setCompareIds] = useState<string[]>([]);
 
+  const [visible, setVisible] = useState(PAGE_SIZE);
+
+  const searchText = useMemo(
+    () =>
+      new Map(
+        filteredGames.map((g) => [
+          g.id,
+          normalizeText([g.title, g.developer, g.genre, ...g.matchedNiches].join('\n')),
+        ])
+      ),
+    [filteredGames]
+  );
+
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeText(query.trim());
     return filteredGames
       .filter((g) => {
         if (onlyWatchlist && !watchlistGames.includes(g.id)) return false;
         if (!q) return true;
-        return (
-          g.title.toLowerCase().includes(q) ||
-          g.developer.toLowerCase().includes(q) ||
-          g.genre.toLowerCase().includes(q) ||
-          g.matchedNiches.some((n) => n.toLowerCase().includes(q))
-        );
+        return searchText.get(g.id)?.includes(q) ?? false;
       })
       .sort((a, b) => b.metrics.momentumScore - a.metrics.momentumScore);
-  }, [filteredGames, query, onlyWatchlist, watchlistGames]);
+  }, [filteredGames, searchText, query, onlyWatchlist, watchlistGames]);
+
+  useEffect(() => setVisible(PAGE_SIZE), [filteredGames, query, onlyWatchlist]);
 
   const compareGames = useMemo(
     () =>
@@ -76,7 +91,8 @@ export function ExplorerPage() {
         ].join(',')
       ),
     ];
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    // The BOM makes Excel read the file as UTF-8; without it Vietnamese titles are garbled.
+    const blob = new Blob(['\uFEFF', lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -98,7 +114,7 @@ export function ExplorerPage() {
           onClick={exportCsv}
           className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white self-start"
         >
-          <Download className="w-4 h-4" /> CSV ({results.length})
+          <Download className="w-4 h-4" /> CSV ({results.length} dòng)
         </button>
       </div>
 
@@ -108,6 +124,7 @@ export function ExplorerPage() {
           <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
+            aria-label="Tìm game"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm tên game, studio, thể loại hoặc từ khóa ngách..."
@@ -117,6 +134,7 @@ export function ExplorerPage() {
 
         <button
           onClick={() => setOnlyWatchlist((v) => !v)}
+          aria-pressed={onlyWatchlist}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition ${
             onlyWatchlist
               ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'
@@ -145,7 +163,7 @@ export function ExplorerPage() {
             {compareGames.map((g) => (
               <div key={g.id} className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs">
                 <div className="flex items-center gap-2.5">
-                  {g.icon && <img src={g.icon} alt={g.title} className="w-9 h-9 rounded-lg object-cover" />}
+                  <GameIcon src={g.icon} size={36} />
                   <div className="min-w-0">
                     <div className="font-bold text-white truncate">{g.title}</div>
                     <div className="text-slate-400 truncate">{g.developer}</div>
@@ -179,7 +197,7 @@ export function ExplorerPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/70">
-            {results.slice(0, 80).map((g) => {
+            {results.slice(0, visible).map((g) => {
               const saved = watchlistGames.includes(g.id);
               const comparing = compareIds.includes(g.id);
               return (
@@ -189,9 +207,9 @@ export function ExplorerPage() {
                     className="px-4 py-3 cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
-                      {g.icon && <img src={g.icon} alt={g.title} className="w-9 h-9 rounded-xl object-cover" />}
+                      <GameIcon src={g.icon} size={36} />
                       <div className="min-w-0">
-                        <div className="font-semibold text-white truncate max-w-[260px]">{g.title}</div>
+                        <button className="block text-left font-semibold text-white truncate max-w-[260px]">{g.title}</button>
                         <div className="text-xs text-slate-400 truncate max-w-[260px]">
                           {g.developer} • {g.platform.toUpperCase()}/{g.country.toUpperCase()}
                         </div>
@@ -209,6 +227,8 @@ export function ExplorerPage() {
                   <td className="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
                     <button
                       onClick={() => toggleCompare(g.id)}
+                      aria-pressed={comparing}
+                      aria-label={`So sánh ${g.title}`}
                       className={`px-2.5 py-1 rounded-lg text-xs border ${
                         comparing
                           ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'
@@ -219,6 +239,8 @@ export function ExplorerPage() {
                     </button>
                     <button
                       onClick={() => toggleWatchlistGame(g.id)}
+                      aria-pressed={saved}
+                      aria-label={`Lưu ${g.title}`}
                       className={`px-2.5 py-1 rounded-lg text-xs border ${
                         saved
                           ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
@@ -241,6 +263,11 @@ export function ExplorerPage() {
           </tbody>
         </table>
       </div>
+      <ShowMore
+        shown={visible}
+        total={results.length}
+        onMore={() => setVisible((n) => n + PAGE_SIZE)}
+      />
     </div>
   );
 }

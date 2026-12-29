@@ -12,6 +12,16 @@ const STOP_WORDS = new Set([
   'master', 'king', 'hero', 'heroes', 'battle', 'quest', 'legend', 'legends',
 ]);
 
+/** App-store categories that are not game genres; apps filed there say nothing about a game niche. */
+const NON_GAME_GENRES = new Set([
+  'games', 'other', 'entertainment', 'lifestyle', 'utilities', 'productivity', 'finance', 'reference',
+  'education', 'health & fitness', 'books', 'food & drink', 'photo & video', 'social networking',
+  'shopping', 'travel', 'news', 'business', 'medical', 'navigation', 'weather', 'graphics & design',
+]);
+
+/** Below this many apps a genre's averages are noise, not a market signal. */
+const MIN_GENRE_SAMPLE = 10;
+
 function clamp(v: number, min = 0, max = 100): number {
   return Math.max(min, Math.min(max, Math.round(v)));
 }
@@ -216,14 +226,14 @@ export function analyzeNiches(games: EnrichedGame[], config: CrawlerConfig): Nic
   const byGenre = new Map<string, EnrichedGame[]>();
   for (const g of games) {
     const genre = (g.genre || 'Other').trim();
-    if (genre.toLowerCase() === 'games') continue;
+    if (NON_GAME_GENRES.has(genre.toLowerCase())) continue;
     const list = byGenre.get(genre) ?? [];
     list.push(g);
     byGenre.set(genre, list);
   }
 
   for (const [genre, list] of byGenre.entries()) {
-    if (list.length >= 4) {
+    if (new Set(list.map((g) => `${g.platform}:${g.storeId}`)).size >= MIN_GENRE_SAMPLE) {
       const slug = `genre-${genre.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
       results.push(
         computeNicheMetrics(slug, `${genre} (Toàn thể loại)`, genre, 'genre', [genre], list)
