@@ -7,6 +7,7 @@ import type {
   GameMetrics,
   RawGameData,
 } from '../types.ts';
+import { collectInstallReadings, computeInstallVelocity } from './installs.ts';
 
 const COUNTRY_SCALE: Record<string, { downloadMult: number; revenueMult: number }> = {
   us: { downloadMult: 1.0, revenueMult: 1.0 },
@@ -446,6 +447,7 @@ export function enrichGames(
   historyMap: Record<string, GameHistoryPoint[]>,
   config: CrawlerConfig
 ): EnrichedGame[] {
+  const installReadings = collectInstallReadings(historyMap);
   return rawGames.map((raw) => {
     const enrichedRaw: RawGameData = {
       ...raw,
@@ -465,7 +467,10 @@ export function enrichGames(
 
     return {
       ...enrichedRaw,
-      metrics,
+      metrics: {
+        ...metrics,
+        ...computeInstallVelocity(raw.maxInstalls, today, installReadings.get(raw.storeId)),
+      },
       firstSeenDate,
       lastSeenDate: today,
     };

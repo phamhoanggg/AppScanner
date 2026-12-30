@@ -173,8 +173,23 @@ export function GameDetailDrawer() {
 
         {/* Key Metrics */}
         <div className="grid grid-cols-2 gap-3">
+          {selectedGame.maxInstalls ? (
+            <div className="col-span-2 p-3.5 rounded-xl bg-slate-900/90 border border-cyan-500/30">
+              <div className="text-xs text-slate-400">Lượt tải thật trên Google Play (toàn cầu)</div>
+              <div className="text-xl font-bold text-cyan-300 mt-0.5">
+                {selectedGame.maxInstalls.toLocaleString('en-US')}
+              </div>
+              <div className="text-[11px] text-slate-500">
+                {selectedGame.metrics.installsDaily == null
+                  ? 'Cần thêm một lần crawl để tính lượt tải mỗi ngày'
+                  : `${formatCompact(selectedGame.metrics.installsDaily)} / ngày, trung bình ${selectedGame.metrics.installsWindowDays} ngày gần nhất`}
+              </div>
+            </div>
+          ) : null}
           <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div className="text-xs text-slate-400">Est. Lượt tải / ngày</div>
+            <div className="text-xs text-slate-400">
+              Est. Lượt tải / ngày ({selectedGame.country.toUpperCase()})
+            </div>
             <div className="text-xl font-bold text-cyan-300 mt-0.5">
               {formatCompact(selectedGame.metrics.estDailyDownloads)}
             </div>

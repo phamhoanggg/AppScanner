@@ -11,6 +11,7 @@
     "crawl": "tsx scripts/crawl.ts",
     "crawl:quick": "tsx scripts/crawl.ts --quick",
     "recalc": "tsx scripts/recalculateHistory.ts",
+    "backfill:installs": "tsx scripts/backfillInstalls.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

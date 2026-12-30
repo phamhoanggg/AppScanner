@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { enrichGames } from './analytics/estimator.ts';
+import { toHistoryPoint } from './analytics/installs.ts';
 import { analyzeNiches } from './analytics/nicheAnalyzer.ts';
 import { generateDailyReport } from './analytics/reportGenerator.ts';
 import type {
@@ -57,15 +58,7 @@ async function main() {
 
     for (const game of enriched) {
       const list = historyMap[game.id] ?? [];
-      const point = {
-        date,
-        rankFree: game.chartRanks.topFree ?? null,
-        rankGrossing: game.chartRanks.topGrossing ?? null,
-        ratings: game.ratings,
-        score: game.score,
-        estDailyDownloads: game.metrics.estDailyDownloads,
-        estDailyRevenue: game.metrics.estDailyRevenue,
-      };
+      const point = toHistoryPoint(game, date);
       const existingIdx = list.findIndex((p) => p.date === date);
       if (existingIdx >= 0) list[existingIdx] = point;
       else list.push(point);

@@ -98,6 +98,8 @@ export interface GameMetrics {
   ratingsDelta: number | null; // per day
   ratingVelocity: number; // ratings per day (delta or age-normalized)
   estDailyDownloads: number;
+  installsDaily?: number | null; // real worldwide installs per day (Google Play only)
+  installsWindowDays?: number | null; // days installsDaily is averaged over
   estDailyRevenue: number; // USD
   estMonthlyDownloads: number;
   estMonthlyRevenue: number;
@@ -122,6 +124,7 @@ export interface GameHistoryPoint {
   rankGrossing?: number | null;
   ratings: number;
   score: number;
+  maxInstalls?: number; // worldwide Google Play install count
   estDailyDownloads: number;
   estDailyRevenue: number;
 }

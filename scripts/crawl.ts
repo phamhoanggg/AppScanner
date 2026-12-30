@@ -38,6 +38,7 @@ import { crawlSteamApi } from './providers/steamApi.ts';
 import { crawlTwitchApi } from './providers/twitchApi.ts';
 import { ProviderRunTracker } from './providers/base.ts';
 import { enrichGames } from './analytics/estimator.ts';
+import { toHistoryPoint } from './analytics/installs.ts';
 import { analyzeNiches } from './analytics/nicheAnalyzer.ts';
 import { generateDailyReport } from './analytics/reportGenerator.ts';
 import type {
@@ -125,6 +126,7 @@ function mergeRawGames(lists: RawGameData[][]): RawGameData[] {
       // Fill missing metadata if the second source had richer details
       if (!existing.released && item.released) existing.released = item.released;
       if (!existing.minInstalls && item.minInstalls) existing.minInstalls = item.minInstalls;
+      if (!existing.maxInstalls && item.maxInstalls) existing.maxInstalls = item.maxInstalls;
       if (existing.ratings === 0 && item.ratings > 0) existing.ratings = item.ratings;
       if (existing.score === 0 && item.score > 0) existing.score = item.score;
       if (existing.genre === 'Games' && item.genre && item.genre !== 'Games') existing.genre = item.genre;
@@ -213,15 +215,7 @@ async function main() {
   const retention = config.historyRetentionDays || 90;
   for (const game of enrichedGames) {
     const list = historyMap[game.id] ?? [];
-    const point = {
-      date: today,
-      rankFree: game.chartRanks.topFree ?? null,
-      rankGrossing: game.chartRanks.topGrossing ?? null,
-      ratings: game.ratings,
-      score: game.score,
-      estDailyDownloads: game.metrics.estDailyDownloads,
-      estDailyRevenue: game.metrics.estDailyRevenue,
-    };
+    const point = toHistoryPoint(game, today);
     const existingIdx = list.findIndex((p) => p.date === today);
     if (existingIdx >= 0) {
       list[existingIdx] = point;

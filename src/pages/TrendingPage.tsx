@@ -14,13 +14,26 @@ import {
 import { useData } from '../context/DataContext';
 import { formatCompact, formatCurrency, gameLabelMeta } from '../lib/format';
 import { useIsMobile } from '../lib/useIsMobile';
+import type { EnrichedGame } from '../../scripts/types';
 
-type Tab = 'rising' | 'breakout' | 'topFree' | 'topGrossing';
+type Tab = 'rising' | 'breakout' | 'installs' | 'installGrowth' | 'topFree' | 'topGrossing';
+
+// Below this, a high growth ratio is mostly noise from tiny totals
+const MIN_DAILY_INSTALLS_FOR_GROWTH = 500;
+
+const installGrowth = (g: EnrichedGame) => (g.metrics.installsDaily ?? 0) / (g.maxInstalls || 1);
+
+// Install counts are worldwide, so the same game must appear once, not once per country
+function uniqueByApp(games: EnrichedGame[]): EnrichedGame[] {
+  const seen = new Set<string>();
+  return games.filter((g) => !seen.has(g.storeId) && seen.add(g.storeId));
+}
 
 export function TrendingPage() {
   const { filteredGames, setSelectedGame, loading } = useData();
   const [tab, setTab] = useState<Tab>('rising');
   const isMobile = useIsMobile();
+  const isInstallTab = tab === 'installs' || tab === 'installGrowth';
 
   const ranked = useMemo(() => {
     if (tab === 'topFree') {
@@ -32,6 +45,16 @@ export function TrendingPage() {
       return filteredGames
         .filter((g) => g.chartRanks.topGrossing !== undefined)
         .sort((a, b) => (a.chartRanks.topGrossing ?? 999) - (b.chartRanks.topGrossing ?? 999));
+    }
+    if (tab === 'installs') {
+      return uniqueByApp(filteredGames.filter((g) => (g.metrics.installsDaily ?? 0) > 0)).sort(
+        (a, b) => (b.metrics.installsDaily ?? 0) - (a.metrics.installsDaily ?? 0)
+      );
+    }
+    if (tab === 'installGrowth') {
+      return uniqueByApp(
+        filteredGames.filter((g) => (g.metrics.installsDaily ?? 0) >= MIN_DAILY_INSTALLS_FOR_GROWTH)
+      ).sort((a, b) => installGrowth(b) - installGrowth(a));
     }
     if (tab === 'breakout') {
       return filteredGames
@@ -69,12 +92,12 @@ export function TrendingPage() {
         fullTitle: g.title,
         platform: g.platform,
         country: g.country.toUpperCase(),
-        downloads: g.metrics.estDailyDownloads,
+        downloads: isInstallTab ? (g.metrics.installsDaily ?? 0) : g.metrics.estDailyDownloads,
         revenue: g.metrics.estDailyRevenue,
         momentum: g.metrics.momentumScore,
       };
     });
-  }, [ranked]);
+  }, [ranked, isInstallTab]);
 
   if (loading) return <div className="py-20 text-center text-slate-400">Đang tải...</div>;
 
@@ -85,10 +108,12 @@ export function TrendingPage() {
           <Flame className="w-5 h-5 text-amber-400" /> Xu Hướng & Bảng Xếp Hạng
         </h1>
 
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800 text-xs self-start">
+        <div className="flex items-center flex-wrap gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800 text-xs self-start">
           {[
             { id: 'rising', label: 'Rising' },
             { id: 'breakout', label: 'Breakout' },
+            { id: 'installs', label: 'Tải thật' },
+            { id: 'installGrowth', label: 'Tăng nhanh' },
             { id: 'topFree', label: 'Top Free' },
             { id: 'topGrossing', label: 'Top Grossing' },
           ].map((t) => (
@@ -105,11 +130,25 @@ export function TrendingPage() {
         </div>
       </div>
 
+      {isInstallTab && (
+        <p className="text-xs text-slate-400">
+          {tab === 'installs'
+            ? 'Lượt tải mới mỗi ngày trên toàn cầu, tính từ bộ đếm của Google Play (trung bình tối đa 7 ngày).'
+            : `Lượt tải mỗi ngày so với tổng lượt tải, chỉ xét game có từ ${MIN_DAILY_INSTALLS_FOR_GROWTH} lượt/ngày.`}{' '}
+          Chỉ có Android vì App Store không công bố lượt tải.
+        </p>
+      )}
+
       {/* Top 10 Chart */}
       <div className="p-5 rounded-2xl bg-[#111827] border border-slate-800/80">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
           <div className="text-sm font-semibold text-white">
-            Top 10 — {tab === 'topGrossing' ? 'Ước tính Doanh thu/ngày ($)' : 'Ước tính Lượt tải/ngày'}
+            Top 10 —{' '}
+            {tab === 'topGrossing'
+              ? 'Ước tính Doanh thu/ngày ($)'
+              : isInstallTab
+                ? 'Lượt tải thật/ngày (toàn cầu)'
+                : 'Ước tính Lượt tải/ngày'}
           </div>
           <div className="flex items-center gap-3 text-xs">
             <span className="flex items-center gap-1.5 text-emerald-300">
@@ -191,7 +230,7 @@ export function TrendingPage() {
                       <div className="text-cyan-300 font-semibold">
                         {tab === 'topGrossing'
                           ? `Est. Doanh thu: ${formatCurrency(item.revenue)}/ngày`
-                          : `Est. Lượt tải: ${formatCompact(item.downloads)}/ngày`}
+                          : `${isInstallTab ? 'Tải thật (toàn cầu)' : 'Est. Lượt tải'}: ${formatCompact(item.downloads)}/ngày`}
                       </div>
                     </div>
                   );
@@ -235,6 +274,7 @@ export function TrendingPage() {
               <th className="px-4 py-3">Nhãn & Lý do</th>
               <th className="px-4 py-3 text-center">Biến động</th>
               <th className="px-4 py-3 text-right">Rising</th>
+              <th className="px-4 py-3 text-right">Tải thật/ngày (toàn cầu)</th>
               <th className="px-4 py-3 text-right">Est. Tải/ngày</th>
               <th className="px-4 py-3 text-right">Est. Doanh thu/ngày</th>
             </tr>
@@ -312,6 +352,18 @@ export function TrendingPage() {
                       {g.metrics.risingScore ?? g.metrics.momentumScore}
                     </span>
                   </td>
+                  <td className="px-4 py-3 text-right font-semibold text-cyan-300">
+                    {g.metrics.installsDaily == null ? (
+                      <span className="text-slate-500">—</span>
+                    ) : (
+                      <>
+                        {formatCompact(g.metrics.installsDaily)}
+                        <div className="text-[11px] font-normal text-slate-500">
+                          {(installGrowth(g) * 100).toFixed(1)}% tổng
+                        </div>
+                      </>
+                    )}
+                  </td>
                   <td className="px-4 py-3 text-right font-semibold text-white">
                     {formatCompact(g.metrics.estDailyDownloads)}
                   </td>
@@ -321,6 +373,13 @@ export function TrendingPage() {
                 </tr>
               );
             })}
+            {ranked.length === 0 && (
+              <tr>
+                <td colSpan={8} className="px-4 py-8 text-center text-xs text-slate-400">
+                  Không có game nào khớp bộ lọc.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
