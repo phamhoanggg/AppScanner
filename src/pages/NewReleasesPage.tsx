@@ -1,13 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Sparkles, Star } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { formatCompact, formatCurrency } from '../lib/format';
+import { countUniqueApps } from '../../scripts/segments';
+import { GameIcon } from '../components/GameIcon';
+import { ShowMore } from '../components/ShowMore';
+
+const PAGE_SIZE = 60;
 
 export function NewReleasesPage() {
   const { filteredGames, setSelectedGame, loading } = useData();
   const [maxDays, setMaxDays] = useState<number>(60);
   const [genreFilter, setGenreFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'velocity' | 'downloads' | 'revenue' | 'newest' | 'score'>('velocity');
+
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   const genres = useMemo(() => {
     const set = new Set(filteredGames.map((g) => g.genre).filter(Boolean));
@@ -33,6 +40,8 @@ export function NewReleasesPage() {
       });
   }, [filteredGames, maxDays, genreFilter, sortBy]);
 
+  useEffect(() => setVisible(PAGE_SIZE), [rows]);
+
   if (loading) return <div className="py-20 text-center text-slate-400">Đang tải...</div>;
 
   return (
@@ -42,7 +51,7 @@ export function NewReleasesPage() {
           <Sparkles className="w-5 h-5 text-emerald-400" /> Game Mới Ra Mắt
         </h1>
         <div className="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 self-start">
-          {rows.length} games (&le; {maxDays}d)
+          {countUniqueApps(rows)} games (&le; {maxDays}d)
         </div>
       </div>
 
@@ -53,6 +62,7 @@ export function NewReleasesPage() {
             <button
               key={d}
               onClick={() => setMaxDays(d)}
+              aria-pressed={maxDays === d}
               className={`px-2.5 py-1 rounded-lg font-medium transition ${
                 maxDays === d ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400 hover:text-slate-200'
               }`}
@@ -64,6 +74,7 @@ export function NewReleasesPage() {
 
         <select
           value={genreFilter}
+          aria-label="Lọc thể loại"
           onChange={(e) => setGenreFilter(e.target.value)}
           className="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-200"
         >
@@ -77,6 +88,7 @@ export function NewReleasesPage() {
 
         <select
           value={sortBy}
+          aria-label="Sắp xếp"
           onChange={(e) => setSortBy(e.target.value as any)}
           className="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-200 ml-auto"
         >
@@ -104,7 +116,7 @@ export function NewReleasesPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/70">
-            {rows.map((g) => (
+            {rows.slice(0, visible).map((g) => (
               <tr
                 key={g.id}
                 onClick={() => setSelectedGame(g)}
@@ -112,13 +124,9 @@ export function NewReleasesPage() {
               >
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    {g.icon ? (
-                      <img src={g.icon} alt={g.title} className="w-10 h-10 rounded-xl object-cover shrink-0" />
-                    ) : (
-                      <div className="w-10 h-10 rounded-xl bg-slate-800 shrink-0" />
-                    )}
+                    <GameIcon src={g.icon} size={40} />
                     <div className="min-w-0">
-                      <div className="font-semibold text-white truncate max-w-[240px]">{g.title}</div>
+                      <button className="block text-left font-semibold text-white truncate max-w-[240px]">{g.title}</button>
                       <div className="text-xs text-slate-400 truncate max-w-[240px]">
                         {g.developer} •{' '}
                         <span className="uppercase text-cyan-400">{g.platform}</span>/{g.country.toUpperCase()}
@@ -175,6 +183,11 @@ export function NewReleasesPage() {
           </tbody>
         </table>
       </div>
+      <ShowMore
+        shown={visible}
+        total={rows.length}
+        onMore={() => setVisible((n) => n + PAGE_SIZE)}
+      />
     </div>
   );
 }

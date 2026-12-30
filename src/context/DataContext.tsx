@@ -3,6 +3,7 @@ import type {
   DailyReport,
   EnrichedGame,
   GameHistoryMap,
+  GameHistoryPoint,
   LatestDataset,
   NicheMetrics,
   Platform,
@@ -27,11 +28,11 @@ interface DataContextValue {
   niches: NicheMetrics[];
   trends: TrendRadarDataset | null;
   providersHealth: ProvidersHealthDataset | null;
-  history: GameHistoryMap;
   reportIndex: ReportIndexItem[];
   selectedReportDate: string;
   setSelectedReportDate: (date: string) => void;
   currentReport: DailyReport | null;
+  reportLoading: boolean;
   platformFilter: 'all' | Platform;
   setPlatformFilter: (p: 'all' | Platform) => void;
   countryFilter: string;
@@ -47,6 +48,26 @@ interface DataContextValue {
 
 const DataContext = createContext<DataContextValue | null>(null);
 
+async function fetchJson<T>(url: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+  return (await res.json()) as T;
+}
+
+const historyShards = new Map<string, Promise<GameHistoryMap>>();
+
+/** Loads the small per-store, per-country history file on first use. */
+export function loadGameHistory(gameId: string): Promise<GameHistoryPoint[]> {
+  const shard = gameId.split(':').slice(0, 2).join('-');
+  let request = historyShards.get(shard);
+  if (!request) {
+    request = fetchJson<GameHistoryMap>(`./data/history/${shard}.json`);
+    request.catch(() => historyShards.delete(shard)); // allow a retry after a network error
+    historyShards.set(shard, request);
+  }
+  return request.then((map) => map[gameId] ?? []);
+}
+
 export function DataProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -54,10 +75,10 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [niches, setNiches] = useState<NicheMetrics[]>([]);
   const [trends, setTrends] = useState<TrendRadarDataset | null>(null);
   const [providersHealth, setProvidersHealth] = useState<ProvidersHealthDataset | null>(null);
-  const [history, setHistory] = useState<GameHistoryMap>({});
   const [reportIndex, setReportIndex] = useState<ReportIndexItem[]>([]);
   const [selectedReportDate, setSelectedReportDate] = useState<string>('');
   const [currentReport, setCurrentReport] = useState<DailyReport | null>(null);
+  const [reportLoading, setReportLoading] = useState(true);
 
   const [platformFilter, setPlatformFilter] = useState<'all' | Platform>('all');
   const [countryFilter, setCountryFilter] = useState<string>('all');
@@ -66,53 +87,19 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [watchlistGames, setWatchlistGames] = useState<string[]>(() => loadWatchlistGames());
   const [watchlistNiches, setWatchlistNiches] = useState<string[]>(() => loadWatchlistNiches());
 
+  // The report files are small and self-contained, so the home page does not wait for the full dataset.
   useEffect(() => {
     let cancelled = false;
-    async function loadAll() {
-      setLoading(true);
-      setError(null);
-      try {
-        const [latestRes, nichesRes, historyRes, indexRes, trendsRes, providersRes] = await Promise.all([
-          fetch('./data/latest.json'),
-          fetch('./data/niches.json'),
-          fetch('./data/history.json'),
-          fetch('./data/reports/index.json'),
-          fetch('./data/trends.json'),
-          fetch('./data/providers.json'),
-        ]);
-
-        if (!latestRes.ok) {
-          throw new Error('Chưa có dữ liệu crawl. Hãy chạy `npm run crawl:quick` để tạo dữ liệu lần đầu.');
-        }
-
-        const latestJson = (await latestRes.json()) as LatestDataset;
-        const nichesJson = nichesRes.ok ? ((await nichesRes.json()) as { niches: NicheMetrics[] }) : { niches: [] };
-        const historyJson = historyRes.ok ? ((await historyRes.json()) as GameHistoryMap) : {};
-        const indexJson = indexRes.ok ? ((await indexRes.json()) as ReportIndexItem[]) : [];
-        const trendsJson = trendsRes.ok ? ((await trendsRes.json()) as TrendRadarDataset) : null;
-        const providersJson = providersRes.ok
-          ? ((await providersRes.json()) as ProvidersHealthDataset)
-          : null;
-
+    fetchJson<ReportIndexItem[]>('./data/reports/index.json')
+      .then((index) => {
         if (cancelled) return;
-        setDataset(latestJson);
-        setNiches(nichesJson.niches || []);
-        setTrends(trendsJson);
-        setProvidersHealth(providersJson);
-        setHistory(historyJson);
-        setReportIndex(indexJson);
-
-        const defaultDate = indexJson[0]?.date || latestJson.date;
-        setSelectedReportDate(defaultDate);
-      } catch (err) {
-        if (!cancelled) {
-          setError((err as Error).message);
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-    loadAll();
+        setReportIndex(index);
+        if (index.length > 0) setSelectedReportDate(index[0].date);
+        else setReportLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setReportLoading(false);
+      });
     return () => {
       cancelled = true;
     };
@@ -121,18 +108,41 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!selectedReportDate) return;
     let cancelled = false;
-    fetch(`./data/reports/${selectedReportDate}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: DailyReport | null) => {
-        if (!cancelled) setCurrentReport(data);
-      })
-      .catch(() => {
-        if (!cancelled) setCurrentReport(null);
+    setReportLoading(true);
+    fetchJson<DailyReport>(`./data/reports/${selectedReportDate}.json`)
+      .catch(() => null)
+      .then((data) => {
+        if (cancelled) return;
+        setCurrentReport(data);
+        setReportLoading(false);
       });
     return () => {
       cancelled = true;
     };
   }, [selectedReportDate]);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadDataset() {
+      const [latest, nichesFile, trendsFile, providersFile] = await Promise.all([
+        fetchJson<LatestDataset>('./data/latest.json').catch(() => null),
+        fetchJson<{ niches: NicheMetrics[] }>('./data/niches.json').catch(() => null),
+        fetchJson<TrendRadarDataset>('./data/trends.json').catch(() => null),
+        fetchJson<ProvidersHealthDataset>('./data/providers.json').catch(() => null),
+      ]);
+      if (cancelled) return;
+      if (latest) setDataset(latest);
+      else setError('Không tải được dữ liệu game. Hãy kiểm tra kết nối mạng rồi tải lại trang.');
+      setNiches(nichesFile?.niches ?? []);
+      setTrends(trendsFile);
+      setProvidersHealth(providersFile);
+      setLoading(false);
+    }
+    loadDataset();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const games = dataset?.games ?? [];
 
@@ -143,10 +153,10 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   }, [games]);
 
   const availableCountries = useMemo(() => {
-    const set = new Set<string>(dataset?.countries ?? []);
+    const set = new Set<string>(dataset?.countries ?? currentReport?.countries ?? []);
     for (const g of games) set.add(g.country);
     return Array.from(set).sort();
-  }, [dataset, games]);
+  }, [dataset, games, currentReport]);
 
   const filteredGames = useMemo(() => {
     return games.filter((g) => {
@@ -184,11 +194,11 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         niches,
         trends,
         providersHealth,
-        history,
         reportIndex,
         selectedReportDate,
         setSelectedReportDate,
         currentReport,
+        reportLoading,
         platformFilter,
         setPlatformFilter,
         countryFilter,

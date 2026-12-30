@@ -2,8 +2,9 @@ name: Daily Mobile Game Crawl & Deploy to GitHub Pages
 
 on:
   schedule:
-    # 01:00 UTC daily = 08:00 AM GMT+7 (Vietnam)
-    - cron: '0 1 * * *'
+    # 17:47 UTC = 00:47 GMT+7. GitHub has been starting this job 6-7 hours late, so it is scheduled
+    # early enough for the report to be online by about 08:00 in Vietnam.
+    - cron: '47 17 * * *'
   workflow_dispatch:
     inputs:
       quick_mode:
@@ -66,7 +67,7 @@ jobs:
           git config user.name "AppScanner Bot"
           git config user.email "actions@github.com"
           git add data/ public/data/
-          git diff --staged --quiet || git commit -m "chore(data): daily mobile game crawl $(date -u +'%Y-%m-%d')"
+          git diff --staged --quiet || git commit -m "chore(data): daily mobile game crawl $(TZ='Asia/Ho_Chi_Minh' date +'%Y-%m-%d')"
           git push
 
       - name: Build static web app

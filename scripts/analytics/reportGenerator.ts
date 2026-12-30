@@ -5,6 +5,8 @@ import type {
   EnrichedGame,
   NicheMetrics,
 } from '../types.ts';
+import { toClientGame } from '../output.ts';
+import { buildSegments, rankMovers, rankNewReleases, segmentKey } from '../segments.ts';
 
 function buildRuleBasedInsight(
   date: string,
@@ -19,7 +21,7 @@ function buildRuleBasedInsight(
   const executiveSummary = [
     `Báo cáo thị trường Mobile Game ngày ${date} ghi nhận`,
     leadNew
-      ? `tựa game mới nổi bật nhất là "${leadNew.title}" (${leadNew.genre}, ${leadNew.platform.toUpperCase()}) với tốc độ tăng trưởng ~${leadNew.metrics.ratingVelocity} rating/ngày (~${leadNew.metrics.estDailyDownloads.toLocaleString()} lượt tải ước tính/ngày).`
+      ? `tựa game mới nổi bật nhất là "${leadNew.title}" (${leadNew.genre}, ${leadNew.platform.toUpperCase()}) với tốc độ tăng trưởng ~${leadNew.metrics.ratingVelocity} rating/ngày${leadNew.platform === 'android' ? ' toàn cầu' : ''} (~${leadNew.metrics.estDailyDownloads.toLocaleString()} lượt tải ước tính/ngày tại ${leadNew.country.toUpperCase()}).`
       : 'nhiều biến động đáng chú ý trên cả Google Play và App Store.',
     leadNiche
       ? `Về cơ hội ngách sản phẩm, "${leadNiche.name}" đang dẫn đầu bảng Opportunity Score (${leadNiche.opportunityScore}/100) với mức cạnh tranh ${leadNiche.competitionScore}/100 và tỉ lệ game mới lọt top đạt ${leadNiche.newcomerRate}%.`
@@ -158,13 +160,8 @@ export async function generateDailyReport(
   games: EnrichedGame[],
   niches: NicheMetrics[]
 ): Promise<DailyReport> {
-  const newReleases = games
-    .filter((g) => g.metrics.daysSinceRelease !== null && g.metrics.daysSinceRelease <= 45)
-    .sort((a, b) => b.metrics.ratingVelocity - a.metrics.ratingVelocity);
-
-  const topMovers = [...games]
-    .sort((a, b) => b.metrics.momentumScore - a.metrics.momentumScore)
-    .slice(0, 10);
+  const newReleases = rankNewReleases(games);
+  const topMovers = rankMovers(games).slice(0, 10);
 
   const topGrossing = games
     .filter((g) => g.chartRanks.topGrossing !== undefined)
@@ -246,25 +243,32 @@ Hãy trả về JSON đúng cấu trúc sau (bằng tiếng Việt, súc tích, 
     aiInsight = buildRuleBasedInsight(date, newReleases, topMovers, fallbackNiches);
   }
 
+  const segments = buildSegments(games, countries);
+  const topGrossingLeaders = topGrossing.slice(0, 8).map((g) => g.id);
+  const listedIds = new Set([
+    ...topGrossingLeaders,
+    ...newReleases.slice(0, 8).map((g) => g.id),
+    ...topMovers.slice(0, 8).map((g) => g.id),
+    ...Object.values(segments).flatMap((s) => [...s.topNewBreakouts, ...s.topMomentumMovers]),
+  ]);
+
   return {
     date,
     generatedAt: new Date().toISOString(),
     countries,
     kpis: {
-      totalGamesTracked: games.length,
-      newReleases30d: games.filter(
-        (g) => g.metrics.daysSinceRelease !== null && g.metrics.daysSinceRelease <= 30
-      ).length,
-      androidGames: games.filter((g) => g.platform === 'android').length,
-      iosGames: games.filter((g) => g.platform === 'ios').length,
-      totalEstDailyDownloads: games.reduce((s, g) => s + g.metrics.estDailyDownloads, 0),
-      totalEstDailyRevenue: games.reduce((s, g) => s + g.metrics.estDailyRevenue, 0),
+      ...segments[segmentKey('all', 'all')].kpis,
       blueOceanNicheCount: niches.filter((n) => n.quadrant === 'blue_ocean').length,
     },
     topNewBreakouts: newReleases.slice(0, 8).map((g) => g.id),
     topMomentumMovers: topMovers.slice(0, 8).map((g) => g.id),
-    topGrossingLeaders: topGrossing.slice(0, 8).map((g) => g.id),
+    topGrossingLeaders,
     spotlightNicheIds: fallbackNiches.map((n) => n.id),
     aiInsight,
+    segments,
+    games: Object.fromEntries(
+      games.filter((g) => listedIds.has(g.id)).map((g) => [g.id, toClientGame(g)])
+    ),
+    niches: fallbackNiches,
   };
 }

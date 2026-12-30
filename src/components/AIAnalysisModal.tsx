@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Check, Copy, Lightbulb, Loader2, RotateCcw, Sparkles, X } from 'lucide-react';
+import { useDialog } from '../lib/useDialog';
 import type { StructuredAIAnalysis, StructuredAISection } from '../lib/aiClient';
 
 interface AIAnalysisModalProps {
@@ -44,14 +45,7 @@ export function AIAnalysisModal({
 }: AIAnalysisModalProps) {
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+  const dialogRef = useDialog<HTMLDivElement>(open, onClose);
 
   if (!open) return null;
 
@@ -74,7 +68,12 @@ export function AIAnalysisModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-2xl bg-[#0F1524] border border-slate-700/80 shadow-2xl overflow-hidden"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Phân tích AI"
+        tabIndex={-1}
+        className="outline-none w-full max-w-3xl max-h-[88vh] flex flex-col rounded-2xl bg-[#0F1524] border border-slate-700/80 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

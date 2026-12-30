@@ -104,4 +104,16 @@ describe('analyzeNiches', () => {
     expect(red.indieRatio).toBe(0);
     expect(blue.qualityGapScore).toBeGreaterThan(red.qualityGapScore);
   });
+
+  it('ignores non-game store categories and genres with too few apps', () => {
+    const make = (genre: string, count: number) =>
+      Array.from({ length: count }, (_, i) => ({
+        ...makeEnriched(`${genre}-${i}`, 'none', { bigPub: false, age: 25, score: 3.9, ratings: 500, dl: 900, rev: 900, vel: 5 }),
+        genre,
+      }));
+    const ids = analyzeNiches([...make('Entertainment', 12), ...make('Trivia', 9), ...make('Word', 10)], mockConfig).map(
+      (n) => n.id
+    );
+    expect(ids).toEqual(['genre-word']);
+  });
 });

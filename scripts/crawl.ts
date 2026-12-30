@@ -38,12 +38,11 @@ import { crawlSteamApi } from './providers/steamApi.ts';
 import { crawlTwitchApi } from './providers/twitchApi.ts';
 import { ProviderRunTracker } from './providers/base.ts';
 import { enrichGames } from './analytics/estimator.ts';
-import { toHistoryPoint } from './analytics/installs.ts';
 import { analyzeNiches } from './analytics/nicheAnalyzer.ts';
 import { generateDailyReport } from './analytics/reportGenerator.ts';
+import { appendHistory, readHistory, writeHistory, writeJson, writeLatest } from './output.ts';
 import type {
   CrawlerConfig,
-  GameHistoryMap,
   LatestDataset,
   ProviderHealthRecord,
   ProvidersHealthDataset,
@@ -68,9 +67,9 @@ async function readJsonSafe<T>(filePath: string, fallback: T): Promise<T> {
   }
 }
 
-async function writeJson(filePath: string, data: unknown) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf-8');
+/** Calendar date in Vietnam, where the report is read; the nightly run starts before midnight UTC. */
+function todayInVietnam(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
 }
 
 function mergeRawGames(lists: RawGameData[][]): RawGameData[] {
@@ -142,7 +141,7 @@ function mergeRawGames(lists: RawGameData[][]): RawGameData[] {
 
 async function main() {
   const quick = process.argv.includes('--quick');
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInVietnam();
   const config = await readJsonSafe<CrawlerConfig>(CONFIG_PATH, null as any);
   if (!config) {
     throw new Error(`Missing crawler config at ${CONFIG_PATH}`);
@@ -206,24 +205,13 @@ async function main() {
   }
 
   // 2. Load existing history & enrich games
-  const historyPath = path.join(PUBLIC_DATA_DIR, 'history.json');
-  const historyMap = await readJsonSafe<GameHistoryMap>(historyPath, {});
+  const historyMap = await readHistory();
 
   const enrichedGames = enrichGames(rawGames, today, historyMap, config);
 
   // 3. Update rolling history (keep up to historyRetentionDays points per game)
   const retention = config.historyRetentionDays || 90;
-  for (const game of enrichedGames) {
-    const list = historyMap[game.id] ?? [];
-    const point = toHistoryPoint(game, today);
-    const existingIdx = list.findIndex((p) => p.date === today);
-    if (existingIdx >= 0) {
-      list[existingIdx] = point;
-    } else {
-      list.push(point);
-    }
-    historyMap[game.id] = list.slice(-retention);
-  }
+  appendHistory(historyMap, enrichedGames, today, retention);
 
   // 4. Analyze Niches (Blue Ocean / Opportunity Matrix)
   const niches = analyzeNiches(enrichedGames, config);
@@ -287,7 +275,7 @@ async function main() {
   };
 
   await writeJson(path.join(SNAPSHOTS_DIR, `${today}.json`), latestDataset);
-  await writeJson(path.join(PUBLIC_DATA_DIR, 'latest.json'), latestDataset);
+  await writeLatest(latestDataset);
   await writeJson(path.join(PUBLIC_DATA_DIR, 'niches.json'), {
     date: today,
     generatedAt: new Date().toISOString(),
@@ -295,8 +283,8 @@ async function main() {
   });
   await writeJson(trendsPath, trendsDataset);
   await writeJson(path.join(PUBLIC_DATA_DIR, 'providers.json'), providersHealth);
-  await writeJson(historyPath, historyMap);
-  await writeJson(path.join(PUBLIC_REPORTS_DIR, `${today}.json`), report);
+  await writeHistory(historyMap);
+  await writeJson(path.join(PUBLIC_REPORTS_DIR, `${today}.json`), report, false);
 
   // Update reports index
   const reportIndexPath = path.join(PUBLIC_REPORTS_DIR, 'index.json');

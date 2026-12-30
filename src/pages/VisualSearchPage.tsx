@@ -13,6 +13,8 @@ import { useData } from '../context/DataContext';
 import { extractMediaFrames, type ExtractedFrame } from '../lib/mediaExtractor';
 import { analyzeMediaForSimilarGames, type VisualFingerprint } from '../lib/aiClient';
 import { formatCompact, formatCurrency } from '../lib/format';
+import { GameIcon } from '../components/GameIcon';
+import { appKey } from '../../scripts/segments';
 import type { EnrichedGame } from '../../scripts/types';
 
 interface SimilarGameMatch {
@@ -25,11 +27,15 @@ function escapeReg(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function scoreSimilarity(game: EnrichedGame, fp: VisualFingerprint): SimilarGameMatch | null {
+function scoreSimilarity(
+  game: EnrichedGame,
+  summary: string,
+  fp: VisualFingerprint
+): SimilarGameMatch | null {
   let score = 0;
   const reasons: string[] = [];
   const titleLower = game.title.toLowerCase();
-  const summaryLower = (game.summary || '').toLowerCase();
+  const summaryLower = summary.toLowerCase();
   const genreLower = (game.genre || '').toLowerCase();
 
   // 1. Direct match with AI-suggested reference titles
@@ -86,6 +92,24 @@ function scoreSimilarity(game: EnrichedGame, fp: VisualFingerprint): SimilarGame
 export function VisualSearchPage() {
   const { filteredGames, niches, setSelectedGame } = useData();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Store descriptions are only needed for keyword matching here, so they are not part of latest.json.
+  const [summaries, setSummaries] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('./data/summaries.json')
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((data) => {
+        if (!cancelled) setSummaries(data);
+      })
+      .catch(() => {
+        // Matching still works on titles, niches and genres
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const [frames, setFrames] = useState<ExtractedFrame[]>([]);
   const [mediaKind, setMediaKind] = useState<'image' | 'video' | null>(null);
@@ -162,7 +186,7 @@ export function VisualSearchPage() {
     const bestByStore = new Map<string, SimilarGameMatch>();
 
     for (const g of filteredGames) {
-      const match = scoreSimilarity(g, fingerprint);
+      const match = scoreSimilarity(g, summaries[appKey(g)] ?? '', fingerprint);
       if (!match) continue;
       const dedupKey = `${g.platform}:${g.storeId}`;
       const prev = bestByStore.get(dedupKey);
@@ -182,7 +206,7 @@ export function VisualSearchPage() {
           b.game.metrics.estDailyDownloads - a.game.metrics.estDailyDownloads
       )
       .slice(0, 18);
-  }, [filteredGames, fingerprint]);
+  }, [filteredGames, fingerprint, summaries]);
 
   const handleClear = () => {
     setFrames([]);
@@ -442,11 +466,7 @@ export function VisualSearchPage() {
                   className="p-3.5 rounded-2xl bg-[#111827] hover:bg-slate-800/80 border border-slate-800/80 transition text-left space-y-2.5"
                 >
                   <div className="flex items-start gap-3">
-                    {game.icon ? (
-                      <img src={game.icon} alt={game.title} className="w-12 h-12 rounded-xl object-cover shrink-0" />
-                    ) : (
-                      <div className="w-12 h-12 rounded-xl bg-slate-800 shrink-0" />
-                    )}
+                    <GameIcon src={game.icon} size={48} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <div className="font-semibold text-sm text-white truncate">{game.title}</div>

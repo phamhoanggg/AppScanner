@@ -87,6 +87,7 @@ export interface RawGameData {
   appBrainDeltaFree?: number;
   matchedNiches: string[]; // niche IDs
   sampleComplaints?: string[]; // 1-3 star review snippets
+  ratingsCarried?: boolean; // rating data missing today, last known value reused
 }
 
 export interface GameMetrics {
@@ -178,8 +179,9 @@ export interface DailyReport {
   generatedAt: string;
   countries: CountryCode[];
   kpis: {
-    totalGamesTracked: number;
-    newReleases30d: number;
+    totalGamesTracked: number; // unique apps
+    marketRecords: number; // app x country rows
+    newReleases30d: number; // unique apps
     androidGames: number;
     iosGames: number;
     totalEstDailyDownloads: number;
@@ -191,13 +193,25 @@ export interface DailyReport {
   topGrossingLeaders: string[]; // game IDs
   spotlightNicheIds: string[]; // niche IDs
   aiInsight: AIReportInsight;
+  /** Same figures for each platform/country filter, keyed by segmentKey(). */
+  segments: Record<string, ReportSegment>;
+  /** Games and niches as they were on this date, so an old report never shows today's numbers. */
+  games: Record<string, EnrichedGame>;
+  niches: NicheMetrics[];
+}
+
+export interface ReportSegment {
+  kpis: Omit<DailyReport['kpis'], 'blueOceanNicheCount'>;
+  topNewBreakouts: string[];
+  topMomentumMovers: string[];
 }
 
 export interface LatestDataset {
   date: string;
   generatedAt: string;
   countries: CountryCode[];
-  totalGames: number;
+  totalGames: number; // app x country rows
+  uniqueGames?: number;
   games: EnrichedGame[];
 }
 

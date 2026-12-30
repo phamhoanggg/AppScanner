@@ -17,13 +17,19 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useData } from '../context/DataContext';
+import { loadGameHistory, useData } from '../context/DataContext';
+import { useDialog } from '../lib/useDialog';
+import { GameIcon } from './GameIcon';
 import { confidenceMeta, formatCompact, formatCurrency, gameLabelMeta } from '../lib/format';
 import { analyzeGameWithAI, type StructuredAIAnalysis } from '../lib/aiClient';
 import { AIAnalysisModal } from './AIAnalysisModal';
+import type { GameHistoryPoint } from '../../scripts/types';
 
 export function GameDetailDrawer() {
-  const { selectedGame, setSelectedGame, history, watchlistGames, toggleWatchlistGame } = useData();
+  const { selectedGame, setSelectedGame, reportIndex, watchlistGames, toggleWatchlistGame } = useData();
+  const [gameHistory, setGameHistory] = useState<GameHistoryPoint[] | null>(null);
+  const [historyFailed, setHistoryFailed] = useState(false);
+  const drawerRef = useDialog<HTMLDivElement>(selectedGame !== null, () => setSelectedGame(null));
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [aiResult, setAiResult] = useState<StructuredAIAnalysis | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
@@ -36,9 +42,28 @@ export function GameDetailDrawer() {
     setAiLoading(false);
   }, [selectedGame?.id]);
 
+  const gameId = selectedGame?.id;
+  useEffect(() => {
+    if (!gameId) return;
+    let cancelled = false;
+    setGameHistory(null);
+    setHistoryFailed(false);
+    loadGameHistory(gameId)
+      .then((points) => {
+        if (!cancelled) setGameHistory(points);
+      })
+      .catch(() => {
+        if (!cancelled) setHistoryFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [gameId]);
+
   if (!selectedGame) return null;
 
-  const gameHistory = history[selectedGame.id] ?? [];
+  // Opened from an older report: the figures below are the ones recorded that day.
+  const isPastSnapshot = reportIndex.length > 0 && selectedGame.lastSeenDate < reportIndex[0].date;
   const isSaved = watchlistGames.includes(selectedGame.id);
   const conf = confidenceMeta(selectedGame.metrics.confidence);
 
@@ -57,19 +82,21 @@ export function GameDetailDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-xl bg-[#0F1524] border-l border-slate-800 h-full overflow-y-auto p-6 space-y-6 shadow-2xl">
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs"
+      onClick={(e) => e.target === e.currentTarget && setSelectedGame(null)}
+    >
+      <div
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={selectedGame.title}
+        tabIndex={-1}
+        className="outline-none w-full max-w-xl bg-[#0F1524] border-l border-slate-800 h-full overflow-y-auto p-6 space-y-6 shadow-2xl"
+      >
         {/* Header */}
         <div className="flex items-start gap-4">
-          {selectedGame.icon ? (
-            <img
-              src={selectedGame.icon}
-              alt={selectedGame.title}
-              className="w-16 h-16 rounded-2xl object-cover border border-slate-700 shrink-0"
-            />
-          ) : (
-            <div className="w-16 h-16 rounded-2xl bg-slate-800 shrink-0" />
-          )}
+          <GameIcon src={selectedGame.icon} size={64} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[11px] uppercase font-bold px-2 py-0.5 rounded bg-slate-800 text-cyan-300">
@@ -78,6 +105,11 @@ export function GameDetailDrawer() {
               {selectedGame.metrics.isNewRelease && (
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
                   NEW ({selectedGame.metrics.daysSinceRelease}d)
+                </span>
+              )}
+              {isPastSnapshot && (
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
+                  Số liệu ngày {selectedGame.lastSeenDate}
                 </span>
               )}
               <span className={`text-[11px] px-2 py-0.5 rounded border ${conf.badgeClass}`}>
@@ -217,6 +249,7 @@ export function GameDetailDrawer() {
             </div>
             <div className="text-[11px] text-slate-500">
               Velocity: +{selectedGame.metrics.ratingVelocity} ratings/ngày
+              {selectedGame.platform === 'android' && ' (toàn cầu)'}
             </div>
           </div>
           <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
@@ -231,6 +264,7 @@ export function GameDetailDrawer() {
             </div>
             <div className="text-[11px] text-slate-500">
               Phát hành: {selectedGame.released ?? 'Không rõ'}
+              {selectedGame.platform === 'android' && ' • rating toàn cầu'}
             </div>
           </div>
         </div>
@@ -262,9 +296,13 @@ export function GameDetailDrawer() {
         {/* History Chart */}
         <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
           <div className="text-sm font-semibold text-white mb-3">
-            Lịch sử ước tính lượt tải & doanh thu ({gameHistory.length} ngày ghi nhận)
+            Lịch sử ước tính lượt tải & doanh thu {gameHistory && ` (${gameHistory.length} ngày ghi nhận)`}
           </div>
-          {gameHistory.length >= 2 ? (
+          {gameHistory === null ? (
+            <div className="text-xs text-slate-400 py-4 text-center">
+              {historyFailed ? 'Không tải được lịch sử.' : 'Đang tải lịch sử...'}
+            </div>
+          ) : gameHistory.length >= 2 ? (
             <div className="h-44">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={gameHistory}>

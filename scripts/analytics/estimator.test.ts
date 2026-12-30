@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { convertPriceToUsd, estimateGameMetrics, matchMicroNiches } from './estimator.ts';
+import {
+  convertPriceToUsd,
+  enrichGames,
+  estimateDownloadsFromRank,
+  estimateGameMetrics,
+  estimateRevenueFromGrossingRank,
+  matchMicroNiches,
+  normalizeGenre,
+} from './estimator.ts';
 import type { CrawlerConfig, GameHistoryPoint, RawGameData } from '../types.ts';
 
 const mockConfig: CrawlerConfig = {
@@ -111,5 +119,73 @@ describe('estimateGameMetrics', () => {
     expect(matchMicroNiches(toonBlast, mockConfig)).toEqual([]);
     expect(matchMicroNiches(resortGame, mockConfig)).toEqual([]);
     expect(matchMicroNiches(unoGame, mockConfig)).toContain('card-roguelike');
+  });
+});
+
+function point(date: string, ratings: number): GameHistoryPoint {
+  return { date, ratings, score: 4.5, estDailyDownloads: 0, estDailyRevenue: 0 };
+}
+
+describe('failed rating crawls', () => {
+  const lastWar = makeGame({
+    platform: 'ios',
+    released: '2023-06-08',
+    ratings: 2_057_435,
+    chartRanks: {},
+  });
+
+  it('measures growth from the last real rating count, not from a failed day stored as 0', () => {
+    const history = {
+      [lastWar.id]: [point('2026-12-26', 2_057_135), point('2026-12-27', 0), point('2026-12-28', 0)],
+    };
+    const [game] = enrichGames([lastWar], '2026-12-29', history, mockConfig);
+    expect(game.metrics.ratingsDelta).toBe(100); // 300 new ratings over 3 days
+  });
+
+  it('reports no growth when every earlier day failed', () => {
+    const history = { [lastWar.id]: [point('2026-12-28', 0)] };
+    const [game] = enrichGames([lastWar], '2026-12-29', history, mockConfig);
+    expect(game.metrics.ratingsDelta).toBeNull();
+  });
+
+  it('carries the last known ratings forward when today failed, and flags it', () => {
+    const history = { [lastWar.id]: [point('2026-12-28', 2_057_205)] };
+    const [game] = enrichGames([{ ...lastWar, ratings: 0, score: 0 }], '2026-12-29', history, mockConfig);
+    expect(game.ratings).toBe(2_057_205);
+    expect(game.score).toBe(4.5);
+    expect(game.ratingsCarried).toBe(true);
+    expect(game.metrics.ratingsDelta).toBeNull();
+  });
+});
+
+describe('per-country estimates', () => {
+  const global = { ratings: 500_000, minInstalls: 50_000_000, released: '2026-06-01' };
+
+  it('does not give every country the worldwide Android volume', () => {
+    const estimate = (country: string) =>
+      estimateGameMetrics(makeGame({ ...global, country, chartRanks: { topFree: 7 } }), '2026-12-29', undefined, mockConfig)
+        .estDailyDownloads;
+    expect(estimate('us')).toBe(estimateDownloadsFromRank(7, 'android', 'us'));
+    expect(estimate('ca')).toBeLessThan(estimate('us') / 5);
+  });
+
+  it.each(['android', 'ios'] as const)('caps unranked %s games at the bottom of the charts', (platform) => {
+    const metrics = estimateGameMetrics(
+      makeGame({ ...global, platform, ratings: 50_000_000, chartRanks: {} }),
+      '2026-12-29',
+      undefined,
+      mockConfig
+    );
+    expect(metrics.estDailyDownloads).toBeLessThanOrEqual(estimateDownloadsFromRank(100, platform, 'us'));
+    expect(metrics.estDailyRevenue).toBeLessThanOrEqual(estimateRevenueFromGrossingRank(100, platform, 'us'));
+  });
+});
+
+describe('normalizeGenre', () => {
+  it('merges the store spellings of role playing', () => {
+    expect(['Role Playing', 'Role-Playing', 'Roleplaying'].map(normalizeGenre)).toEqual(
+      Array(3).fill('Role Playing')
+    );
+    expect(normalizeGenre('Puzzle')).toBe('Puzzle');
   });
 });

@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { enrichGames } from './analytics/estimator.ts';
-import { toHistoryPoint } from './analytics/installs.ts';
 import { analyzeNiches } from './analytics/nicheAnalyzer.ts';
 import { generateDailyReport } from './analytics/reportGenerator.ts';
+import { appendHistory, writeHistory, writeJson, writeLatest } from './output.ts';
 import type {
   CrawlerConfig,
   GameHistoryMap,
@@ -17,15 +17,10 @@ const SNAPSHOTS_DIR = path.join(ROOT, 'data', 'snapshots');
 const PUBLIC_DATA_DIR = path.join(ROOT, 'public', 'data');
 const PUBLIC_REPORTS_DIR = path.join(PUBLIC_DATA_DIR, 'reports');
 
-async function writeJson(filePath: string, data: unknown) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf-8');
-}
-
 /**
  * Replays all saved snapshots in chronological order through the updated FX estimator,
  * strict word-boundary niche matcher, and recalibrated niche scorer to rebuild a clean
- * history.json, latest.json, niches.json, and daily reports.
+ * history/*.json, latest.json, niches.json, and daily reports.
  */
 async function main() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf-8')) as CrawlerConfig;
@@ -49,21 +44,17 @@ async function main() {
     const date = snap.date;
 
     // Strip previous metrics & matchedNiches so everything is recomputed cleanly
-    const rawGames = snap.games.map(({ metrics: _m, firstSeenDate: _f, lastSeenDate: _l, ...raw }) => ({
-      ...raw,
-      matchedNiches: [],
-    }));
+    const rawGames = snap.games.map(
+      ({ metrics: _m, firstSeenDate: _f, lastSeenDate: _l, ratingsCarried, ...raw }) => ({
+        ...raw,
+        ratings: ratingsCarried ? 0 : raw.ratings,
+        matchedNiches: [],
+      })
+    );
 
     const enriched = enrichGames(rawGames, date, historyMap, config);
 
-    for (const game of enriched) {
-      const list = historyMap[game.id] ?? [];
-      const point = toHistoryPoint(game, date);
-      const existingIdx = list.findIndex((p) => p.date === date);
-      if (existingIdx >= 0) list[existingIdx] = point;
-      else list.push(point);
-      historyMap[game.id] = list.slice(-(config.historyRetentionDays || 90));
-    }
+    appendHistory(historyMap, enriched, date, config.historyRetentionDays || 90);
 
     const niches = analyzeNiches(enriched, config);
     const report = await generateDailyReport(date, snap.countries, enriched, niches);
@@ -75,7 +66,7 @@ async function main() {
     };
 
     await writeJson(snapPath, updatedSnap);
-    await writeJson(path.join(PUBLIC_REPORTS_DIR, `${date}.json`), report);
+    await writeJson(path.join(PUBLIC_REPORTS_DIR, `${date}.json`), report, false);
 
     reportIndex.push({
       date,
@@ -93,13 +84,13 @@ async function main() {
   }
 
   if (lastDataset) {
-    await writeJson(path.join(PUBLIC_DATA_DIR, 'latest.json'), lastDataset);
+    await writeLatest(lastDataset);
     await writeJson(path.join(PUBLIC_DATA_DIR, 'niches.json'), {
       date: lastDataset.date,
       generatedAt: new Date().toISOString(),
       niches: lastNiches,
     });
-    await writeJson(path.join(PUBLIC_DATA_DIR, 'history.json'), historyMap);
+    await writeHistory(historyMap);
     await writeJson(
       path.join(PUBLIC_REPORTS_DIR, 'index.json'),
       reportIndex.sort((a, b) => b.date.localeCompare(a.date))

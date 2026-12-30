@@ -1,4 +1,4 @@
-import type { EnrichedGame, GameHistoryMap, GameHistoryPoint, RawGameData } from '../types.ts';
+import type { GameHistoryMap } from '../types.ts';
 
 /** Google refreshes its counter irregularly, so the daily rate is averaged over up to this many days. */
 export const INSTALL_WINDOW_DAYS = 7;
@@ -63,20 +63,4 @@ export function computeInstallVelocity(
   }
   return none;
 }
-
-export function toHistoryPoint(game: EnrichedGame, date: string): GameHistoryPoint {
-  return {
-    date,
-    rankFree: game.chartRanks.topFree ?? null,
-    rankGrossing: game.chartRanks.topGrossing ?? null,
-    ratings: game.ratings,
-    score: game.score,
-    ...installField(game),
-    estDailyDownloads: game.metrics.estDailyDownloads,
-    estDailyRevenue: game.metrics.estDailyRevenue,
-  };
-}
-
-function installField(game: RawGameData): Pick<GameHistoryPoint, 'maxInstalls'> {
-  return game.maxInstalls ? { maxInstalls: game.maxInstalls } : {};
-}
+
