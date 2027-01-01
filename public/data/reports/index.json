@@ -1,5 +1,12 @@
 [
   {
+    "date": "2027-01-02",
+    "totalGamesTracked": 3192,
+    "newReleases30d": 171,
+    "blueOceanNicheCount": 0,
+    "provider": "gemini"
+  },
+  {
     "date": "2027-01-01",
     "totalGamesTracked": 3206,
     "newReleases30d": 177,
